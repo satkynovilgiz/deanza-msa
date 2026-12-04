@@ -31,7 +31,7 @@
 
 /* Illustration: a mosque at Maghrib inside a mihrab arch, lanterns hanging either side of it */
 .hero-art { position: relative; display: grid; justify-items: center; }
-.mosque-arch { width: min(420px, calc(100% - 96px)); height: auto; display: block; overflow: visible; filter: drop-shadow(0 24px 40px rgb(30 58 138 / .18)); }
+.mosque-arch { width: min(420px, calc(100% - 96px)); height: auto; display: block; overflow: visible; filter: drop-shadow(0 30px 60px rgb(126 139 118 / .14)); }
 .hero-lanterns { position: absolute; inset: -56px 0 auto; display: flex; justify-content: space-between; pointer-events: none; }
 .hero-lanterns .lantern { width: 40px; height: auto; }
 

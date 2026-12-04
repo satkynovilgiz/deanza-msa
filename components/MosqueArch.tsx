@@ -47,7 +47,7 @@ function Minaret({ x }: { x: number }) {
       <rect x={x - 5} y={240} width="10" height="18" />
       <rect x={x - 9} y={256} width="18" height="4" rx="1.5" />
       <path d={`M${x - 6} 241 Q${x - 6} 226 ${x} 214 Q${x + 6} 226 ${x + 6} 241Z`} />
-      <g color="#0F4F4A">{finial(x, 215, .7)}</g>
+      <g color={CHAMPAGNE}>{finial(x, 215, .7)}</g>
     </g>
   );
 }
@@ -63,14 +63,14 @@ function Mosque() {
       <rect x="270" y="346" width="64" height={HORIZON - 346} />
       <path d={onion(118, 348, 56, 52)} />
       <path d={onion(302, 348, 56, 52)} />
-      <g color="#0F4F4A">{finial(118, 296, .8)}{finial(302, 296, .8)}</g>
+      <g color={CHAMPAGNE}>{finial(118, 296, .8)}{finial(302, 296, .8)}</g>
       {/* main prayer hall, drum and great dome */}
       <rect x="140" y="338" width="140" height={HORIZON - 338} />
       <rect x="132" y="334" width="156" height="7" rx="2" />
       <rect x="152" y="300" width="116" height="36" />
       <rect x="146" y="296" width="128" height="6" rx="2" />
       <path d={onion(210, 298, 128, 112)} />
-      <g color="#0F4F4A">{finial(210, 186, 1.15)}</g>
+      <g color={CHAMPAGNE}>{finial(210, 186, 1.15)}</g>
       {/* windows, drawn twice: a soft glow behind, crisp panes on top */}
       <g className="hm-windows">
         <g filter="url(#hm-glow)" opacity=".9" fill="#F6C66B">
@@ -147,7 +147,7 @@ export default function MosqueArch() {
             {star(96, 96, 4, 0)}{star(318, 168, 3, 1.4)}{star(150, 150, 2.6, 2.6)}
             {star(258, 74, 3.2, .8)}{star(70, 196, 2.4, 3.2)}{star(352, 236, 2.2, 2)}{star(200, 112, 2, 4)}
           </g>
-          <path d="M318 84 A26 26 0 1 0 336 132 A21 21 0 1 1 318 84Z" fill="#FFF1CF" />
+          <path d="M318 84 A26 26 0 1 0 336 132 A21 21 0 1 1 318 84Z" fill={CHAMPAGNE} opacity=".9" />
 
           <DistantSkyline />
 
@@ -166,9 +166,9 @@ export default function MosqueArch() {
           </g>
         </g>
 
-        <path d={arch(0)} fill="none" stroke="#D4A017" strokeWidth="2.5" />
-        <path d={arch(9)} fill="none" stroke="#D4A017" strokeWidth="1" opacity=".55" />
-        <circle cx="210" cy="20" r="3.5" fill="#D4A017" />
+        <path d={arch(0)} fill="none" stroke={CHAMPAGNE} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={arch(9)} fill="none" stroke={CHAMPAGNE} strokeWidth=".75" strokeLinejoin="round" opacity=".6" />
+        <circle cx="210" cy="20" r="2.5" fill={CHAMPAGNE} />
       </g>
     </svg>
   );
