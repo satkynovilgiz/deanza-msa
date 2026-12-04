@@ -5,6 +5,7 @@ import { DISCORD, INSTAGRAM, PRAYER_ROOM, WHATSAPP } from "@/lib/data";
 export default function Footer() {
   return (
     <footer className="footer">
+      <div className="pattern pattern-band footer-band" aria-hidden="true" />
       <div className="wrap footer-grid">
         <div className="footer-about">
           <Link href="/" className="brand">
