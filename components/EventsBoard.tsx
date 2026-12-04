@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { events as allEvents, INSTAGRAM, type Event } from "@/lib/data";
-import { EventIcon } from "./Illustrations";
+import { EventIcon } from "./Ornaments";
 
 type Filter = "All" | "Weekly" | "Upcoming" | "Past";
 const FILTERS: Filter[] = ["All", "Weekly", "Upcoming", "Past"];
