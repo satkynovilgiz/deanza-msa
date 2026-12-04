@@ -7,11 +7,12 @@ import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 
 export const pages = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/events", label: "Events" },
-  { href: "/team", label: "Team" },
+  { href: "/", label: "Home", accent: "emerald" },
+  { href: "/about", label: "About", accent: "lapis" },
+  { href: "/events", label: "Events", accent: "rose" },
+  { href: "/team", label: "Team", accent: "saffron" },
 ];
+const accentFor = (path: string) => pages.find((p) => p.href === path)?.accent ?? "emerald";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -28,7 +29,7 @@ export default function Nav() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className={`nav ${scrolled || open ? "scrolled" : ""}`}>
+    <header className={`nav ${scrolled || open ? "scrolled" : ""}`} data-accent={accentFor(pathname)}>
       <div className="wrap nav-inner">
         <Link href="/" className="brand">
           <Image src="/logo.png" alt="" width={36} height={36} className="brand-logo" priority />
