@@ -38,9 +38,9 @@
   --shadow-sm: 0 1px 2px rgb(28 25 23 / .05);
   --shadow-md: 0 1px 2px rgb(28 25 23 / .04), 0 16px 32px -16px rgb(28 25 23 / .16);
 
-  --font-display: "Newsreader", ui-serif, Georgia, serif;
-  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-arabic: "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif;
+  --font-display: var(--font-newsreader), "Newsreader", ui-serif, Georgia, serif;
+  --font-body: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif;
 }
 
 [data-accent="emerald"] { --page: var(--emerald); --page-ink: var(--emerald-ink); --page-soft: var(--emerald-soft); }

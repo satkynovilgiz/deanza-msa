@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Amiri, Instrument_Sans, Newsreader } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Motion } from "@/components/Effects";
@@ -10,17 +11,16 @@ export const metadata: Metadata = {
   description: "The Muslim Student Association at De Anza College in Cupertino. Faith, community and service, open to every student.",
 };
 
+// Self-hosted at build time: no render-blocking request to Google on page load.
+const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], style: ["normal"], variable: "--font-newsreader", display: "swap" });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+const amiri = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-amiri", display: "swap", preload: false });
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${instrument.variable} ${amiri.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:opsz,wght@6..72,400..600&family=Instrument+Sans:wght@400;500;600&display=swap"
-        />
       </head>
       <body>
         <div id="top" />
