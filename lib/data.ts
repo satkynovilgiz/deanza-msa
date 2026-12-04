@@ -27,6 +27,8 @@ export type Officer = {
   photoPos?: string; // CSS object-position to keep the face in frame
   defaultPhoto?: boolean; // no photo yet: the site shows the officer's initials
   placeholder?: boolean; // true = still needs a real name/photo
+  /** Optional one-liner shown on hover on the Team page, e.g. "the best chai spots near campus". Empty = hidden. */
+  askMe?: string;
 };
 
 export const officers: Officer[] = [
@@ -38,6 +40,7 @@ export const officers: Officer[] = [
     photo: "/officers/web/nabiha.jpg",
     photoPos: "50% 30%",
     blurb: "Leads the board, sets the vision for the year and keeps MSA connected with campus partners.",
+    askMe: "",
   },
   {
     name: "Azlan Shafquat",
@@ -47,6 +50,7 @@ export const officers: Officer[] = [
     photo: "/officers/web/azlan.jpg",
     photoPos: "85% 75%",
     blurb: "Supports the president and runs board meetings and internal planning.",
+    askMe: "",
   },
   {
     name: "Manahil",
@@ -56,6 +60,7 @@ export const officers: Officer[] = [
     photo: "/officers/web/manahil.jpg",
     photoPos: "50% 30%",
     blurb: "Builds MSA's relationships off campus, from other MSAs to community partners and joint events.",
+    askMe: "",
   },
   {
     name: "Ilgiz Satkynov",
@@ -65,6 +70,7 @@ export const officers: Officer[] = [
     photo: "/officers/web/ilgiz.jpg",
     photoPos: "50% 40%",
     blurb: "Keeps minutes, manages the member list and sends out weekly updates.",
+    askMe: "",
   },
   {
     name: "Maryam Abdurahimova",
@@ -74,6 +80,7 @@ export const officers: Officer[] = [
     photo: "/officers/web/maryam.jpg",
     photoPos: "50% 25%",
     blurb: "Plans halaqas, socials, iftars and joint events with other MSAs.",
+    askMe: "",
   },
   {
     name: "Zaid",
@@ -82,6 +89,7 @@ export const officers: Officer[] = [
     surah: { en: "Al-Fatihah", ar: "الفاتحة" },
     defaultPhoto: true,
     blurb: "Represents MSA at De Anza's Inter-Club Council and keeps us connected with other clubs on campus.",
+    askMe: "",
   },
   {
     name: "Salehah",
@@ -91,6 +99,7 @@ export const officers: Officer[] = [
     photo: "/officers/web/salehah.jpg",
     photoPos: "50% 30%",
     blurb: "Captures the year in photos and keeps a record of MSA's events and milestones.",
+    askMe: "",
   },
 ];
 
