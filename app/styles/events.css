@@ -93,19 +93,20 @@
 /* Prayer room */
 .prayer-room {
   display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: 32px;
-  padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
 }
-.prayer-art svg { width: 88px; height: 104px; display: block; }
+.prayer-art { width: 88px; height: 104px; background: var(--emerald); }
+.prayer-art svg { width: 100%; height: 100%; display: block; }
 .prayer-info h3 { font-size: 28px; margin-top: 4px; }
 .prayer-info h3 span { color: var(--muted); }
 .prayer-info > p:last-child { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
-.prayer-jumuah { display: grid; gap: 2px; padding: 16px 20px; border-radius: 12px; background: var(--raised); font-variant-numeric: tabular-nums; }
-.prayer-jumuah span { font-size: 13px; color: var(--muted); }
+.prayer-jumuah { display: grid; gap: 2px; padding: 16px 20px; border-radius: 14px; background: var(--emerald-soft); font-variant-numeric: tabular-nums; }
+.prayer-jumuah span { font-size: 13px; color: var(--emerald-ink); font-weight: 500; }
 .prayer-jumuah strong { font-size: 16px; font-weight: 600; }
 .prayer-jumuah em { font-style: normal; font-size: 14px; color: var(--ink-2); }
 @media (max-width: 760px) {
   .prayer-room { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 16px; }
-  .prayer-art svg { width: 56px; height: 66px; }
+  .prayer-art { width: 56px; height: 66px; }
   .prayer-info h3 { font-size: 22px; }
   .prayer-jumuah { grid-column: 1 / -1; }
 }
