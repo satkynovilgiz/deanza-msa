@@ -135,7 +135,7 @@ export const events: Event[] = [
     tag: "Upcoming",
     featured: true,
     collab: ["De Anza", "Evergreen Valley", "Foothill", "Mission"],
-    blurb: "Four MSAs, one night of games. Board games, card games, snacks and a lot of laughing with the MSAs from Evergreen Valley College, Foothill and Mission College. Bring a friend!",
+    blurb: "Board games, card games and snacks with the MSAs from Evergreen Valley College, Foothill and Mission College. Bring a friend.",
   },
   {
     title: "Jumu'ah Prayer",
@@ -144,7 +144,7 @@ export const events: Event[] = [
     when: "Fridays · 1:00–2:30 PM",
     where: "Campus Center, Room 223",
     tag: "Weekly",
-    blurb: "Friday congregational prayer and khutbah on campus. Everyone is welcome to come and observe.",
+    blurb: "Friday prayer and khutbah on campus. Anyone can come and watch.",
   },
   {
     title: "Weekly Halaqa",
@@ -153,7 +153,7 @@ export const events: Event[] = [
     when: "Day & time TBA",
     where: "Location TBA",
     tag: "Weekly",
-    blurb: "A relaxed study circle: a short reflection, open discussion, and snacks afterward.",
+    blurb: "A chill study circle. Someone shares a short reflection, we talk it through, then snacks.",
   },
   {
     title: "Ramadan Iftars",
@@ -162,7 +162,7 @@ export const events: Event[] = [
     when: "Ramadan 1448 · Feb–Mar 2027",
     where: "De Anza campus",
     tag: "Upcoming",
-    blurb: "Break the fast together. Open to all students, whether you're fasting or just curious.",
+    blurb: "Break the fast with us. Come whether you're fasting or just curious.",
   },
   {
     title: "Muslim Heritage Month",
@@ -171,7 +171,7 @@ export const events: Event[] = [
     when: "Spring quarter",
     where: "De Anza campus",
     tag: "Past",
-    blurb: "Hosted with the Office of Equity and De Anza Student Government to celebrate Muslim history and culture.",
+    blurb: "We put this on with the Office of Equity and De Anza Student Government to celebrate Muslim history and culture.",
   },
   {
     title: "Islamic Bingo Night",
@@ -181,7 +181,7 @@ export const events: Event[] = [
     where: "West Valley Muslim Association, Saratoga",
     tag: "Past",
     collab: ["De Anza", "Foothill"],
-    blurb: "A joint night with Foothill MSA: bingo, prizes and a lot of laughing.",
+    blurb: "Bingo, prizes and a lot of laughs with Foothill MSA.",
   },
 ];
 
