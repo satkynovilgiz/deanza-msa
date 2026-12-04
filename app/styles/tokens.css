@@ -23,7 +23,7 @@
   --accent: var(--emerald);
   --accent-ink: var(--emerald-ink);
   --on-accent: #ffffff;
-  --brass: #8f6a08;      /* Arabic script and small gold marks */
+  --brass: #7d5c06;      /* Arabic script and small gold marks (AA on ivory) */
 
   /* Page accent, set per page with data-accent */
   --page: var(--emerald); --page-ink: var(--emerald-ink); --page-soft: var(--emerald-soft);

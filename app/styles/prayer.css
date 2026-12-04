@@ -35,11 +35,11 @@
 .pt-cell strong { font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 8px; }
 .pt-note { font-size: 13px; color: var(--muted); min-height: 20px; }
 .pt-cell.is-past strong, .pt-cell.is-past .pt-name { color: var(--muted); }
-.pt-cell.is-past .arabic { opacity: .6; }
+.pt-cell.is-past .pt-name .arabic { color: var(--muted); }
 .pt-cell.is-sunrise { background: transparent; border-style: dashed; }
 .pt-cell.is-sunrise strong { color: var(--ink-2); }
 .pt-cell.is-next { background: var(--emerald); border-color: transparent; color: var(--on-accent); box-shadow: 0 16px 32px -18px var(--emerald); }
-.pt-cell.is-next .pt-name .arabic { color: var(--saffron-soft); }
+.pt-cell.is-next .pt-name .arabic { color: currentColor; }
 .pt-cell.is-next .pt-note { color: var(--on-accent); opacity: .9; font-weight: 600; }
 
 .pt-tomorrow { margin-top: 20px; font-size: 15px; font-weight: 500; color: var(--emerald-ink); }
