@@ -88,7 +88,7 @@ export default function InternForm() {
           <circle cx="26" cy="26" r="24" fill="none" />
           <path fill="none" d="M15 27l7 7 15-16" />
         </svg>
-        <h3>JazakAllahu khayran!</h3>
+        <h3>JazakAllahu khayran</h3>
         <p>Your application is in. An officer will reach out to set up a quick 15-minute chat.</p>
         <a className="btn btn-primary" href={WHATSAPP} target="_blank" rel="noreferrer">Join the WhatsApp community</a>
       </div>
@@ -206,7 +206,7 @@ export default function InternForm() {
           <span>Would you come to Friday Jumu&apos;ah at De Anza? <b aria-hidden="true">*</b></span>
           <p className="apply-hint">Jumu&apos;ah is every Friday, 1:00–2:30 PM, in Campus Center Room 223. This helps us plan for headcount.</p>
           <div className="chips" role="radiogroup">
-            {[["Yes count me in!", "Yes, count me in!"], ["No, I am not available", "Not available"]].map(([v, l]) => (
+            {[["Yes count me in!", "Yes, count me in"], ["No, I am not available", "Not available"]].map(([v, l]) => (
               <label key={v} className="chip">
                 <input type="radio" name={E.jumuah} value={v} required />
                 <span>{l}</span>
@@ -228,10 +228,10 @@ export default function InternForm() {
       )}
 
       <div className="apply-actions">
-        {step > 0 ? <button type="button" className="btn btn-ghost" onClick={back}>← Back</button> : <span />}
+        {step > 0 ? <button type="button" className="btn btn-ghost" onClick={back}>Back</button> : <span />}
         {step < STEPS.length - 1
-          ? <button type="button" className="btn btn-primary" onClick={next}>Next →</button>
-          : <button type="submit" className="btn btn-primary btn-shine" disabled={status === "sending"}>
+          ? <button type="button" className="btn btn-primary" onClick={next}>Continue</button>
+          : <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Submit application"}
             </button>}
       </div>
