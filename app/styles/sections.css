@@ -20,3 +20,7 @@
 
 /* The closing card stands on its own: no rule above it */
 .section:has(.join) { border-top: 0; padding-top: 32px; }
+
+/* The last section on a page sits closer to the footer */
+main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 80px; }
+@media (max-width: 760px) { main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 56px; } }
