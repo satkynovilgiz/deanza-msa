@@ -125,9 +125,8 @@ export default function MosqueArch() {
           <stop offset="1" stopColor="#F8E6D4" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hm-pool" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E9A24B" />
-          <stop offset=".35" stopColor="#9C3455" />
-          <stop offset="1" stopColor="#172C6B" />
+          <stop offset="0" stopColor="#EFD3BE" />
+          <stop offset="1" stopColor="#F4EBDD" />
         </linearGradient>
         <linearGradient id="hm-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity=".55" />
@@ -166,12 +165,12 @@ export default function MosqueArch() {
 
           {/* reflection pool */}
           <rect y={HORIZON} width="420" height={560 - HORIZON} fill="url(#hm-pool)" />
-          <g mask="url(#hm-reflect-mask)" opacity=".7"><g transform={`translate(0 ${HORIZON * 2}) scale(1 -1)`}><Mosque /></g></g>
+          <g mask="url(#hm-reflect-mask)" opacity=".35"><g transform={`translate(0 ${HORIZON * 2}) scale(1 -1)`}><Mosque /></g></g>
           <rect x="0" y={HORIZON - 1} width="420" height="3" fill={OLIVE} />
-          <g stroke="#FBE3A6" strokeLinecap="round" opacity=".45">
-            <path d="M150 462 H270" strokeWidth="1.4" />
-            <path d="M120 482 H190 M226 482 H300" strokeWidth="1.2" />
-            <path d="M176 504 H244" strokeWidth="1" />
+          <g stroke="#FBF6EC" strokeLinecap="round" strokeWidth="1" opacity=".55">
+            <path d="M156 462 H264" />
+            <path d="M128 484 H292" />
+            <path d="M178 506 H242" />
           </g>
           {/* film grain */}
           <rect width="420" height="560" filter="url(#hm-grain)" opacity=".07" style={{ mixBlendMode: "multiply" }} />
