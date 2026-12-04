@@ -31,15 +31,20 @@
   .officer .blurb { display: none; }
 }
 
+/* Intern call-out: saffron, framed by a mihrab arch on the right */
 .intern {
-  margin-top: 64px; padding: 32px; border-radius: 16px; background: var(--night-2); border: 1px solid var(--night-line);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+  position: relative; overflow: hidden; isolation: isolate; margin-top: 96px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px;
+  padding: clamp(28px, 5vw, 48px); border-radius: 24px; background: var(--saffron-soft); border: 1px solid color-mix(in srgb, var(--saffron) 30%, transparent);
 }
-.intern h3 { font-size: clamp(26px, 3vw, 32px); margin-top: 4px; }
-.intern p:not(.kicker) { color: var(--night-ink-2); margin-top: 8px; max-width: 36rem; }
-.intern .btn { background: var(--night-ink); color: var(--night); }
-.intern .btn:hover { background: #fff; }
-@media (max-width: 760px) { .intern { margin-top: 40px; padding: 20px; } }
+.intern::after { content: ""; position: absolute; right: -40px; bottom: -80px; width: 260px; height: 300px; z-index: -1;
+  border: 1.5px solid var(--saffron); border-radius: 999px 999px 0 0; opacity: .5; }
+.intern .kicker { color: var(--saffron-ink); }
+.intern h3 { font-size: clamp(30px, 3.4vw, 40px); margin-top: 8px; }
+.intern p:not(.kicker) { color: var(--ink-2); margin-top: 10px; max-width: 36rem; }
+.intern .btn { background: var(--ink); color: var(--paper); }
+.intern .btn:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+@media (max-width: 760px) { .intern { margin-top: 64px; grid-template-columns: 1fr; padding: 24px 20px; border-radius: 20px; } .intern .btn { width: 100%; } }
 
 /* Home: row of arched portraits */
 .officer-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
