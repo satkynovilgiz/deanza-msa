@@ -135,6 +135,10 @@ export default function MosqueArch() {
         </linearGradient>
         <mask id="hm-reflect-mask"><rect x="0" y={HORIZON} width="420" height="140" fill="url(#hm-fade)" /></mask>
         <clipPath id="hm-clip"><path d={arch(7)} /></clipPath>
+        <filter id="hm-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
         <filter id="hm-haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28" /></filter>
         <filter id="hm-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" /></filter>
       </defs>
@@ -169,6 +173,8 @@ export default function MosqueArch() {
             <path d="M120 482 H190 M226 482 H300" strokeWidth="1.2" />
             <path d="M176 504 H244" strokeWidth="1" />
           </g>
+          {/* film grain */}
+          <rect width="420" height="560" filter="url(#hm-grain)" opacity=".07" style={{ mixBlendMode: "multiply" }} />
         </g>
 
         <path d={arch(0)} fill="none" stroke={CHAMPAGNE} strokeWidth="1.5" strokeLinejoin="round" />
