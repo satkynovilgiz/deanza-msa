@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { events as allEvents, INSTAGRAM, type Event } from "@/lib/data";
-import { EventIcon } from "./Ornaments";
+import { EventIcon, Rosette } from "./Ornaments";
 
 type Filter = "All" | "Weekly" | "Upcoming" | "Past";
 const FILTERS: Filter[] = ["All", "Weekly", "Upcoming", "Past"];
@@ -59,34 +59,6 @@ function Countdown({ start, end, now }: { start: string; end?: string; now: numb
 }
 
 /** Game pieces drawn behind the spotlight card. */
-function GameArt() {
-  const pip = (cx: number, cy: number) => <circle cx={cx} cy={cy} r="3.4" fill="#7d2529" />;
-  return (
-    <svg className="game-art" viewBox="0 0 320 260" aria-hidden="true">
-      <g>
-        <rect x="30" y="40" width="64" height="64" rx="14" fill="#f4fbf7" transform="rotate(-14 62 72)" />
-        <g transform="rotate(-14 62 72)">{pip(48, 58)}{pip(62, 72)}{pip(76, 86)}</g>
-      </g>
-      <g>
-        <rect x="200" y="22" width="52" height="52" rx="12" fill="#f3d699" transform="rotate(18 226 48)" />
-        <g transform="rotate(18 226 48)">{pip(214, 36)}{pip(238, 36)}{pip(214, 60)}{pip(238, 60)}</g>
-      </g>
-      <g>
-        <path d="M120 150 H200 a26 26 0 0 1 26 26 v14 a18 18 0 0 1 -32 11 l-12 -14 h-44 l-12 14 a18 18 0 0 1 -32 -11 v-14 a26 26 0 0 1 26 -26Z" fill="#f0cf96" />
-        <path d="M118 168 v18 M109 177 h18" stroke="#7d2529" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="196" cy="170" r="5" fill="#7d2529" /><circle cx="208" cy="182" r="5" fill="#7d2529" />
-      </g>
-      <g>
-        <rect x="248" y="130" width="50" height="70" rx="8" fill="#f4fbf7" transform="rotate(12 273 165)" />
-        <path transform="rotate(12 273 165)" d="M273 150 a14 14 0 1 0 8 26 a11 11 0 1 1 -8 -26Z" fill="#7d2529" />
-      </g>
-      <g>
-        <path d="M44 214 a14 14 0 1 1 22 0 l6 14 h-34Z" fill="#f3d699" />
-        <rect x="34" y="226" width="42" height="9" rx="4" fill="#f3d699" />
-      </g>
-    </svg>
-  );
-}
 
 /** `preview` shows only what is coming up (no filter tabs, at most three items) for the home page. */
 export default function EventsBoard({ preview = false }: { preview?: boolean }) {
@@ -118,7 +90,7 @@ export default function EventsBoard({ preview = false }: { preview?: boolean }) 
     <div className="board">
       {spotlight && (
         <article className="spotlight reveal">
-          <GameArt />
+          <Rosette className="spot-rosette" />
           <div className="spot-body">
             <p className="spot-kicker">Next up · {spotlight.when}</p>
             <h3 className="spot-title">{spotlight.title}</h3>
