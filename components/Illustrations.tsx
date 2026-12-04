@@ -91,7 +91,7 @@ export function NightScene() {
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: campus skyline at night under a crescent moon">
       <defs>
         <linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#071310" /><stop offset=".6" stopColor="#0f4a3b" /><stop offset="1" stopColor="#17735c" />
+          <stop offset="0" stopColor="#120f1a" /><stop offset=".6" stopColor="#2e2340" /><stop offset="1" stopColor="#5a2f44" />
         </linearGradient>
       </defs>
       <rect width="400" height="300" fill="url(#sky-night)" />
@@ -103,13 +103,13 @@ export function NightScene() {
       <Lantern x={150} y={86} s={0.8} len={26} d={0.6} />
       <Lantern x={240} y={72} s={0.7} len={18} d={1.1} />
       <Lantern x={355} y={66} s={0.7} len={18} d={0.3} />
-      <Skyline fill="#0b2a22" y={222} />
+      <Skyline fill="#1f1a2b" y={222} />
       <g fill="#ffd98a">
         {[[30, 222], [44, 222], [100, 222], [132, 222], [176, 210], [188, 210], [176, 226], [222, 240], [300, 232], [326, 232]].map(([x, y], i) => (
           <rect key={i} x={x} y={y} width="6" height="8" rx="1" className="tw" style={{ animationDelay: `${i * 0.5}s`, animationDuration: "5s" }} />
         ))}
       </g>
-      <g fill="#071a14">
+      <g fill="#141120">
         <circle cx="20" cy="280" r="26" /><circle cx="48" cy="290" r="20" /><circle cx="370" cy="284" r="28" />
         <rect x="0" y="282" width="400" height="20" />
       </g>
@@ -119,12 +119,12 @@ export function NightScene() {
 
 export function IftarScene() {
   const people: Omit<PersonProps, "y">[] = [
-    { x: 58, body: "#17735c", skin: "#8d5524", hijab: "#b7832a" },
+    { x: 58, body: "#5a2f44", skin: "#8d5524", hijab: "#b7832a" },
     { x: 116, body: "#f3e3c2", skin: "#e0ac69", kufi: true },
-    { x: 174, body: "#0f4a3b", skin: "#c68b59", hijab: "#6fd4b3" },
+    { x: 174, body: "#2e2340", skin: "#c68b59", hijab: "#e7b98a" },
     { x: 232, body: "#b7832a", skin: "#6b4226" },
-    { x: 290, body: "#1f3b33", skin: "#f1c27d", hijab: "#dcefe6" },
-    { x: 346, body: "#17735c", skin: "#c68b59", kufi: true },
+    { x: 290, body: "#2e2638", skin: "#f1c27d", hijab: "#efe4d3" },
+    { x: 346, body: "#5a2f44", skin: "#c68b59", kufi: true },
   ];
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: students sharing an iftar meal at sunset">
@@ -142,13 +142,13 @@ export function IftarScene() {
       <Lantern x={318} y={52} s={0.7} len={40} d={0.8} />
       {people.map((p, i) => <Person key={i} {...p} y={236} s={1.08} />)}
       <rect x="14" y="224" width="372" height="13" rx="4" fill="#f3e3c2" />
-      <rect x="14" y="237" width="372" height="70" fill="#17735c" />
+      <rect x="14" y="237" width="372" height="70" fill="#5a2f44" />
       <path d="M14 250 H386 M14 262 H386" stroke="#b7832a" strokeWidth="2" strokeDasharray="10 6" />
       {people.map((p, i) => (
         <g key={i}>
           <ellipse cx={p.x} cy={228} rx="15" ry="3.6" fill="#ffffff" />
           <ellipse cx={p.x - 3} cy={226} rx="3" ry="1.8" fill="#6b3b1f" /><ellipse cx={p.x + 4} cy={226.5} rx="3" ry="1.8" fill="#6b3b1f" />
-          <rect x={p.x + 17} y={214} width="6" height="12" rx="1.5" fill="#dcefe6" opacity=".85" />
+          <rect x={p.x + 17} y={214} width="6" height="12" rx="1.5" fill="#efe4d3" opacity=".85" />
         </g>
       ))}
     </svg>
@@ -158,19 +158,19 @@ export function IftarScene() {
 export function HalaqaScene() {
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a study circle sitting together on a rug with tea">
-      <rect width="400" height="300" fill="#1f3b33" />
-      <rect y="196" width="400" height="104" fill="#2a4a40" />
+      <rect width="400" height="300" fill="#2e2638" />
+      <rect y="196" width="400" height="104" fill="#3a3046" />
       {/* arched window */}
-      <path d="M150 170 V80 A50 50 0 0 1 250 80 V170Z" fill="#0c1f19" stroke="#b7832a" strokeWidth="4" />
+      <path d="M150 170 V80 A50 50 0 0 1 250 80 V170Z" fill="#17131f" stroke="#b7832a" strokeWidth="4" />
       <Stars pts={[[170, 90, 1.3], [200, 70, 1.6], [228, 100, 1.1], [186, 130, 1], [220, 140, 1.3]]} />
       <Crescent x={214} y={92} r={10} glow={false} />
       {/* shelf */}
-      <rect x="28" y="70" width="88" height="110" fill="#0f2a23" />
-      {[[34, 78, "#b7832a"], [44, 82, "#6fd4b3"], [54, 76, "#f3e3c2"], [66, 80, "#c4604a"], [78, 76, "#17735c"], [90, 84, "#dcefe6"]].map(([x, y, c], i) => (
+      <rect x="28" y="70" width="88" height="110" fill="#221c30" />
+      {[[34, 78, "#b7832a"], [44, 82, "#e7b98a"], [54, 76, "#f3e3c2"], [66, 80, "#c4604a"], [78, 76, "#5a2f44"], [90, 84, "#efe4d3"]].map(([x, y, c], i) => (
         <rect key={i} x={x as number} y={y as number} width="9" height={(110 - (y as number)) / 1} fill={c as string} />
       ))}
       <rect x="28" y="110" width="88" height="4" fill="#b7832a" />
-      {[[34, 120, "#dcefe6"], [46, 124, "#b7832a"], [58, 118, "#17735c"], [70, 122, "#f3e3c2"]].map(([x, y, c], i) => (
+      {[[34, 120, "#efe4d3"], [46, 124, "#b7832a"], [58, 118, "#5a2f44"], [70, 122, "#f3e3c2"]].map(([x, y, c], i) => (
         <rect key={i} x={x as number} y={y as number} width="10" height={176 - (y as number)} fill={c as string} />
       ))}
       {/* lamp */}
@@ -180,14 +180,14 @@ export function HalaqaScene() {
       {/* rug + people */}
       <ellipse cx="200" cy="252" rx="176" ry="44" fill="#8a3b2e" />
       <ellipse cx="200" cy="252" rx="156" ry="34" fill="none" stroke="#f3d699" strokeWidth="2" strokeDasharray="6 5" />
-      <Person x={120} y={238} s={0.82} body="#17735c" skin="#e0ac69" hijab="#dcefe6" />
+      <Person x={120} y={238} s={0.82} body="#5a2f44" skin="#e0ac69" hijab="#efe4d3" />
       <Person x={200} y={232} s={0.82} body="#f3e3c2" skin="#8d5524" kufi />
-      <Person x={280} y={238} s={0.82} body="#b7832a" skin="#c68b59" hijab="#0f4a3b" />
+      <Person x={280} y={238} s={0.82} body="#b7832a" skin="#c68b59" hijab="#2e2340" />
       <ellipse cx="200" cy="254" rx="34" ry="8" fill="#b7832a" />
-      <path d="M190 250 q-2 -14 10 -14 q12 0 10 14Z" fill="#dcefe6" />
+      <path d="M190 250 q-2 -14 10 -14 q12 0 10 14Z" fill="#efe4d3" />
       <rect x="168" y="246" width="8" height="7" rx="2" fill="#f3e3c2" /><rect x="224" y="246" width="8" height="7" rx="2" fill="#f3e3c2" />
       <path className="steam" d="M200 232 q-5 -8 0 -16 q5 -8 0 -16" stroke="#f3e3c2" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <Person x={70} y={300} s={1.15} body="#0f4a3b" skin="#6b4226" back />
+      <Person x={70} y={300} s={1.15} body="#2e2340" skin="#6b4226" back />
       <Person x={330} y={300} s={1.15} body="#c4604a" hijab="#f3e3c2" back />
     </svg>
   );
@@ -200,22 +200,22 @@ export function JumuahScene() {
       return k === 1
         ? <Person key={`${y}-${x}`} x={x} y={y} s={s} body="#f3e3c2" back kufi />
         : k === 3
-          ? <Person key={`${y}-${x}`} x={x} y={y} s={s} body="#1f3b33" back />
-          : <Person key={`${y}-${x}`} x={x} y={y} s={s} body={k === 0 ? "#dcefe6" : "#b7832a"} back />;
+          ? <Person key={`${y}-${x}`} x={x} y={y} s={s} body="#2e2638" back />
+          : <Person key={`${y}-${x}`} x={x} y={y} s={s} body={k === 0 ? "#efe4d3" : "#b7832a"} back />;
     });
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: rows of worshippers at Friday prayer under arched windows">
-      <rect width="400" height="300" fill="#0f4a3b" />
+      <rect width="400" height="300" fill="#2e2340" />
       {[60, 340].map((x) => (
         <g key={x}>
           <path d={`M${x - 26} 150 V70 A26 26 0 0 1 ${x + 26} 70 V150Z`} fill="#f3d699" opacity=".9" />
           <polygon points={`${x - 26},150 ${x + 26},150 ${x + (x < 200 ? 90 : -10)},300 ${x - (x < 200 ? 10 : 90)},300`} fill="#f3d699" className="beam" />
         </g>
       ))}
-      <path d="M160 170 V90 A40 40 0 0 1 240 90 V170Z" fill="#0c1f19" stroke="#b7832a" strokeWidth="5" />
+      <path d="M160 170 V90 A40 40 0 0 1 240 90 V170Z" fill="#17131f" stroke="#b7832a" strokeWidth="5" />
       <path d="M176 170 V100 A24 24 0 0 1 224 100 V170Z" fill="none" stroke="#b7832a" strokeWidth="2" />
       <g transform="translate(200 116) scale(.32)"><g fill="none" stroke="#f3d699" strokeWidth="6"><rect x="-28" y="-28" width="56" height="56" /><rect x="-28" y="-28" width="56" height="56" transform="rotate(45)" /></g></g>
-      <rect y="170" width="400" height="130" fill="#17735c" />
+      <rect y="170" width="400" height="130" fill="#5a2f44" />
       {[186, 222, 262].map((y) => <rect key={y} y={y} width="400" height="3" fill="#b7832a" opacity=".6" />)}
       {row(214, 0.75, [52, 100, 148, 196, 244, 292, 340], 0)}
       {row(256, 0.95, [40, 100, 160, 220, 280, 340], 1)}
@@ -227,30 +227,30 @@ export function JumuahScene() {
 export function StudyScene() {
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: friends studying late with laptops and tea">
-      <rect width="400" height="300" fill="#10261f" />
-      <rect x="250" y="34" width="120" height="110" rx="6" fill="#071310" stroke="#2a4a40" strokeWidth="6" />
-      <path d="M310 34 V144 M250 89 H370" stroke="#2a4a40" strokeWidth="4" />
+      <rect width="400" height="300" fill="#1d1826" />
+      <rect x="250" y="34" width="120" height="110" rx="6" fill="#120f1a" stroke="#3a3046" strokeWidth="6" />
+      <path d="M310 34 V144 M250 89 H370" stroke="#3a3046" strokeWidth="4" />
       <Stars pts={[[266, 50, 1.2], [292, 74, 1], [334, 54, 1.4], [356, 110, 1], [276, 120, 1.2], [340, 128, 1]]} />
       <Crescent x={344} y={74} r={11} glow={false} />
       <path d="M60 60 L90 130" stroke="#b7832a" strokeWidth="4" /><path d="M44 54 L82 48 L70 70Z" fill="#b7832a" />
       <polygon points="58,64 74,60 160,214 10,214" fill="#ffd98a" opacity=".1" className="flicker" />
-      <Person x={110} y={214} s={1.15} body="#17735c" skin="#c68b59" hijab="#b7832a" />
+      <Person x={110} y={214} s={1.15} body="#5a2f44" skin="#c68b59" hijab="#b7832a" />
       <Person x={200} y={206} s={1.15} body="#f3e3c2" skin="#8d5524" />
-      <Person x={292} y={214} s={1.15} body="#b7832a" skin="#f1c27d" hijab="#dcefe6" />
+      <Person x={292} y={214} s={1.15} body="#b7832a" skin="#f1c27d" hijab="#efe4d3" />
       <rect x="0" y="206" width="400" height="16" fill="#8a5a2b" />
       <rect x="0" y="222" width="400" height="80" fill="#5c3a1c" />
       {[110, 200, 292].map((x, i) => (
         <g key={x}>
-          <path d={`M${x - 26} 206 L${x - 22} 176 H${x + 22} L${x + 26} 206Z`} fill="#2a4a40" />
-          <path d={`M${x - 19} 202 L${x - 16} 180 H${x + 16} L${x + 19} 202Z`} fill="#6fd4b3" className="tw" style={{ animationDuration: "6s", animationDelay: `${i}s` }} />
-          <rect x={x - 32} y={204} width="64" height="4" rx="2" fill="#2a4a40" />
+          <path d={`M${x - 26} 206 L${x - 22} 176 H${x + 22} L${x + 26} 206Z`} fill="#3a3046" />
+          <path d={`M${x - 19} 202 L${x - 16} 180 H${x + 16} L${x + 19} 202Z`} fill="#e7b98a" className="tw" style={{ animationDuration: "6s", animationDelay: `${i}s` }} />
+          <rect x={x - 32} y={204} width="64" height="4" rx="2" fill="#3a3046" />
         </g>
       ))}
       <rect x="150" y="190" width="14" height="16" rx="3" fill="#f3e3c2" />
       <path className="steam" d="M157 186 q-4 -7 0 -14 q4 -7 0 -14" stroke="#f3e3c2" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <rect x="340" y="190" width="14" height="16" rx="3" fill="#dcefe6" />
+      <rect x="340" y="190" width="14" height="16" rx="3" fill="#efe4d3" />
       <path className="steam" style={{ animationDelay: "1.2s" }} d="M347 186 q-4 -7 0 -14 q4 -7 0 -14" stroke="#f3e3c2" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <rect x="20" y="186" width="44" height="8" fill="#c4604a" /><rect x="24" y="194" width="40" height="7" fill="#17735c" /><rect x="18" y="201" width="46" height="6" fill="#f3e3c2" />
+      <rect x="20" y="186" width="44" height="8" fill="#c4604a" /><rect x="24" y="194" width="40" height="7" fill="#5a2f44" /><rect x="18" y="201" width="46" height="6" fill="#f3e3c2" />
     </svg>
   );
 }
@@ -260,7 +260,7 @@ export function ServiceScene() {
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: volunteers packing boxes for a community drive">
       <defs>
         <linearGradient id="sky-service" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#bfe3d4" /><stop offset="1" stopColor="#f3f6f2" />
+          <stop offset="0" stopColor="#e8d9c2" /><stop offset="1" stopColor="#f6f1e7" />
         </linearGradient>
       </defs>
       <rect width="400" height="300" fill="url(#sky-service)" />
@@ -268,10 +268,10 @@ export function ServiceScene() {
         <g className="spin-slow">{Array.from({ length: 12 }, (_, i) => <rect key={i} x="-2" y="-46" width="4" height="12" rx="2" fill="#b7832a" transform={`rotate(${i * 30})`} />)}</g>
         <circle r="26" fill="#f3d699" />
       </g>
-      <g fill="#17735c"><circle cx="50" cy="170" r="34" /><circle cx="84" cy="182" r="26" /><rect x="58" y="190" width="8" height="40" fill="#5c3a1c" /></g>
-      <rect y="226" width="400" height="74" fill="#9fcfb8" />
-      <rect x="150" y="196" width="220" height="12" rx="3" fill="#0f4a3b" />
-      <rect x="160" y="208" width="8" height="40" fill="#0f4a3b" /><rect x="352" y="208" width="8" height="40" fill="#0f4a3b" />
+      <g fill="#5a2f44"><circle cx="50" cy="170" r="34" /><circle cx="84" cy="182" r="26" /><rect x="58" y="190" width="8" height="40" fill="#5c3a1c" /></g>
+      <rect y="226" width="400" height="74" fill="#d9c3a5" />
+      <rect x="150" y="196" width="220" height="12" rx="3" fill="#2e2340" />
+      <rect x="160" y="208" width="8" height="40" fill="#2e2340" /><rect x="352" y="208" width="8" height="40" fill="#2e2340" />
       {[[178, 166], [222, 166], [266, 166], [200, 134], [244, 134], [310, 166]].map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <rect width="40" height="30" rx="2" fill="#c99a5b" stroke="#8a5a2b" strokeWidth="1.5" />
@@ -279,10 +279,10 @@ export function ServiceScene() {
           <path d="M20 23 l-5 -5 a3.2 3.2 0 0 1 5 -4 a3.2 3.2 0 0 1 5 4z" fill="#c4604a" />
         </g>
       ))}
-      <Person x={120} y={262} s={1.2} body="#17735c" skin="#8d5524" hijab="#b7832a" />
+      <Person x={120} y={262} s={1.2} body="#5a2f44" skin="#8d5524" hijab="#b7832a" />
       <g transform="translate(120 222)"><rect x="-18" y="-6" width="36" height="26" rx="2" fill="#c99a5b" stroke="#8a5a2b" strokeWidth="1.5" /></g>
       <Person x={260} y={290} s={1.25} body="#f3e3c2" skin="#c68b59" kufi />
-      <Person x={350} y={292} s={1.2} body="#b7832a" skin="#e0ac69" hijab="#0f4a3b" />
+      <Person x={350} y={292} s={1.2} body="#b7832a" skin="#e0ac69" hijab="#2e2340" />
       {[[210, 120, 0], [240, 110, 1.3], [290, 124, 2.4]].map(([x, y, d], i) => (
         <path key={i} className="float-up" style={{ animationDelay: `${d}s` }} transform={`translate(${x} ${y})`} d="M0 6 l-6 -6 a4 4 0 0 1 6 -5 a4 4 0 0 1 6 5z" fill="#c4604a" />
       ))}
@@ -296,7 +296,7 @@ export function JoinSkyline() {
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <Stars pts={STARS.slice(0, 11)} fill="#f3d699" />
       <Crescent x={330} y={70} r={22} fill="#f3d699" />
-      <Skyline fill="#0f4a3b" y={236} />
+      <Skyline fill="#2e2340" y={236} />
     </svg>
   );
 }
@@ -320,7 +320,7 @@ export function PillarArt({ kind }: { kind: "faith" | "community" | "service" })
   if (kind === "faith")
     return (
       <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="64" r="44" fill="var(--jade-soft)" />
+        <circle cx="60" cy="64" r="44" fill="var(--raised)" />
         <Lantern x={60} y={40} s={1.3} len={30} />
         <g fill="var(--brass)"><circle cx="22" cy="30" r="2" className="tw" /><circle cx="98" cy="42" r="2.4" className="tw" style={{ animationDelay: "1s" }} /><circle cx="94" cy="96" r="1.8" className="tw" style={{ animationDelay: "2s" }} /></g>
       </svg>
@@ -328,12 +328,12 @@ export function PillarArt({ kind }: { kind: "faith" | "community" | "service" })
   if (kind === "community")
     return (
       <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="64" r="44" fill="var(--jade-soft)" />
+        <circle cx="60" cy="64" r="44" fill="var(--raised)" />
         <ellipse cx="60" cy="96" rx="40" ry="7" fill="var(--brass)" opacity=".35" />
         {[[34, 0], [78, 1.4]].map(([x, d]) => (
           <g key={x}>
-            <path d={`M${x - 14} 66 H${x + 14} L${x + 10} 92 H${x - 10}Z`} fill="var(--jade)" />
-            <path d={`M${x + 13} 72 a7 7 0 0 1 0 12`} fill="none" stroke="var(--jade)" strokeWidth="3" />
+            <path d={`M${x - 14} 66 H${x + 14} L${x + 10} 92 H${x - 10}Z`} fill="var(--accent)" />
+            <path d={`M${x + 13} 72 a7 7 0 0 1 0 12`} fill="none" stroke="var(--accent)" strokeWidth="3" />
             <path className="steam" style={{ animationDelay: `${d}s` }} d={`M${x} 60 q-5 -8 0 -16 q5 -8 0 -16`} stroke="var(--brass)" strokeWidth="2.4" fill="none" strokeLinecap="round" />
           </g>
         ))}
@@ -342,9 +342,9 @@ export function PillarArt({ kind }: { kind: "faith" | "community" | "service" })
     );
   return (
     <svg viewBox="0 0 120 120" aria-hidden="true">
-      <circle cx="60" cy="64" r="44" fill="var(--jade-soft)" />
+      <circle cx="60" cy="64" r="44" fill="var(--raised)" />
       <path className="beat" d="M60 64 l-18 -18 a11 11 0 0 1 18 -14 a11 11 0 0 1 18 14z" fill="#c4604a" />
-      <path d="M18 84 Q30 70 46 76 L60 84 L74 76 Q90 70 102 84 L92 100 H28Z" fill="var(--jade)" />
+      <path d="M18 84 Q30 70 46 76 L60 84 L74 76 Q90 70 102 84 L92 100 H28Z" fill="var(--accent)" />
       <path d="M46 76 Q52 86 60 84 Q68 86 74 76" fill="none" stroke="var(--paper)" strokeWidth="2" />
     </svg>
   );

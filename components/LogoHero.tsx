@@ -1,6 +1,6 @@
-// Animated hero art inspired by the De Anza MSA logo: a maroon crescent with gold lattice,
+// Hero emblem drawn from the De Anza MSA logo: a maroon crescent with gold lattice,
 // a gold mosque, a ring of lettering, hanging stars and a soft domed skyline.
-// Layers use --hx/--hy (set on .hero by <Motion />) for mouse parallax. All motion classes live in globals.css.
+// Static on purpose: it sits inside the arch window in the hero.
 
 const MAROON = "#8f2b2f";
 
@@ -18,16 +18,15 @@ const HANGING: [number, number, number, number][] = [
   [330, 70, 11, 0], [362, 120, 9, 0.4], [394, 52, 12, 0.9], [424, 150, 10, 0.2], [452, 92, 8, 1.2], [132, 46, 8, 0.7], [104, 96, 9, 1.5],
 ];
 
-const SPARKS: [number, number, number][] = [[250, 18, 0], [482, 250, 0.8], [250, 482, 1.6], [18, 250, 2.4], [414, 86, 1.2], [86, 414, 2]];
 
 export default function LogoHero() {
   return (
-    <svg className="logo-hero" viewBox="0 0 500 500" role="img" aria-label="Animated De Anza MSA emblem: a crescent moon with a golden mosque">
+    <svg className="logo-hero" viewBox="0 0 500 500" role="img" aria-label="De Anza MSA emblem: a crescent moon with a golden mosque">
       <defs>
         <radialGradient id="lh-disc" cx="50%" cy="42%" r="60%">
-          <stop offset="0" stopColor="#e3f3ed" />
-          <stop offset=".7" stopColor="#b9ddd1" />
-          <stop offset="1" stopColor="#9fcdbf" />
+          <stop offset="0" stopColor="#eef1e8" />
+          <stop offset=".7" stopColor="#d3dfd0" />
+          <stop offset="1" stopColor="#bccdbb" />
         </radialGradient>
         <radialGradient id="lh-glow">
           <stop offset="0" stopColor="#f3d699" stopOpacity=".55" />
@@ -36,9 +35,7 @@ export default function LogoHero() {
         <linearGradient id="lh-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f6e2ae" />
           <stop offset=".45" stopColor="#d7ad5e" />
-          <stop offset=".55" stopColor="#fff3cf">
-            <animate attributeName="offset" values="-.2;1.2" dur="4.5s" repeatCount="indefinite" />
-          </stop>
+          <stop offset=".55" stopColor="#f2dca4" />
           <stop offset=".65" stopColor="#c9963f" />
           <stop offset="1" stopColor="#a8772a" />
         </linearGradient>
@@ -75,13 +72,10 @@ export default function LogoHero() {
       {/* Ring + rotating lettering */}
       <circle className="lh-ring" cx="250" cy="250" r="228" fill="none" stroke="#fff" strokeWidth="2.4" pathLength={1} />
       <g className="lh-orbit">
-        <text className="lh-letters" fontSize="14.5" letterSpacing="5.2" fill="var(--jade)">
-          <textPath href="#lh-text-arc">DE ANZA MSA ✦ MUSLIM STUDENT ASSOCIATION ✦ DE ANZA COLLEGE ✦ CUPERTINO ✦</textPath>
+        <text className="lh-letters" fontSize="14.5" letterSpacing="5.2" fill="#8f2b2f" opacity=".75">
+          <textPath href="#lh-text-arc">DE ANZA MSA · MUSLIM STUDENT ASSOCIATION · DE ANZA COLLEGE · CUPERTINO ·</textPath>
         </text>
       </g>
-
-      {/* Glow behind crescent */}
-      <circle cx="240" cy="250" r="170" fill="url(#lh-glow)" className="lh-breathe" />
 
       {/* Crescent */}
       <g className="lh-layer lh-l2">
@@ -126,20 +120,13 @@ export default function LogoHero() {
 
       {/* Hanging stars */}
       <g className="lh-layer lh-l4">
-        {HANGING.map(([x, len, r, d], i) => (
-          <g key={i} className="lh-hang" style={{ animationDelay: `${0.9 + i * 0.12}s` }}>
-            <g className="sway" style={{ animationDelay: `${d}s`, animationDuration: `${3.6 + (i % 3)}s` }}>
+        {HANGING.map(([x, len, r], i) => (
+          <g key={i}>
+            <g>
               <line x1={x} y1={-4} x2={x} y2={len} stroke="#fff" strokeWidth="1.2" opacity=".85" />
-              <Star5 x={x} y={len + r * 0.8} r={r} className="lh-star" style={{ animationDelay: `${d * 2}s` }} />
+              <Star5 x={x} y={len + r * 0.8} r={r} style={{ fill: "#fff" }} />
             </g>
           </g>
-        ))}
-      </g>
-
-      {/* Orbiting sparkles */}
-      <g className="lh-sparkles">
-        {SPARKS.map(([x, y, d], i) => (
-          <path key={i} transform={`translate(${x} ${y})`} d="M0 -7 L1.6 -1.6 L7 0 L1.6 1.6 L0 7 L-1.6 1.6 L-7 0 L-1.6 -1.6Z" fill="var(--brass)" className="tw" style={{ animationDelay: `${d}s` }} />
         ))}
       </g>
     </svg>
