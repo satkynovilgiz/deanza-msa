@@ -109,12 +109,16 @@ export function Gallery() {
   );
 }
 
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+/** Round portrait, or the officer's initials when there is no photo yet. */
 function Avatar({ o, sizes }: { o: (typeof officers)[number]; sizes: string }) {
+  if (!o.photo) {
+    return <div className="avatar initials" role="img" aria-label={`${o.name}, ${o.role}`}><span aria-hidden="true">{initials(o.name)}</span></div>;
+  }
   return (
-    <div className={`avatar ${o.defaultPhoto ? "default-pfp" : ""}`}>
-      {o.photo
-        ? <Image src={o.photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
-        : <svg viewBox="0 0 100 125" role="img" aria-label={`${o.name}, ${o.role}`}><circle cx="50" cy="56" r="18" /><path d="M14 125 Q14 86 50 86 Q86 86 86 125Z" /></svg>}
+    <div className="avatar">
+      <Image src={o.photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
     </div>
   );
 }

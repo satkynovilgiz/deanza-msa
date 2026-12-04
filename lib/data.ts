@@ -25,7 +25,7 @@ export type Officer = {
   surah?: { en: string; ar: string }; // favorite surah
   photo?: string; // e.g. "/officers/web/nabiha.jpg"
   photoPos?: string; // CSS object-position to keep the face in frame
-  defaultPhoto?: boolean; // true = show a plain profile silhouette instead of a photo
+  defaultPhoto?: boolean; // no photo yet: the site shows the officer's initials
   placeholder?: boolean; // true = still needs a real name/photo
 };
 
