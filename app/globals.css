@@ -2,6 +2,7 @@
 
 /* De Anza MSA styles, one file per area. Order matters: later files override earlier ones. */
 @import "./styles/tokens.css";
+@import "./styles/patterns.css";
 @import "./styles/base.css";
 @import "./styles/buttons.css";
 @import "./styles/nav.css";

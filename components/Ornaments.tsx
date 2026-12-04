@@ -1,0 +1,47 @@
+// Small ornaments drawn from Islamic geometry. No figures, only shapes.
+
+/** Eight-point star (Rub el Hizb): two squares, one turned 45°. */
+export function Star8({ className, filled = false }: { className?: string; filled?: boolean }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <g fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="5" strokeLinejoin="round">
+        <rect x="21" y="21" width="58" height="58" />
+        <rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)" />
+      </g>
+      {!filled && <circle cx="50" cy="50" r="8" fill="currentColor" />}
+    </svg>
+  );
+}
+
+/**
+ * A hanging lantern (fanous). `len` is the cord length in px of the 60×120 drawing.
+ * The .lantern class gives it a slow sway; it stops for reduced-motion users.
+ */
+export function Lantern({ len = 40, delay = 0, className = "" }: { len?: number; delay?: number; className?: string }) {
+  const h = len + 96;
+  return (
+    <svg viewBox={`0 0 60 ${h}`} className={`lantern ${className}`} style={{ animationDelay: `${delay}s` }} aria-hidden="true">
+      <line x1="30" y1="0" x2="30" y2={len} stroke="var(--saffron)" strokeWidth="1.2" />
+      <g transform={`translate(0 ${len})`}>
+        <circle cx="30" cy="4" r="3.5" fill="none" stroke="var(--saffron)" strokeWidth="1.5" />
+        <path d="M20 16 L30 7 L40 16Z" fill="var(--saffron)" />
+        <rect x="16" y="16" width="28" height="5" rx="1.5" fill="var(--saffron)" />
+        <path d="M18 21 H42 L46 40 L42 64 H18 L14 40Z" fill="var(--lantern-glass)" stroke="var(--saffron)" strokeWidth="1.5" />
+        <path d="M30 21 V64 M14 40 H46 M22 21 L18 40 L22 64 M38 21 L42 40 L38 64" fill="none" stroke="var(--saffron)" strokeWidth="1" opacity=".7" />
+        <path d="M30 31 L33 37 L39 40 L33 43 L30 49 L27 43 L21 40 L27 37Z" fill="var(--saffron)" opacity=".9" />
+        <rect x="16" y="64" width="28" height="5" rx="1.5" fill="var(--saffron)" />
+        <path d="M20 69 H40 L30 82Z" fill="var(--saffron)" />
+        <line x1="30" y1="82" x2="30" y2="92" stroke="var(--saffron)" strokeWidth="1.5" />
+      </g>
+    </svg>
+  );
+}
+
+/** Crescent moon. */
+export function Crescent({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <path d="M62 10 A42 42 0 1 0 62 90 A34 34 0 0 1 62 10Z" fill="currentColor" />
+    </svg>
+  );
+}

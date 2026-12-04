@@ -1,0 +1,24 @@
+/*
+  Geometric patterns from Islamic tile work, drawn as one inline SVG tile:
+  an eight-point star (two squares) joined to its neighbours in a girih-style lattice.
+  The tile is a mask, so the colour follows the page accent and the theme.
+*/
+:root { --girih: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M32 0v12.2M32 51.8V64M0 32h12.2M51.8 32H64M0 0l18 18M64 0L46 18M0 64l18-18M64 64L46 46'/%3E%3C/g%3E%3C/svg%3E"); }
+
+.pattern {
+  background-color: var(--page);
+  -webkit-mask-image: var(--girih); mask-image: var(--girih);
+  -webkit-mask-size: var(--tile, 64px); mask-size: var(--tile, 64px);
+}
+
+/* Thin decorative band under inner page headers */
+.pattern-band { height: 40px; opacity: .22; --tile: 40px; }
+
+/* Lantern glass glows warmer at night */
+:root { --lantern-glass: #fbf1d6; }
+:root[data-theme="dark"] { --lantern-glass: #f3c96a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lantern-glass: #f3c96a; } }
+
+.lantern { display: block; transform-origin: 50% 0; animation: sway 7s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@media (prefers-reduced-motion: reduce) { .lantern { animation: none; } }
