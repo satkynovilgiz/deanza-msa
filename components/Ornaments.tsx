@@ -67,3 +67,39 @@ export function Rosette({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Icons for the three pillars: a star for faith, interlaced arches for community, an olive branch for service. */
+export function PillarIcon({ kind }: { kind: "faith" | "community" | "service" }) {
+  const line = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      {kind === "faith" && (
+        <g {...line}>
+          <rect x="12" y="12" width="24" height="24" />
+          <rect x="12" y="12" width="24" height="24" transform="rotate(45 24 24)" />
+          <circle cx="24" cy="24" r="4" fill="currentColor" stroke="none" />
+        </g>
+      )}
+      {kind === "community" && (
+        <g {...line}>
+          <path d="M6 40 V24 a8 8 0 0 1 16 0 V40" />
+          <path d="M16 40 V20 a8 8 0 0 1 16 0 V40" />
+          <path d="M26 40 V24 a8 8 0 0 1 16 0 V40" />
+          <path d="M4 40 H44" />
+        </g>
+      )}
+      {kind === "service" && (
+        <g {...line}>
+          <path d="M10 40 C18 32 26 20 38 8" />
+          {[[16, 32, -40], [21, 26, -40], [26, 20, -40], [31, 14, -40]].map(([x, y, a], i) => (
+            <g key={i}>
+              <ellipse cx={x - 4} cy={y - 3} rx="5" ry="2.4" transform={`rotate(${a + 80} ${x - 4} ${y - 3})`} />
+              <ellipse cx={x + 3} cy={y + 3} rx="5" ry="2.4" transform={`rotate(${a + 10} ${x + 3} ${y + 3})`} />
+            </g>
+          ))}
+          <circle cx="36" cy="16" r="3" fill="currentColor" stroke="none" />
+        </g>
+      )}
+    </svg>
+  );
+}

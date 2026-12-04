@@ -1,7 +1,8 @@
 // Sections shared across pages. Content comes from lib/data.ts.
 import Image from "next/image";
 import Link from "next/link";
-import { JoinSkyline, PillarArt, scenes } from "./Illustrations";
+import { JoinSkyline, scenes } from "./Illustrations";
+import { PillarIcon } from "./Ornaments";
 import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
 /** Title block at the top of every inner page, with a picture in the arch window. */
@@ -41,13 +42,15 @@ export function SectionHead({ kicker, title, text, link }: {
   );
 }
 
+const PILLAR_ACCENT = { faith: "emerald", community: "lapis", service: "rose" } as const;
+
 export function Pillars() {
   return (
     <div className="pillars">
       {pillars.map((p) => (
-        <article key={p.title} className="pillar reveal">
+        <article key={p.title} className="pillar reveal" data-accent={PILLAR_ACCENT[p.art]}>
           <div className="pillar-top">
-            <div className="pillar-art"><PillarArt kind={p.art} /></div>
+            <div className="pillar-icon"><PillarIcon kind={p.art} /></div>
             <p className="arabic" lang="ar">{p.arabic}</p>
           </div>
           <h3>{p.title}</h3>
