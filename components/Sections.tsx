@@ -171,6 +171,8 @@ function SurahPill({ o }: { o: Officer }) {
 /** Team page: every officer gets the same card in one even grid. */
 export function Officers() {
   return (
+    <>
+    <h2 className="sr-only">Officers</h2>
     <div className="officers">
       {officers.map((o) => (
         <article key={o.role} className="officer reveal">
@@ -183,6 +185,7 @@ export function Officers() {
         </article>
       ))}
     </div>
+    </>
   );
 }
 
