@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HalaqaScene } from "@/components/Illustrations";
 import { Officers, PageHeader } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
 
@@ -11,12 +10,11 @@ export const metadata: Metadata = {
 
 export default function Team() {
   return (
-    <>
+    <div data-accent="saffron">
       <PageHeader
         kicker="2026–27 board"
         title="Meet the officers"
         lede="The students who keep MSA running. Have an idea for an event? Any of us would love to hear it."
-        art={<HalaqaScene />}
       />
 
       <section className="section band-dark">
@@ -34,6 +32,6 @@ export default function Team() {
           )}
         </div>
       </section>
-    </>
+    </div>
   );
 }

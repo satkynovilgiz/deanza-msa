@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LogoHero from "@/components/LogoHero";
 import PrayerTimes from "@/components/PrayerTimes";
 import { Gallery, PageHeader, Pillars, PrayerRoom, SectionHead } from "@/components/Sections";
 import { INSTAGRAM, PRAYER_ROOM } from "@/lib/data";
@@ -21,12 +20,11 @@ const faq: { q: string; a: React.ReactNode }[] = [
 
 export default function About() {
   return (
-    <>
+    <div data-accent="lapis">
       <PageHeader
         kicker="About MSA"
         title="A student-run club for faith, friends and service"
         lede="MSA is De Anza's Muslim Student Association. We plan prayer, study circles, socials and service, and we welcome students of every background."
-        art={<div className="arch-emblem"><LogoHero /></div>}
       />
 
       <section className="section">
@@ -71,6 +69,6 @@ export default function About() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

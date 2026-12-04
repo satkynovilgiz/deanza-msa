@@ -5,21 +5,19 @@ import { JoinSkyline, scenes } from "./Illustrations";
 import { PillarIcon } from "./Ornaments";
 import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
-/** Title block at the top of every inner page, with a picture in the arch window. */
-export function PageHeader({ kicker, title, lede, art, children }: {
-  kicker: string; title: string; lede: string; art: React.ReactNode; children?: React.ReactNode;
+/** Compact title block for inner pages: eyebrow, title, one-line intro, then a thin girih band in the page accent. */
+export function PageHeader({ kicker, title, lede, children }: {
+  kicker: string; title: string; lede: string; children?: React.ReactNode;
 }) {
   return (
     <section className="page-head">
-      <div className="wrap page-head-grid">
-        <div>
-          <p className="kicker rise d1">{kicker}</p>
-          <h1 className="rise d2">{title}</h1>
-          <p className="page-lede rise d3">{lede}</p>
-          {children && <div className="rise d4">{children}</div>}
-        </div>
-        <div className="arch arch-sm rise d2">{art}</div>
+      <div className="wrap">
+        <p className="kicker rise d1">{kicker}</p>
+        <h1 className="rise d2">{title}</h1>
+        <p className="page-lede rise d3">{lede}</p>
+        {children && <div className="rise d4">{children}</div>}
       </div>
+      <div className="pattern pattern-band" aria-hidden="true" />
     </section>
   );
 }

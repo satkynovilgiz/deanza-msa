@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ServiceScene } from "@/components/Illustrations";
 import InternForm from "@/components/InternForm";
 import { JoinSteps, PageHeader, SectionHead } from "@/components/Sections";
 import { DISCORD, INSTAGRAM, INTERN_OPEN, WHATSAPP } from "@/lib/data";
@@ -17,12 +16,11 @@ const channels = [
 
 export default function Join() {
   return (
-    <>
+    <div data-accent="emerald">
       <PageHeader
         kicker="Join us"
         title="Come to one event. That's all it takes."
         lede="No sign-up fee, no commitment. Hop in the group chat, follow along on Instagram, or just walk in. Bring a friend."
-        art={<ServiceScene />}
       />
 
       <section className="section">
@@ -67,6 +65,6 @@ export default function Join() {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }
