@@ -27,3 +27,8 @@
   .menu-btn { display: inline-flex; }
   .nav-inner { height: 60px; }
 }
+
+/* Night theme toggle */
+.nav-tools { display: flex; align-items: center; gap: 8px; order: 3; }
+.theme-toggle { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--ink-2); transition: background-color .15s var(--ease), color .15s var(--ease); }
+.theme-toggle:hover { background: var(--raised); color: var(--ink); }
