@@ -12,11 +12,15 @@
 .officer:hover .arch-photo img { filter: none; transform: scale(1.03); }
 .officer:hover .arch-photo::after { opacity: .06; }
 
-/* No photo yet: sage arch, faint gold star lattice, serif initial */
-.arch-photo.is-empty { background: var(--sage); }
-.arch-placeholder { position: absolute; inset: 0; display: grid; place-items: center; }
-.arch-star { position: absolute; inset: 0; --page: var(--champagne); --tile: 44px; opacity: .35; }
-.arch-initial { position: relative; font-family: var(--font-display); font-size: clamp(64px, 8vw, 96px); line-height: 1; color: #f4ebdd; }
+/* No photo (by choice): designed artwork, same frame, grain and hover as a photo */
+.pattern-art { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, #7e8b76 85%, #f4ebdd); transition: transform .6s var(--ease); }
+.pa-lattice { position: absolute; inset: 0; --page: #d8be8a; --tile: 40px; opacity: .3; }
+.pa-mark { position: relative; width: 34%; color: #e3cc98; }
+.pa-crescent { display: block; width: 100%; height: auto; }
+.officer:hover .pattern-art { transform: scale(1.03); }
+.avatar.is-art { background: none; }
+.avatar.is-art .pa-mark { width: 44%; }
+.avatar.is-art .pa-lattice { --tile: 24px; }
 
 /* Optional "ask me about" note: slides up from the bottom of the arch on hover or focus */
 .ask-me { position: absolute; inset: auto 0 0; z-index: 2; margin: 0; padding: 16px 18px 18px; font-size: 14px; line-height: 1.4; color: #2b2925;
@@ -60,15 +64,18 @@
 .intern .btn:hover { background: #4d5947; }
 @media (max-width: 760px) { .intern { margin-top: 80px; grid-template-columns: 1fr; padding: 24px 20px; border-radius: 20px; } .intern .btn { width: 100%; } }
 
+/* Home strip: round portraits */
+.avatar { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--raised); }
+.avatar img { object-fit: cover; }
+
 /* Home: row of arched portraits */
 .officer-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
 .officer-strip a { display: grid; gap: 2px; }
 .officer-strip a { justify-items: center; text-align: center; }
 .officer-strip .avatar { margin-bottom: 14px; max-width: 120px; transition: transform .2s var(--ease); box-shadow: 0 0 0 1px var(--line), 0 0 0 4px var(--paper), 0 0 0 5px var(--page); }
 .officer-strip a:hover .avatar { transform: translateY(-3px); }
-.officer-strip .avatar.initials span { font-size: 36px; }
 .officer-strip strong { font-family: var(--font-display); font-size: 18px; font-weight: 500; line-height: 1.2; }
-.officer-strip span { font-size: 13px; color: var(--muted); }
+.officer-strip a > span { font-size: 13px; color: var(--muted); }
 @media (max-width: 1000px) {
   .officer-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
   .officer-strip::-webkit-scrollbar { display: none; }

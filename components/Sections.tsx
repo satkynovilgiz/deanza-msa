@@ -114,13 +114,26 @@ type Officer = (typeof officers)[number];
 /** The photo to show, or null when the officer has none or has chosen not to show one. */
 export const photoOf = (o: Officer) => (o.showPhoto === false ? null : o.photo ?? null);
 
-const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+/** Designed artwork for officers without a photo: sage ground, gold star lattice, a crescent and star. */
+function PatternArt({ o }: { o: Officer }) {
+  return (
+    <div className="pattern-art" role="img" aria-label={`${o.name}, ${o.role}`}>
+      <span className="pa-lattice pattern" aria-hidden="true" />
+      <span className="pa-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className="pa-crescent">
+          <path d="M30 8 A24 24 0 1 0 44 52 A19 19 0 1 1 30 8Z" fill="currentColor" />
+          <path d="M46 24 L48.2 29.8 L54 32 L48.2 34.2 L46 40 L43.8 34.2 L38 32 L43.8 29.8Z" fill="currentColor" />
+        </svg>
+      </span>
+    </div>
+  );
+}
 
-/** Round portrait, or the officer's initials when there is no photo yet. */
+/** Round portrait for the home strip, or the pattern artwork when there is no photo. */
 function Avatar({ o, sizes }: { o: Officer; sizes: string }) {
   const photo = photoOf(o);
   if (!photo) {
-    return <div className="avatar initials" role="img" aria-label={`${o.name}, ${o.role}`}><span aria-hidden="true">{initials(o.name)}</span></div>;
+    return <div className="avatar is-art"><PatternArt o={o} /></div>;
   }
   return (
     <div className="avatar">
@@ -138,12 +151,7 @@ function ArchPortrait({ o, sizes }: { o: Officer; sizes: string }) {
       <div className={`arch-photo ${photo ? "" : "is-empty"}`} tabIndex={o.askMe ? 0 : undefined}>
         {photo
           ? <Image src={photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
-          : (
-            <div className="arch-placeholder" role="img" aria-label={`${o.name}, ${o.role}`}>
-              <span className="arch-star pattern" aria-hidden="true" />
-              <span className="arch-initial" aria-hidden="true">{o.name.trim()[0]}</span>
-            </div>
-          )}
+          : <PatternArt o={o} />}
         {o.askMe && <p className="ask-me"><span>Ask me about</span> {o.askMe}</p>}
       </div>
     </div>
