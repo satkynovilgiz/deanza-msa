@@ -9,6 +9,8 @@ const arch = (i: number) => {
 };
 
 const HORIZON = 432;
+const OLIVE = "#7E8B76";
+const CHAMPAGNE = "#D8BE8A";
 
 // Four-point twinkling star
 const star = (x: number, y: number, s: number, delay: number) => (
@@ -53,7 +55,7 @@ function Minaret({ x }: { x: number }) {
 function Mosque() {
   const lower = [104, 128, 292, 316];
   return (
-    <g fill="#0F4F4A">
+    <g fill={OLIVE}>
       <Minaret x={58} />
       <Minaret x={362} />
       {/* side halls with their domes */}
@@ -91,7 +93,7 @@ function Mosque() {
 
 function DistantSkyline() {
   return (
-    <g fill="#3FA89B" opacity=".5">
+    <g fill={OLIVE} opacity=".35">
       <rect x="24" y="404" width="60" height={HORIZON - 404} />
       <path d={onion(52, 404, 34, 34)} />
       <rect x="92" y="330" width="7" height={HORIZON - 330} />
@@ -156,7 +158,7 @@ export default function MosqueArch() {
           {/* reflection pool */}
           <rect y={HORIZON} width="420" height={560 - HORIZON} fill="url(#hm-pool)" />
           <g mask="url(#hm-reflect-mask)" opacity=".7"><g transform={`translate(0 ${HORIZON * 2}) scale(1 -1)`}><Mosque /></g></g>
-          <rect x="0" y={HORIZON - 2} width="420" height="5" fill="#0B3B37" />
+          <rect x="0" y={HORIZON - 1} width="420" height="3" fill={OLIVE} />
           <g stroke="#FBE3A6" strokeLinecap="round" opacity=".45">
             <path d="M150 462 H270" strokeWidth="1.4" />
             <path d="M120 482 H190 M226 482 H300" strokeWidth="1.2" />
