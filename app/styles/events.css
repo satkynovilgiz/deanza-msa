@@ -42,47 +42,40 @@
 .tabs button.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
 .tabs .count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* Event list */
-.timeline { display: grid; gap: 12px; }
-.tl-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: stretch; animation: fadeUp .4s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
-.tl-date {
-  display: grid; place-content: center; text-align: center; gap: 2px; min-height: 80px;
-  border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+/* Event cards: a coloured top border per category, a date badge and the place */
+.event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.event-grid.is-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.event-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px 24px 24px;
+  border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden;
+  animation: fadeUp .4s var(--ease) both; animation-delay: calc(var(--i) * 50ms); transition: border-color .2s var(--ease), transform .2s var(--ease);
 }
-.tl-date span { font-size: 11px; font-weight: 500; letter-spacing: .04em; color: var(--muted); }
-.tl-date b { font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.1; }
-.tone-Past .tl-date b { color: var(--muted); }
-.is-spot .tl-date { background: var(--accent); border-color: transparent; }
-.is-spot .tl-date b, .is-spot .tl-date span { color: var(--on-accent); }
-
-.tl-card {
-  display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 15rem); gap: 20px; align-items: start; padding: 20px 24px;
-  border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: border-color .15s var(--ease);
-}
-.tl-card:hover { border-color: var(--line-strong); }
-.tone-Past .tl-card { background: transparent; box-shadow: none; }
-.event-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--raised); color: var(--ink-2); }
-.event-icon svg { width: 22px; height: 22px; }
-.event-icon svg g { stroke-width: 2.6; }
-.tl-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
-.tag { display: inline-flex; align-items: center; gap: 6px; }
+.event-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--page); }
+.event-card:hover { border-color: var(--page); transform: translateY(-2px); }
+.event-card.tone-Past { background: transparent; box-shadow: none; }
+.event-card.tone-Past::before { opacity: .4; }
+.ec-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.ec-date { display: grid; place-content: center; text-align: center; min-width: 64px; height: 64px; padding-inline: 8px; border-radius: 14px; background: var(--page-soft); color: var(--page-ink); }
+.ec-date span { font-size: 11px; font-weight: 600; letter-spacing: .04em; line-height: 1.2; }
+.ec-date b { font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.05; }
+.ec-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 13px; }
+.ec-cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--page-ink); }
+.ec-cat svg { width: 16px; height: 16px; }
+.event-card h3 { font-size: 28px; }
+.ec-blurb { color: var(--ink-2); font-size: 15px; }
+.ec-meta { display: grid; gap: 6px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ec-meta div:first-child dd { color: var(--ink); font-weight: 500; }
+.ec-meta dd { display: flex; align-items: flex-start; gap: 6px; }
+.ec-meta svg { width: 16px; height: 16px; flex: none; margin-top: 2px; fill: none; stroke: var(--page); stroke-width: 1.6; }
+.tag { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
 .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.tag-Weekly { color: var(--ink-2); }
-.tag-Upcoming, .tag-next { color: var(--accent-ink); font-weight: 500; }
-.tag-Past { color: var(--muted); }
-.tag-collab::before { display: none; }
-.tl-main h3 { font-size: 22px; margin-top: 4px; }
-.tl-main p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
-.event-meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.event-meta strong { display: block; color: var(--ink); font-weight: 500; }
-.tl-empty { padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 14px; }
+.tag-Upcoming { color: var(--emerald-ink); font-weight: 500; }
+.ec-empty { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 20px; }
 
 @media (max-width: 900px) {
   .spotlight { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .game-art { width: min(46%, 240px); opacity: .5; }
-  .tl-card { grid-template-columns: 40px minmax(0, 1fr); }
-  .tl-card .event-meta { grid-column: 2; }
+  .event-grid.is-preview { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .spotlight { border-radius: 16px; padding: 24px 20px; }
@@ -92,15 +85,9 @@
   .cd-tile b { font-size: 28px; }
   .tabs { display: flex; width: 100%; }
   .tabs button { flex: 1 1 auto; justify-content: center; padding: 0 8px; font-size: 13px; gap: 4px; }
-  .tl-item { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
-  .tl-date { min-height: 64px; border-radius: 10px; }
-  .tl-date span { font-size: 10px; letter-spacing: 0; }
-  .tl-date b { font-size: 18px; }
-  .tl-card { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; border-radius: 12px; }
-  .tl-card .event-icon { display: none; }
-  .tl-card .event-meta { grid-column: auto; }
-  .tl-main h3 { font-size: 19px; }
-  .tl-main p { font-size: 14px; }
+  .event-grid { grid-template-columns: 1fr; gap: 12px; }
+  .event-card { padding: 24px 20px 20px; border-radius: 16px; }
+  .event-card h3 { font-size: 24px; }
 }
 
 /* Prayer room */

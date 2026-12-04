@@ -7,6 +7,17 @@ import { EventIcon } from "./Ornaments";
 type Filter = "All" | "Weekly" | "Upcoming" | "Past";
 const FILTERS: Filter[] = ["All", "Weekly", "Upcoming", "Past"];
 
+/** Each kind of event has a category and a jewel tone, shown as the card's top border. */
+const CATEGORY: Record<Event["icon"], { label: string; accent: string }> = {
+  jumuah: { label: "Prayer", accent: "emerald" },
+  halaqa: { label: "Learning", accent: "lapis" },
+  heritage: { label: "Learning", accent: "lapis" },
+  iftar: { label: "Ramadan", accent: "saffron" },
+  games: { label: "Social", accent: "rose" },
+  bingo: { label: "Social", accent: "rose" },
+};
+const Pin = () => <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 0 0-12 0c0 4.8 6 10 6 10Z" /><circle cx="10" cy="8" r="2.2" /></svg>;
+
 /** Event with its tag recomputed from the clock: dated events flip to "Past" once they end. */
 export const withLiveTag = (e: Event, now: number | null): Event =>
   now !== null && e.end && e.tag !== "Weekly" && Date.parse(e.end) < now ? { ...e, tag: "Past", featured: false } : e;
@@ -120,7 +131,7 @@ export default function EventsBoard({ preview = false }: { preview?: boolean }) 
             )}
             <p className="spot-blurb">{spotlight.blurb}</p>
             <div className="spot-meta">
-                            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 0 0-12 0c0 4.8 6 10 6 10Z" /><circle cx="10" cy="8" r="2.2" /></svg>{spotlight.where}</span>
+              <span><Pin />{spotlight.where}</span>
             </div>
             <div className="spot-actions">
               {gcal && <a className="btn btn-cream" href={gcal} target="_blank" rel="noreferrer">Add to Google Calendar</a>}
@@ -144,29 +155,29 @@ export default function EventsBoard({ preview = false }: { preview?: boolean }) 
         </div>
       </div>}
 
-      <ol className="timeline" key={filter}>
-        {shown.map((e, i) => (
-          <li key={e.title} className={`tl-item tone-${e.tag} ${e === spotlight ? "is-spot" : ""}`} style={{ "--i": i } as React.CSSProperties}>
-            <div className="tl-date" aria-hidden="true">
-              <span>{e.tile[0]}</span>
-              <b>{e.tile[1]}</b>
-            </div>
-            <div className="tl-card">
-              <div className="event-icon"><EventIcon kind={e.icon} /></div>
-              <div className="tl-main">
-                <div className="tl-tags">
+      <ol className={`event-grid ${preview ? "is-preview" : ""}`} key={filter}>
+        {shown.map((e, i) => {
+          const cat = CATEGORY[e.icon];
+          return (
+            <li key={e.title} className={`event-card tone-${e.tag}`} data-accent={cat.accent} style={{ "--i": i } as React.CSSProperties}>
+              <div className="ec-top">
+                <div className="ec-date" aria-hidden="true"><span>{e.tile[0]}</span><b>{e.tile[1]}</b></div>
+                <div className="ec-tags">
+                  <span className="ec-cat"><EventIcon kind={e.icon} />{cat.label}</span>
                   <span className={`tag tag-${e.tag}`}>{e.tag}</span>
-                  {e === spotlight && <span className="tag tag-next">Next up</span>}
-                  {e.collab && e.collab.length > 1 && <span className="tag tag-collab">With {e.collab.length - 1} other {e.collab.length - 1 === 1 ? "MSA" : "MSAs"}</span>}
                 </div>
-                <h3>{e.title}</h3>
-                <p>{e.blurb}</p>
               </div>
-              <div className="event-meta"><strong>{e.when}</strong>{e.where}</div>
-            </div>
-          </li>
-        ))}
-        {shown.length === 0 && <li className="tl-empty">Nothing here yet. Follow @deanzamsa for what&apos;s next.</li>}
+              <h3>{e.title}</h3>
+              <p className="ec-blurb">{e.blurb}</p>
+              <dl className="ec-meta">
+                <div><dt className="sr-only">When</dt><dd>{e.when}</dd></div>
+                <div><dt className="sr-only">Where</dt><dd><Pin />{e.where}</dd></div>
+                {e.collab && e.collab.length > 1 && <div><dt className="sr-only">With</dt><dd className="ec-collab">With {e.collab.filter((c) => c !== "De Anza").join(", ")}</dd></div>}
+              </dl>
+            </li>
+          );
+        })}
+        {shown.length === 0 && <li className="ec-empty">Nothing here yet. Follow @deanzamsa for what&apos;s next.</li>}
       </ol>
     </div>
   );
