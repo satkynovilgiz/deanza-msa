@@ -2,7 +2,7 @@
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 16px; }
 .shot { display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0; }
 .shot:first-child { grid-column: span 2; grid-row: span 2; }
-.shot-media { position: relative; overflow: hidden; border-radius: 14px; background: var(--night); border: 1px solid var(--line); }
+.shot-media { position: relative; overflow: hidden; border-radius: 18px; background: var(--night); }
 .shot-media > svg, .shot-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shot figcaption { display: flex; align-items: baseline; gap: 8px; padding-top: 12px; font-size: 14px; min-width: 0; }
 .shot figcaption strong { flex: none; }

@@ -1,7 +1,8 @@
 // Sections shared across pages. Content comes from lib/data.ts.
 import Image from "next/image";
 import Link from "next/link";
-import { JoinSkyline, scenes } from "./Illustrations";
+import { JoinSkyline } from "./Illustrations";
+import { momentArt } from "./Moments";
 import { PillarIcon } from "./Ornaments";
 import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
@@ -89,7 +90,7 @@ export function Gallery() {
   return (
     <div className="gallery">
       {moments.map((m) => {
-        const Scene = scenes[m.scene];
+        const Scene = momentArt[m.scene];
         return (
           <figure key={m.title} className="shot reveal">
             <div className="shot-media">
