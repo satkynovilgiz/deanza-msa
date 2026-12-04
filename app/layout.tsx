@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // Self-hosted at build time: no render-blocking request to Google on page load.
-const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], style: ["normal"], variable: "--font-newsreader", display: "swap" });
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal"], variable: "--font-newsreader", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const amiri = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-amiri", display: "swap", preload: false });
 
