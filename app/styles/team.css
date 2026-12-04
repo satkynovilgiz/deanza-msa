@@ -18,6 +18,17 @@
 .arch-star { position: absolute; inset: 0; --page: var(--champagne); --tile: 44px; opacity: .35; }
 .arch-initial { position: relative; font-family: var(--font-display); font-size: clamp(64px, 8vw, 96px); line-height: 1; color: #f4ebdd; }
 
+/* Card text, left-aligned under each arch */
+.team-page .role { margin-top: 24px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--champ-ink); }
+.officer-feature .role { margin-top: 0; }
+.officer h3 { font-size: 30px; margin-top: 6px; }
+.team-page .major { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.team-page .blurb { color: var(--ink-2); font-size: 15px; line-height: 1.55; margin-top: 12px; max-width: 34ch;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.officer-feature .blurb { font-size: 17px; max-width: 40ch; margin-top: 24px; }
+.surah-pill { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 16px; padding: 4px 12px; border: 1px solid var(--champagne); border-radius: 999px; font-size: 12.5px; color: var(--muted); }
+.surah-pill .arabic { font-size: 16px; line-height: 1; color: var(--champ-ink); }
+
 /* Featured president: portrait left, welcome on the right */
 .officer-feature { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
 .of-body h2 { font-size: clamp(40px, 5vw, 60px); margin-top: 8px; }
