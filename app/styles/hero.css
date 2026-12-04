@@ -62,3 +62,6 @@
   .next-prayer strong { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-pattern { animation: none; } }
+
+/* Hero lanterns share the illustration's champagne */
+.hero-lanterns { --saffron: #d8be8a; --lantern-glass: #f8efdf; }
