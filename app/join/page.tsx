@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  { name: "WhatsApp community", text: "The group chat. Announcements, reminders and the easiest way to say salaam.", href: WHATSAPP, cta: "Join on WhatsApp" },
-  { name: "Instagram", text: "Exact times and rooms for every event go up here first.", href: INSTAGRAM, cta: "Follow @deanzamsa" },
-  { name: "Discord", text: "The shared Foothill–De Anza MSA server.", href: DISCORD, cta: "Open Discord" },
+  { name: "WhatsApp community", text: "The group chat. Announcements, reminders and the easiest way to say salaam.", href: WHATSAPP, cta: "Join on WhatsApp", accent: "emerald" },
+  { name: "Instagram", text: "Exact times and rooms for every event go up here first.", href: INSTAGRAM, cta: "Follow @deanzamsa", accent: "rose" },
+  { name: "Discord", text: "The shared Foothill–De Anza MSA server.", href: DISCORD, cta: "Open Discord", accent: "lapis" },
 ];
 
 export default function Join() {
@@ -38,7 +38,7 @@ export default function Join() {
           <SectionHead kicker="Stay in touch" title="Where MSA talks" />
           <div className="channels">
             {channels.map((c) => (
-              <a key={c.name} href={c.href} target="_blank" rel="noreferrer" className="channel reveal">
+              <a key={c.name} href={c.href} target="_blank" rel="noreferrer" className="channel reveal" data-accent={c.accent}>
                 <h3>{c.name}</h3>
                 <p>{c.text}</p>
                 <span className="arrow-link">{c.cta} <span aria-hidden="true">↗</span></span>

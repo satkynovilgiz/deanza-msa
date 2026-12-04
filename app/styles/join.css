@@ -24,13 +24,22 @@
 @media (max-width: 860px) { .join { grid-template-columns: 1fr; gap: 32px; border-radius: 20px; } .join-lanterns { right: 16px; gap: 10px; } .join-lanterns .lantern { width: 26px; } }
 @media (max-width: 760px) { .join .hero-cta .btn { flex: 1 1 auto; } }
 
-/* Join: channels */
-.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.channel { display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: border-color .15s var(--ease); }
-.channel:hover { border-color: var(--line-strong); }
-.channel h3 { font-size: 24px; }
-.channel p { color: var(--ink-2); margin-bottom: 8px; }
-@media (max-width: 760px) { .channels { grid-template-columns: 1fr; gap: 12px; } }
+/* Join: channels, each in its own jewel tone */
+.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.channel {
+  position: relative; overflow: hidden; display: grid; align-content: start; gap: 10px; padding: 32px 28px 28px;
+  border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+.channel::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--page); }
+.channel:hover { border-color: var(--page); transform: translateY(-2px); }
+.channel h3 { font-size: 28px; }
+.channel p { color: var(--ink-2); margin-bottom: 12px; }
+@media (max-width: 860px) { .channels { grid-template-columns: 1fr; gap: 12px; } .channel { padding: 24px 20px 20px; } }
+
+/* Join page: steps beside their heading */
+.join-grid .join-list li { padding-block: 22px; font-size: 18px; align-items: baseline; }
+.join-grid .join-list b { font-size: 30px; }
 
 .to-top {
   position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 40;
