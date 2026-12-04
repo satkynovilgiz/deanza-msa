@@ -129,7 +129,7 @@ type Officer = (typeof officers)[number];
 function ArchPortrait({ o, sizes }: { o: Officer; sizes: string }) {
   return (
     <div className="arch-frame">
-      <div className={`arch-photo ${o.photo ? "" : "is-empty"}`}>
+      <div className={`arch-photo ${o.photo ? "" : "is-empty"}`} tabIndex={o.askMe ? 0 : undefined}>
         {o.photo
           ? <Image src={o.photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
           : (
