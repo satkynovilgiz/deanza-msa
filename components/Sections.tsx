@@ -123,26 +123,66 @@ function Avatar({ o, sizes }: { o: (typeof officers)[number]; sizes: string }) {
   );
 }
 
-/** Full officer cards for the Team page. */
-export function Officers() {
+type Officer = (typeof officers)[number];
+
+/** Tall mihrab-arch portrait with a double champagne frame and a soft film treatment. */
+function ArchPortrait({ o, sizes }: { o: Officer; sizes: string }) {
   return (
-    <div className="officers">
-      {officers.map((o) => (
-        <article key={o.role} className="officer reveal">
-          <Avatar o={o} sizes="(max-width: 760px) 45vw, 260px" />
-          <p className="role">{o.role}</p>
-          <h3>{o.name}</h3>
-          {o.major && <p className="major">{o.major}</p>}
-          <p className="blurb">{o.blurb}</p>
-          {o.surah && (
-            <p className="surah">
-              <span className="surah-label">Favorite surah</span>
-              <span className="surah-name">{o.surah.en} <span className="arabic" lang="ar">{o.surah.ar}</span></span>
-            </p>
+    <div className="arch-frame">
+      <div className={`arch-photo ${o.photo ? "" : "is-empty"}`}>
+        {o.photo
+          ? <Image src={o.photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
+          : (
+            <div className="arch-placeholder" role="img" aria-label={`${o.name}, ${o.role}`}>
+              <span className="arch-star pattern" aria-hidden="true" />
+              <span className="arch-initial" aria-hidden="true">{o.name.trim()[0]}</span>
+            </div>
           )}
-        </article>
-      ))}
+        {o.askMe && <p className="ask-me"><span>Ask me about</span> {o.askMe}</p>}
+      </div>
     </div>
+  );
+}
+
+function SurahPill({ o }: { o: Officer }) {
+  if (!o.surah) return null;
+  return (
+    <p className="surah-pill">
+      <span>Favorite surah</span><span aria-hidden="true">·</span>
+      <span className="arabic" lang="ar">{o.surah.ar}</span> {o.surah.en}
+    </p>
+  );
+}
+
+/** Team page: the president featured with a welcome line, then everyone else in a staggered grid. */
+export function Officers() {
+  const [lead, ...rest] = officers;
+  return (
+    <>
+      <article className="officer-feature reveal">
+        <ArchPortrait o={lead} sizes="(max-width: 760px) 80vw, 420px" />
+        <div className="of-body">
+          <p className="role">{lead.role}</p>
+          <h2>{lead.name}</h2>
+          {lead.major && <p className="major">{lead.major}</p>}
+          <blockquote className="of-quote">Have an idea? Come talk to us.</blockquote>
+          <p className="blurb">{lead.blurb}</p>
+          <SurahPill o={lead} />
+        </div>
+      </article>
+      <div className="officers">
+        {rest.map((o) => (
+          <article key={o.role} className="officer reveal">
+            <ArchPortrait o={o} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 340px" />
+            <p className="role">{o.role}</p>
+            <h3>{o.name}</h3>
+            {o.major && <p className="major">{o.major}</p>}
+            <p className="blurb">{o.blurb}</p>
+            <SurahPill o={o} />
+          </article>
+        ))}
+      </div>
+    </>
   );
 }
 

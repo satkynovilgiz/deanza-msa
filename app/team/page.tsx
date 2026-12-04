@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Team() {
   return (
-    <div data-accent="saffron">
+    <div data-accent="saffron" className="team-page">
       <PageHeader
         kicker="2026–27 board"
         title="Meet the officers"
