@@ -42,7 +42,7 @@ export default function Home() {
         <div className="wrap"><PrayerTimes /></div>
       </section>
 
-      <section className="section">
+      <section className="section" data-accent="lapis">
         <div className="wrap">
           <SectionHead
             kicker="What we're about"
@@ -54,7 +54,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-accent="rose">
         <div className="wrap">
           <SectionHead
             kicker="Coming up"
@@ -66,7 +66,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section band-dark">
+      <section className="section" data-accent="saffron">
         <div className="wrap">
           <SectionHead
             kicker="2026–27 board"

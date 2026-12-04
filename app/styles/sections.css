@@ -17,3 +17,6 @@
 .pillar h3 { font-size: 30px; margin-top: 28px; }
 .pillar p { color: var(--ink-2); margin-top: 8px; }
 @media (max-width: 860px) { .pillars { grid-template-columns: 1fr; gap: 12px; } .pillar { padding: 24px 20px; } .pillar h3 { margin-top: 16px; font-size: 26px; } }
+
+/* The closing card stands on its own: no rule above it */
+.section:has(.join) { border-top: 0; padding-top: 32px; }
