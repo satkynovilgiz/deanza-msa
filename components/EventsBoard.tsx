@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { events as allEvents, INSTAGRAM, type Event } from "@/lib/data";
 import { EventIcon, Rosette } from "./Ornaments";
 
+const BUILT_AT = Number(process.env.NEXT_PUBLIC_BUILT_AT) || null;
+
 type Filter = "All" | "Weekly" | "Upcoming" | "Past";
 const FILTERS: Filter[] = ["All", "Weekly", "Upcoming", "Past"];
 
@@ -71,7 +73,9 @@ export default function EventsBoard({ preview = false }: { preview?: boolean }) 
     return () => clearInterval(id);
   }, []);
 
-  const list = useMemo(() => allEvents.map((e) => withLiveTag(e, now)), [now]);
+  // Until the clock starts in the browser, sort events by the build time so the static HTML matches.
+  const tagTime = now ?? BUILT_AT;
+  const list = useMemo(() => allEvents.map((e) => withLiveTag(e, tagTime)), [tagTime]);
   const spotlight = list.find((e) => e.featured && e.tag === "Upcoming" && e.start);
   const counts = useMemo(() => {
     const c: Record<Filter, number> = { All: list.length, Weekly: 0, Upcoming: 0, Past: 0 };
