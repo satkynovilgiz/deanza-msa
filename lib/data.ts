@@ -40,7 +40,7 @@ export const officers: Officer[] = [
     surah: { en: "Al-Baqarah", ar: "البقرة" },
     photo: "/officers/web/nabiha.jpg",
     photoPos: "50% 30%",
-    blurb: "Leads the board, sets the vision for the year and keeps MSA connected with campus partners.",
+    blurb: "Leads the board, sets the plan for the year and works with our partners on campus.",
     askMe: "",
   },
   {
@@ -50,7 +50,7 @@ export const officers: Officer[] = [
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
     photo: "/officers/web/azlan.jpg",
     photoPos: "85% 75%",
-    blurb: "Supports the president and runs board meetings and internal planning.",
+    blurb: "Backs up the president and runs our board meetings and planning.",
     askMe: "",
   },
   {
@@ -60,7 +60,7 @@ export const officers: Officer[] = [
     surah: { en: "Alam Nashrah", ar: "الشرح" },
     photo: "/officers/web/manahil.jpg",
     photoPos: "50% 30%",
-    blurb: "Builds MSA's relationships off campus, from other MSAs to community partners and joint events.",
+    blurb: "Our link off campus, from other MSAs to community partners. Sets up our joint events.",
     askMe: "",
   },
   {
@@ -89,7 +89,7 @@ export const officers: Officer[] = [
     major: "Business",
     surah: { en: "Al-Fatihah", ar: "الفاتحة" },
     photo: null, // prefers not to share a photo
-    blurb: "Represents MSA at De Anza's Inter-Club Council and keeps us connected with other clubs on campus.",
+    blurb: "Speaks for MSA at De Anza's Inter-Club Council and keeps us in touch with other clubs.",
     askMe: "",
   },
   {
@@ -99,7 +99,7 @@ export const officers: Officer[] = [
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
     photo: "/officers/web/salehah.jpg",
     photoPos: "50% 30%",
-    blurb: "Captures the year in photos and keeps a record of MSA's events and milestones.",
+    blurb: "Takes photos at our events and keeps a record of MSA's year.",
     askMe: "",
   },
 ];
