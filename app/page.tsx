@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ThisWeek from "@/components/ThisWeek";
 import PrayerTimes, { NextPrayerBadge } from "@/components/PrayerTimes";
 import { Lantern, Rosette } from "@/components/Ornaments";
 import EventsBoard from "@/components/EventsBoard";
@@ -38,8 +37,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <ThisWeek />
 
       <section className="section section-tight">
         <div className="wrap"><PrayerTimes /></div>

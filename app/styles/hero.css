@@ -57,14 +57,3 @@
   .next-prayer strong { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-pattern { animation: none; } }
-
-/* This week: the card that rises from the bottom of the hero */
-.this-week-wrap { position: relative; z-index: 2; margin-top: -72px; }
-.this-week { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-md); overflow: hidden; }
-.tw-cell { display: grid; gap: 4px; padding: 20px 24px; transition: background-color .15s var(--ease); }
-.tw-cell + .tw-cell { border-left: 1px solid var(--line); }
-.tw-cell:hover { background: var(--raised); }
-.tw-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-.tw-cell strong { font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.2; }
-.tw-sub { font-size: 14px; color: var(--ink-2); }
-.is-live strong { color: var(--accent-ink); }
