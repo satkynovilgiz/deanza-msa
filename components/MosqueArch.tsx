@@ -112,22 +112,15 @@ export default function MosqueArch() {
   return (
     <svg className="mosque-arch" viewBox="0 0 420 560" role="img" aria-label="A mosque at sunset, seen through an arch">
       <defs>
+        {/* Muted palette: dusty sage, warm cream, pale peach, olive, champagne */}
         <linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1E3A8A" />
-          <stop offset=".3" stopColor="#3B3A8E" />
-          <stop offset=".55" stopColor="#BE3455" />
-          <stop offset=".72" stopColor="#E8774F" />
-          <stop offset=".8" stopColor="#F2B84B" />
-        </linearGradient>
-        <linearGradient id="hm-sky-warm" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2A2F7A" />
-          <stop offset=".5" stopColor="#D4475E" />
-          <stop offset=".8" stopColor="#F7C766" />
+          <stop offset="0" stopColor="#C9D3C4" />
+          <stop offset=".45" stopColor="#F4EBDD" />
+          <stop offset=".77" stopColor="#EFD3BE" />
         </linearGradient>
         <radialGradient id="hm-sun" cx=".5" cy=".78" r=".42">
-          <stop offset="0" stopColor="#FFE3A3" stopOpacity=".95" />
-          <stop offset=".45" stopColor="#F2B84B" stopOpacity=".35" />
-          <stop offset="1" stopColor="#F2B84B" stopOpacity="0" />
+          <stop offset="0" stopColor="#F8E6D4" stopOpacity=".7" />
+          <stop offset="1" stopColor="#F8E6D4" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hm-pool" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#E9A24B" />
@@ -146,7 +139,6 @@ export default function MosqueArch() {
       <g className="hm-arch">
         <g clipPath="url(#hm-clip)">
           <rect width="420" height="560" fill="url(#hm-sky)" />
-          <rect className="hm-sky-shift" width="420" height="560" fill="url(#hm-sky-warm)" />
           <rect width="420" height="560" fill="url(#hm-sun)" />
 
           <g fill="#FFF4D6">
