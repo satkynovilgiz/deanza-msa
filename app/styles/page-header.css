@@ -1,0 +1,19 @@
+/* ---------- Inner page header: compact, no illustration ---------- */
+.page-head { padding-top: 80px; }
+.page-head h1 { font-size: clamp(44px, 6vw, 76px); margin-top: 16px; max-width: 18ch; }
+.page-lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-top: 20px; max-width: 36rem; }
+.page-head .hero-cta { margin-top: 28px; }
+.page-head .pattern-band { margin-top: 64px; }
+.page-head + .section { border-top: 0; padding-top: 64px; }
+
+/* Mihrab arch: the recurring frame, used sparingly */
+.arch { border-radius: 999px 999px 16px 16px; overflow: hidden; }
+
+@media (max-width: 760px) {
+  .page-head { padding-top: 40px; }
+  .page-head h1 { font-size: 40px; }
+  .page-lede { font-size: 17px; margin-top: 16px; }
+  .page-head .hero-cta .btn { flex: 1 1 auto; }
+  .page-head .pattern-band { margin-top: 40px; height: 28px; --tile: 28px; }
+  .page-head + .section { padding-top: 40px; }
+}

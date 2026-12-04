@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import EventsBoard from "@/components/EventsBoard";
-import { IftarScene } from "@/components/Illustrations";
 import { PageHeader, PrayerRoom, SectionHead } from "@/components/Sections";
 import { INSTAGRAM, WHATSAPP } from "@/lib/data";
 
@@ -11,12 +10,11 @@ export const metadata: Metadata = {
 
 export default function Events() {
   return (
-    <>
+    <div data-accent="rose">
       <PageHeader
         kicker="Events"
         title="What's happening at MSA"
-        lede="Weekly prayer and study circles, Ramadan iftars and nights out with other MSAs. Exact times and rooms go up on Instagram first."
-        art={<IftarScene />}
+        lede="Jumu'ah and halaqas every week, iftars in Ramadan, and game nights with other MSAs. We post exact times and rooms on Instagram first."
       >
         <div className="hero-cta">
           <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="btn btn-primary">Follow @deanzamsa</a>
@@ -32,10 +30,10 @@ export default function Events() {
 
       <section className="section">
         <div className="wrap">
-          <SectionHead kicker="Every Friday" title="Jumu'ah on campus" text="Friday congregational prayer and khutbah. Everyone is welcome to come and observe." />
+          <SectionHead kicker="Every Friday" title="Jumu'ah on campus" text="Friday prayer with a khutbah. Not Muslim? You're still welcome to come and watch." />
           <PrayerRoom />
         </div>
       </section>
-    </>
+    </div>
   );
 }

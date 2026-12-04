@@ -1,0 +1,21 @@
+/* ---------- Motion: gentle and optional ----------
+   Sections fade and rise as they scroll in, cards in a row follow one another,
+   lanterns sway and the hero pattern drifts. All of it stops for reduced motion. */
+.reveal { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
+:is(.pillars, .event-grid, .channels, .officers, .gallery) > .reveal:nth-child(2) { transition-delay: 80ms; }
+:is(.pillars, .event-grid, .channels, .officers, .gallery) > .reveal:nth-child(3) { transition-delay: 160ms; }
+:is(.pillars, .event-grid, .channels, .officers, .gallery) > .reveal:nth-child(4) { transition-delay: 240ms; }
+.rise { animation: fadeUp .6s var(--ease) both; }
+.d1 { animation-delay: 0ms } .d2 { animation-delay: 70ms } .d3 { animation-delay: 140ms } .d4 { animation-delay: 210ms } .d5 { animation-delay: 280ms }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal:not(.in) { opacity: 1; transform: none; }
+  .check path { stroke-dashoffset: 0; }
+}

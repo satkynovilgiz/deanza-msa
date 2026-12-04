@@ -1,24 +1,23 @@
 // Sections shared across pages. Content comes from lib/data.ts.
 import Image from "next/image";
 import Link from "next/link";
-import { JoinSkyline, PillarArt, scenes } from "./Illustrations";
+import { momentArt } from "./Moments";
+import { Lantern, PillarIcon } from "./Ornaments";
 import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
-/** Title block at the top of every inner page, with a picture in the arch window. */
-export function PageHeader({ kicker, title, lede, art, children }: {
-  kicker: string; title: string; lede: string; art: React.ReactNode; children?: React.ReactNode;
+/** Compact title block for inner pages: eyebrow, title, one-line intro, then a thin girih band in the page accent. */
+export function PageHeader({ kicker, title, lede, children }: {
+  kicker: string; title: string; lede: string; children?: React.ReactNode;
 }) {
   return (
     <section className="page-head">
-      <div className="wrap page-head-grid">
-        <div>
-          <p className="kicker rise d1">{kicker}</p>
-          <h1 className="rise d2">{title}</h1>
-          <p className="page-lede rise d3">{lede}</p>
-          {children && <div className="rise d4">{children}</div>}
-        </div>
-        <div className="arch arch-sm rise d2">{art}</div>
+      <div className="wrap">
+        <p className="kicker rise d1">{kicker}</p>
+        <h1 className="rise d2">{title}</h1>
+        <p className="page-lede rise d3">{lede}</p>
+        {children && <div className="rise d4">{children}</div>}
       </div>
+      <div className="pattern pattern-band" aria-hidden="true" />
     </section>
   );
 }
@@ -41,13 +40,15 @@ export function SectionHead({ kicker, title, text, link }: {
   );
 }
 
+const PILLAR_ACCENT = { faith: "emerald", community: "lapis", service: "rose" } as const;
+
 export function Pillars() {
   return (
     <div className="pillars">
       {pillars.map((p) => (
-        <article key={p.title} className="pillar reveal">
+        <article key={p.title} className="pillar reveal" data-accent={PILLAR_ACCENT[p.art]}>
           <div className="pillar-top">
-            <div className="pillar-art"><PillarArt kind={p.art} /></div>
+            <div className="pillar-icon"><PillarIcon kind={p.art} /></div>
             <p className="arabic" lang="ar">{p.arabic}</p>
           </div>
           <h3>{p.title}</h3>
@@ -61,13 +62,14 @@ export function Pillars() {
 export function PrayerRoom() {
   return (
     <div className="prayer-room reveal">
-      <div className="prayer-art" aria-hidden="true">
-        <svg viewBox="0 0 120 140">
-          <path d="M14 136 V58 A46 46 0 0 1 106 58 V136Z" fill="var(--accent)" />
-          <path d="M30 136 V64 A30 30 0 0 1 90 64 V136Z" fill="var(--raised)" />
-          <g transform="translate(60 78) scale(.3)"><g fill="none" stroke="var(--brass)" strokeWidth="8"><rect x="-28" y="-28" width="56" height="56" /><rect x="-28" y="-28" width="56" height="56" transform="rotate(45)" /></g></g>
-          <rect x="40" y="112" width="40" height="24" rx="3" fill="var(--brass)" />
-          <path d="M40 118 H80 M40 130 H80" stroke="var(--surface)" strokeWidth="1.5" strokeDasharray="3 3" />
+      <div className="prayer-art arch" aria-hidden="true">
+        <svg viewBox="0 0 88 104">
+          <path d="M14 104 V48 a30 30 0 0 1 60 0 V104" fill="none" stroke="var(--saffron)" strokeWidth="1.5" />
+          <g transform="translate(44 54)" fill="none" stroke="var(--saffron)" strokeWidth="1.6">
+            <rect x="-11" y="-11" width="22" height="22" /><rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" />
+          </g>
+          <circle cx="44" cy="54" r="3" fill="var(--saffron)" />
+          <path d="M26 104 V92 h36 V104" fill="var(--rose)" opacity=".85" />
         </svg>
       </div>
       <div className="prayer-info">
@@ -88,7 +90,7 @@ export function Gallery() {
   return (
     <div className="gallery">
       {moments.map((m) => {
-        const Scene = scenes[m.scene];
+        const Scene = momentArt[m.scene];
         return (
           <figure key={m.title} className="shot reveal">
             <div className="shot-media">
@@ -107,36 +109,83 @@ export function Gallery() {
   );
 }
 
-function Avatar({ o, sizes }: { o: (typeof officers)[number]; sizes: string }) {
+type Officer = (typeof officers)[number];
+
+/** The photo to show, or null when the officer has none or has chosen not to show one. */
+export const photoOf = (o: Officer) => (o.showPhoto === false ? null : o.photo ?? null);
+
+/** Designed artwork for officers without a photo: sage ground, gold star lattice, a crescent and star. */
+function PatternArt({ o }: { o: Officer }) {
   return (
-    <div className={`avatar ${o.defaultPhoto ? "default-pfp" : ""}`}>
-      {o.photo
-        ? <Image src={o.photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
-        : <svg viewBox="0 0 100 125" role="img" aria-label={`${o.name}, ${o.role}`}><circle cx="50" cy="56" r="18" /><path d="M14 125 Q14 86 50 86 Q86 86 86 125Z" /></svg>}
+    <div className="pattern-art" role="img" aria-label={`${o.name}, ${o.role}`}>
+      <span className="pa-lattice pattern" aria-hidden="true" />
+      <span className="pa-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className="pa-crescent">
+          <path d="M30 8 A24 24 0 1 0 44 52 A19 19 0 1 1 30 8Z" fill="currentColor" />
+          <path d="M46 24 L48.2 29.8 L54 32 L48.2 34.2 L46 40 L43.8 34.2 L38 32 L43.8 29.8Z" fill="currentColor" />
+        </svg>
+      </span>
     </div>
   );
 }
 
-/** Full officer cards for the Team page. */
+/** Round portrait for the home strip, or the pattern artwork when there is no photo. */
+function Avatar({ o, sizes }: { o: Officer; sizes: string }) {
+  const photo = photoOf(o);
+  if (!photo) {
+    return <div className="avatar is-art"><PatternArt o={o} /></div>;
+  }
+  return (
+    <div className="avatar">
+      <Image src={photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
+    </div>
+  );
+}
+
+
+/** Tall mihrab-arch portrait with a double champagne frame and a soft film treatment. */
+function ArchPortrait({ o, sizes }: { o: Officer; sizes: string }) {
+  const photo = photoOf(o);
+  return (
+    <div className="arch-frame">
+      <div className={`arch-photo ${photo ? "" : "is-empty"}`} tabIndex={o.askMe ? 0 : undefined}>
+        {photo
+          ? <Image src={photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
+          : <PatternArt o={o} />}
+        {o.askMe && <p className="ask-me"><span>Ask me about</span> {o.askMe}</p>}
+      </div>
+    </div>
+  );
+}
+
+function SurahPill({ o }: { o: Officer }) {
+  if (!o.surah) return null;
+  return (
+    <p className="surah-pill">
+      <span>Favorite surah</span><span aria-hidden="true">·</span>
+      <span className="arabic" lang="ar">{o.surah.ar}</span> {o.surah.en}
+    </p>
+  );
+}
+
+/** Team page: every officer gets the same card in one even grid. */
 export function Officers() {
   return (
+    <>
+    <h2 className="sr-only">Officers</h2>
     <div className="officers">
       {officers.map((o) => (
         <article key={o.role} className="officer reveal">
-          <Avatar o={o} sizes="(max-width: 760px) 45vw, 260px" />
+          <ArchPortrait o={o} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 260px" />
           <p className="role">{o.role}</p>
           <h3>{o.name}</h3>
           {o.major && <p className="major">{o.major}</p>}
           <p className="blurb">{o.blurb}</p>
-          {o.surah && (
-            <p className="surah">
-              <span className="surah-label">Favorite surah</span>
-              <span className="surah-name">{o.surah.en} <span className="arabic" lang="ar">{o.surah.ar}</span></span>
-            </p>
-          )}
+          <SurahPill o={o} />
         </article>
       ))}
     </div>
+    </>
   );
 }
 
@@ -161,7 +210,11 @@ export function OfficerStrip() {
 export function JoinCard() {
   return (
     <div className="join reveal">
-      <div className="join-art" aria-hidden="true"><JoinSkyline /></div>
+      <div className="join-art pattern" aria-hidden="true" />
+      <div className="join-lanterns" aria-hidden="true">
+        <Lantern len={24} delay={-1.2} />
+        <Lantern len={40} delay={-3.4} />
+      </div>
       <div>
         <h2>Come to one event. <span>That&apos;s all it takes.</span></h2>
         <p>No sign-up fee, no commitment. Hop in the group chat, follow along on Instagram, or just walk in. Bring a friend.</p>

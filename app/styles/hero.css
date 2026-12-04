@@ -1,0 +1,67 @@
+/* ---------- Home hero: Bismillah, headline, next prayer, lanterns over a drifting girih pattern ---------- */
+.hero { position: relative; overflow: hidden; isolation: isolate; padding-block: 56px 96px; }
+
+/* Pattern: masked to fade out behind the text, drifts one tile per minute */
+.hero-bg {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(120% 90% at 85% 30%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(120% 90% at 85% 30%, #000 10%, transparent 70%);
+}
+.hero-pattern { position: absolute; inset: -64px; opacity: .035; animation: drift 60s linear infinite; will-change: transform; }
+@keyframes drift { to { transform: translate(64px, 64px); } }
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.bismillah { font-size: 28px; color: var(--brass); line-height: 1.4; text-align: left; }
+.hero .kicker { margin-top: 24px; color: var(--emerald-ink); }
+.hero h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; margin-top: 12px; max-width: 11ch; }
+.hero-lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-top: 24px; max-width: 30rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* Next prayer, above the fold */
+.next-prayer {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 32px;
+  padding: 14px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  font-variant-numeric: tabular-nums; transition: border-color .15s var(--ease);
+}
+.next-prayer:hover { border-color: var(--emerald); }
+.np-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); align-self: center; }
+.np-label { font-size: 14px; color: var(--muted); }
+.next-prayer strong { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+.np-until { font-size: 15px; font-weight: 500; color: var(--emerald-ink); }
+
+/* Illustration: a mosque at Maghrib inside a mihrab arch, lanterns hanging either side of it */
+.hero-art { position: relative; display: grid; justify-items: center; }
+.mosque-arch { width: min(420px, calc(100% - 96px)); height: auto; display: block; overflow: visible; filter: drop-shadow(0 18px 32px rgb(126 139 118 / .12)); }
+.hero-lanterns { position: absolute; inset: -56px 0 auto; display: flex; justify-content: space-between; pointer-events: none; }
+.hero-lanterns .lantern { width: 40px; height: auto; }
+
+/* Motion: the arch fades up, the mosque rises into place, then stars, windows and sky breathe slowly */
+.hm-arch { animation: fadeUp .6s ease-out both; }
+.hm-mosque { transform-box: view-box; animation: mosqueRise .6s ease-out .15s both; }
+.hm-star { animation: twinkleStar 6s ease-in-out infinite alternate; }
+.hm-windows { animation: windowGlow 7s ease-in-out infinite alternate; }
+@keyframes mosqueRise { from { transform: translateY(14px); } }
+@keyframes twinkleStar { from { opacity: .45; } to { opacity: 1; } }
+@keyframes windowGlow { from { opacity: .85; } to { opacity: 1; } }
+
+@media (max-width: 860px) {
+  .hero { padding-block: 24px 64px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-art { order: -1; }
+  .mosque-arch { width: min(280px, calc(100% - 64px)); }
+  .hero-lanterns { inset: -24px 0 auto; }
+  .hero-lanterns .lantern { width: 26px; }
+}
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(40px, 11vw, 48px); max-width: none; }
+  .bismillah { font-size: 22px; }
+  .hero-lede { font-size: 17px; margin-top: 16px; }
+  .hero-cta { margin-top: 24px; }
+  .hero-cta .btn { flex: 1 1 auto; }
+  .next-prayer { margin-top: 24px; display: flex; }
+  .next-prayer strong { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-pattern { animation: none; } }
+
+/* Hero lanterns share the illustration's champagne */
+.hero-lanterns { --saffron: #d8be8a; --lantern-glass: #f8efdf; }

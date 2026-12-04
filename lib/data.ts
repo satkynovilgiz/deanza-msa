@@ -23,10 +23,13 @@ export type Officer = {
   blurb: string;
   major?: string;
   surah?: { en: string; ar: string }; // favorite surah
-  photo?: string; // e.g. "/officers/web/nabiha.jpg"
+  photo?: string | null; // e.g. "/officers/web/nabiha.jpg"; null = no photo, show the pattern artwork
   photoPos?: string; // CSS object-position to keep the face in frame
-  defaultPhoto?: boolean; // true = show a plain profile silhouette instead of a photo
+  /** Set to false to hide a photo by choice; the card then shows the sage-and-gold pattern artwork. */
+  showPhoto?: boolean;
   placeholder?: boolean; // true = still needs a real name/photo
+  /** Optional one-liner shown on hover on the Team page, e.g. "the best chai spots near campus". Empty = hidden. */
+  askMe?: string;
 };
 
 export const officers: Officer[] = [
@@ -37,7 +40,8 @@ export const officers: Officer[] = [
     surah: { en: "Al-Baqarah", ar: "البقرة" },
     photo: "/officers/web/nabiha.jpg",
     photoPos: "50% 30%",
-    blurb: "Leads the board, sets the vision for the year and keeps MSA connected with campus partners.",
+    blurb: "Leads the board, sets the plan for the year and works with our partners on campus.",
+    askMe: "",
   },
   {
     name: "Azlan Shafquat",
@@ -46,7 +50,8 @@ export const officers: Officer[] = [
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
     photo: "/officers/web/azlan.jpg",
     photoPos: "85% 75%",
-    blurb: "Supports the president and runs board meetings and internal planning.",
+    blurb: "Backs up the president and runs our board meetings and planning.",
+    askMe: "",
   },
   {
     name: "Manahil",
@@ -55,7 +60,8 @@ export const officers: Officer[] = [
     surah: { en: "Alam Nashrah", ar: "الشرح" },
     photo: "/officers/web/manahil.jpg",
     photoPos: "50% 30%",
-    blurb: "Builds MSA's relationships off campus, from other MSAs to community partners and joint events.",
+    blurb: "Our link off campus, from other MSAs to community partners. Sets up our joint events.",
+    askMe: "",
   },
   {
     name: "Ilgiz Satkynov",
@@ -65,6 +71,7 @@ export const officers: Officer[] = [
     photo: "/officers/web/ilgiz.jpg",
     photoPos: "50% 40%",
     blurb: "Keeps minutes, manages the member list and sends out weekly updates.",
+    askMe: "",
   },
   {
     name: "Maryam Abdurahimova",
@@ -74,14 +81,16 @@ export const officers: Officer[] = [
     photo: "/officers/web/maryam.jpg",
     photoPos: "50% 25%",
     blurb: "Plans halaqas, socials, iftars and joint events with other MSAs.",
+    askMe: "",
   },
   {
     name: "Zaid",
     role: "ICC Rep",
     major: "Business",
     surah: { en: "Al-Fatihah", ar: "الفاتحة" },
-    defaultPhoto: true,
-    blurb: "Represents MSA at De Anza's Inter-Club Council and keeps us connected with other clubs on campus.",
+    photo: null, // prefers not to share a photo
+    blurb: "Speaks for MSA at De Anza's Inter-Club Council and keeps us in touch with other clubs.",
+    askMe: "",
   },
   {
     name: "Salehah",
@@ -90,7 +99,8 @@ export const officers: Officer[] = [
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
     photo: "/officers/web/salehah.jpg",
     photoPos: "50% 30%",
-    blurb: "Captures the year in photos and keeps a record of MSA's events and milestones.",
+    blurb: "Takes photos at our events and keeps a record of MSA's year.",
+    askMe: "",
   },
 ];
 
@@ -125,7 +135,7 @@ export const events: Event[] = [
     tag: "Upcoming",
     featured: true,
     collab: ["De Anza", "Evergreen Valley", "Foothill", "Mission"],
-    blurb: "Four MSAs, one night of games. Board games, card games, snacks and a lot of laughing with the MSAs from Evergreen Valley College, Foothill and Mission College. Bring a friend!",
+    blurb: "Board games, card games and snacks with the MSAs from Evergreen Valley College, Foothill and Mission College. Bring a friend.",
   },
   {
     title: "Jumu'ah Prayer",
@@ -134,7 +144,7 @@ export const events: Event[] = [
     when: "Fridays · 1:00–2:30 PM",
     where: "Campus Center, Room 223",
     tag: "Weekly",
-    blurb: "Friday congregational prayer and khutbah on campus. Everyone is welcome to come and observe.",
+    blurb: "Friday prayer and khutbah on campus. Anyone can come and watch.",
   },
   {
     title: "Weekly Halaqa",
@@ -143,7 +153,7 @@ export const events: Event[] = [
     when: "Day & time TBA",
     where: "Location TBA",
     tag: "Weekly",
-    blurb: "A relaxed study circle: a short reflection, open discussion, and snacks afterward.",
+    blurb: "A chill study circle. Someone shares a short reflection, we talk it through, then snacks.",
   },
   {
     title: "Ramadan Iftars",
@@ -152,7 +162,7 @@ export const events: Event[] = [
     when: "Ramadan 1448 · Feb–Mar 2027",
     where: "De Anza campus",
     tag: "Upcoming",
-    blurb: "Break the fast together. Open to all students, whether you're fasting or just curious.",
+    blurb: "Break the fast with us. Come whether you're fasting or just curious.",
   },
   {
     title: "Muslim Heritage Month",
@@ -161,7 +171,7 @@ export const events: Event[] = [
     when: "Spring quarter",
     where: "De Anza campus",
     tag: "Past",
-    blurb: "Hosted with the Office of Equity and De Anza Student Government to celebrate Muslim history and culture.",
+    blurb: "We put this on with the Office of Equity and De Anza Student Government to celebrate Muslim history and culture.",
   },
   {
     title: "Islamic Bingo Night",
@@ -171,7 +181,7 @@ export const events: Event[] = [
     where: "West Valley Muslim Association, Saratoga",
     tag: "Past",
     collab: ["De Anza", "Foothill"],
-    blurb: "A joint night with Foothill MSA: bingo, prizes and a lot of laughing.",
+    blurb: "Bingo, prizes and a lot of laughs with Foothill MSA.",
   },
 ];
 
@@ -180,19 +190,19 @@ export const pillars: { title: string; arabic: string; art: "faith" | "community
     title: "Faith",
     art: "faith",
     arabic: "إيمان",
-    text: "Space to pray, learn and grow, with Jumu'ah, halaqas and reminders through the quarter.",
+    text: "A place to pray and keep learning, with Jumu'ah, halaqas and short reminders all quarter.",
   },
   {
     title: "Community",
     art: "community",
     arabic: "أخوة",
-    text: "Find your people between classes. Socials, study sessions and iftars that feel like home.",
+    text: "Find your people between classes, at socials, study nights and iftars.",
   },
   {
     title: "Service",
     art: "service",
     arabic: "خدمة",
-    text: "Give back to the Cupertino and South Bay community through drives and volunteering.",
+    text: "Give back to Cupertino and the South Bay through donation drives and volunteering.",
   },
 ];
 
@@ -206,10 +216,10 @@ export type Moment = {
 };
 
 export const moments: Moment[] = [
-  { scene: "night", title: "Nights on campus", caption: "Late conversations, lanterns and good company." },
-  { scene: "iftar", title: "Ramadan iftars", caption: "Breaking the fast together at sunset." },
-  { scene: "halaqa", title: "Halaqa circles", caption: "Tea, reflection and honest questions." },
-  { scene: "jumuah", title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder." },
-  { scene: "study", title: "Study nights", caption: "Finals season is better with friends." },
-  { scene: "service", title: "Service drives", caption: "Packing boxes for the South Bay community." },
+  { scene: "night", title: "Nights on campus", caption: "Staying late and talking about everything" },
+  { scene: "iftar", title: "Ramadan iftars", caption: "Breaking our fast together at Maghrib" },
+  { scene: "halaqa", title: "Halaqa circles", caption: "Chai and honest questions" },
+  { scene: "jumuah", title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder" },
+  { scene: "study", title: "Study nights", caption: "Finals season is better with friends" },
+  { scene: "service", title: "Service drives", caption: "Packing boxes for families in the South Bay" },
 ];

@@ -5,13 +5,14 @@ import { DISCORD, INSTAGRAM, PRAYER_ROOM, WHATSAPP } from "@/lib/data";
 export default function Footer() {
   return (
     <footer className="footer">
+      <div className="pattern pattern-band footer-band" aria-hidden="true" />
       <div className="wrap footer-grid">
         <div className="footer-about">
           <Link href="/" className="brand">
             <Image src="/logo.png" alt="" width={36} height={36} className="brand-logo" />
             De Anza MSA
           </Link>
-          <p>The Muslim Student Association at De Anza College. Faith, community and service, open to every student.</p>
+          <p>The Muslim Student Association at De Anza College. Run by students, open to everyone.</p>
         </div>
         <nav className="footer-col" aria-label="Pages">
           <h2>Pages</h2>

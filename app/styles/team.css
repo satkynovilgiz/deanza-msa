@@ -1,0 +1,83 @@
+/* ---------- Officers ---------- */
+/* Team page palette: the muted hero colours. -ink shades are text-safe (AA). */
+.team-page { --champagne: #d8be8a; --champ-ink: #7f6334; --sage: #7e8b76; --sage-deep: #5c6a55; --cream: #f4ebdd; --peach: #efd3be; }
+:root[data-theme="dark"] .team-page { --champ-ink: #d8be8a; --cream: #18264c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .team-page { --champ-ink: #d8be8a; --cream: #18264c; } }
+
+/* Arch portrait: double champagne line, soft film look, full colour on hover */
+.arch-frame { padding: 6px; border: 1px solid var(--champagne); border-radius: 999px 999px 16px 16px; }
+.arch-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; isolation: isolate; border-radius: 999px 999px 11px 11px; background: var(--cream); }
+.arch-photo img { object-fit: cover; filter: saturate(.8) sepia(.12) contrast(.97) brightness(1.02); transition: filter .6s var(--ease), transform .6s var(--ease); }
+.arch-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--grain); background-size: 160px; opacity: .16; mix-blend-mode: overlay; transition: opacity .6s var(--ease); }
+.officer:hover .arch-photo img { filter: none; transform: scale(1.03); }
+.officer:hover .arch-photo::after { opacity: .06; }
+
+/* No photo (by choice): designed artwork, same frame, grain and hover as a photo */
+.pattern-art { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, #7e8b76 85%, #f4ebdd); transition: transform .6s var(--ease); }
+.pa-lattice { position: absolute; inset: 0; --page: #d8be8a; --tile: 40px; opacity: .3; }
+.pa-mark { position: relative; width: 34%; color: #e3cc98; }
+.pa-crescent { display: block; width: 100%; height: auto; }
+.officer:hover .pattern-art { transform: scale(1.03); }
+.avatar.is-art { background: none; }
+.avatar.is-art .pa-mark { width: 44%; }
+.avatar.is-art .pa-lattice { --tile: 24px; }
+
+/* Optional "ask me about" note: slides up from the bottom of the arch on hover or focus */
+.ask-me { position: absolute; inset: auto 0 0; z-index: 2; margin: 0; padding: 16px 18px 18px; font-size: 14px; line-height: 1.4; color: #2b2925;
+  background: rgb(244 235 221 / .94); transform: translateY(101%); transition: transform .45s var(--ease); }
+.ask-me span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7f6334; margin-bottom: 2px; }
+.officer:is(:hover, :focus-within) .ask-me { transform: none; }
+
+/* Card text, left-aligned under each arch */
+.team-page .role { margin-top: 24px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--champ-ink); }
+.officer h3 { font-size: 26px; margin-top: 6px; }
+.team-page .major { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.team-page .blurb { color: var(--ink-2); font-size: 15px; line-height: 1.55; margin-top: 12px; max-width: 34ch;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.surah-pill { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 16px; padding: 4px 12px; border: 1px solid var(--champagne); border-radius: 999px; font-size: 12.5px; color: var(--muted); }
+.surah-pill .arabic { font-size: 16px; line-height: 1; color: var(--champ-ink); }
+
+/* One even grid: identical cards, equal heights, pills aligned along the bottom */
+.officers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 64px 32px; align-items: stretch; }
+.officer { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; }
+.officer .arch-frame { width: 100%; }
+.officer .surah-pill { margin-top: auto; }
+.officer .blurb { margin-bottom: 16px; min-height: calc(2 * 1.55em); }
+@media (max-width: 1000px) { .officers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; } }
+@media (max-width: 640px) {
+  .officers { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 56px; }
+}
+
+/* Intern call-out: cream card, thin champagne arch in the corner, sage button */
+.intern {
+  position: relative; overflow: hidden; isolation: isolate; margin-top: 120px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px;
+  padding: clamp(28px, 5vw, 56px); border-radius: 24px; background: var(--cream, #f4ebdd); border: 1px solid rgb(216 190 138 / .45);
+}
+.intern::after { content: ""; position: absolute; right: -36px; bottom: -90px; width: 240px; height: 300px; z-index: -1;
+  border: 1px solid var(--champagne, #d8be8a); border-radius: 999px 999px 0 0; box-shadow: inset 0 0 0 7px var(--cream, #f4ebdd), inset 0 0 0 8px rgb(216 190 138 / .6); }
+.intern .kicker { color: var(--champ-ink, #7f6334); }
+.intern .kicker::before { background: var(--champagne, #d8be8a); }
+.intern h3 { font-size: clamp(30px, 3.4vw, 42px); margin-top: 8px; }
+.intern p:not(.kicker) { color: var(--ink-2); margin-top: 10px; max-width: 36rem; }
+.intern .btn { background: var(--sage-deep, #5c6a55); color: #fbf8f1; }
+.intern .btn:hover { background: #4d5947; }
+@media (max-width: 760px) { .intern { margin-top: 80px; grid-template-columns: 1fr; padding: 24px 20px; border-radius: 20px; } .intern .btn { width: 100%; } }
+
+/* Home strip: round portraits */
+.avatar { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--raised); }
+.avatar img { object-fit: cover; }
+
+/* Home: row of arched portraits */
+.officer-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+.officer-strip a { display: grid; gap: 2px; }
+.officer-strip a { justify-items: center; text-align: center; }
+.officer-strip .avatar { margin-bottom: 14px; max-width: 120px; transition: transform .2s var(--ease); box-shadow: 0 0 0 1px var(--line), 0 0 0 4px var(--paper), 0 0 0 5px var(--page); }
+.officer-strip a:hover .avatar { transform: translateY(-3px); }
+.officer-strip strong { font-family: var(--font-display); font-size: 18px; font-weight: 500; line-height: 1.2; }
+.officer-strip a > span { font-size: 13px; color: var(--muted); }
+@media (max-width: 1000px) {
+  .officer-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
+  .officer-strip::-webkit-scrollbar { display: none; }
+  .officer-strip li { flex: 0 0 120px; scroll-snap-align: start; }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PRAYER_ROOM } from "@/lib/data";
+import { Star8 } from "./Ornaments";
 import { formatTime, formatUntil, LOCATION, METHOD, nextPrayer, prayerTimes, type AsrMethod } from "@/lib/prayer";
 
 const ASR_KEY = "msa-asr";
@@ -43,10 +44,12 @@ export default function PrayerTimes() {
 
   return (
     <div className="prayer-times reveal" id="prayer-times">
+      <div className="pt-band" aria-hidden="true" />
       <div className="pt-head">
         <div>
-          <h3>Prayer times today</h3>
-          <p>{dateLabel} · {LOCATION.name}</p>
+          <p className="kicker"><Star8 filled />Prayer times</p>
+          <h3>{dateLabel}</h3>
+          <p>{LOCATION.name}</p>
         </div>
         <div className="pt-toggle" role="group" aria-label="Asr calculation">
           <span>Asr</span>
@@ -99,4 +102,17 @@ export function useNextPrayer() {
   if (!now) return null;
   const p = nextPrayer(now, asr);
   return { name: p.label, time: formatTime(p.time), until: formatUntil(p.time.getTime() - now.getTime()) };
+}
+
+/** Compact "next prayer" line for the home hero, linking to the full times. */
+export function NextPrayerBadge() {
+  const next = useNextPrayer();
+  return (
+    <a href="#prayer-times" className="next-prayer" aria-live="polite">
+      <span className="np-dot" aria-hidden="true" />
+      <span className="np-label">Next prayer</span>
+      <strong>{next ? `${next.name} · ${next.time}` : "Today's prayer times"}</strong>
+      {next && <span className="np-until">in {next.until}</span>}
+    </a>
+  );
 }

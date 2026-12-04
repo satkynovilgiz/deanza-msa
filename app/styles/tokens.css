@@ -1,0 +1,79 @@
+/*
+  De Anza MSA design tokens
+  Ivory paper, deep ink, and four jewel tones from Islamic tile work:
+  emerald (primary), lapis, saffron and pomegranate. Each page carries one of them (--page).
+  "-ink" variants are the text-safe shades (WCAG AA on the page background).
+*/
+:root {
+  --paper: #fbf8f1;      /* page */
+  --surface: #fffdf8;    /* cards */
+  --raised: #f3eee2;     /* inputs, active rows, soft fills */
+  --ink: #1c1917;        /* primary text */
+  --ink-2: #44403c;      /* secondary text */
+  --muted: #6b645c;      /* meta, captions */
+  --line: rgb(28 25 23 / .09);
+  --line-strong: rgb(28 25 23 / .16);
+
+  /* Jewel tones */
+  --emerald: #0f766e;  --emerald-ink: #0b5f58;  --emerald-soft: #e2f0ec;
+  --lapis: #1e3a8a;    --lapis-ink: #1e3a8a;    --lapis-soft: #e7ebf6;
+  --saffron: #d4a017;  --saffron-ink: #7d5c06;  --saffron-soft: #faf0d4;
+  --rose: #be3455;     --rose-ink: #a32a47;     --rose-soft: #f8e5ea;
+
+  --accent: var(--emerald);
+  --on-accent: #ffffff;
+  --brass: #7d5c06;      /* Arabic script and small gold marks (AA on ivory) */
+
+  /* Page accent, set per page with data-accent */
+  --page: var(--emerald); --page-ink: var(--emerald-ink); --page-soft: var(--emerald-soft);
+
+  /* Night band (navy) used on light pages */
+  --night: #0b1530;
+  --night-ink: #f5f1e6;
+  --night-ink-2: #b9bfd3;
+  --night-line: rgb(245 241 230 / .12);
+  --gold-soft: #e7b93e;
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --shadow-sm: 0 1px 2px rgb(28 25 23 / .05);
+  --shadow-md: 0 1px 2px rgb(28 25 23 / .04), 0 16px 32px -16px rgb(28 25 23 / .16);
+
+  --font-display: var(--font-newsreader), "Newsreader", ui-serif, Georgia, serif;
+  --font-body: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif;
+}
+
+[data-accent="emerald"] { --page: var(--emerald); --page-ink: var(--emerald-ink); --page-soft: var(--emerald-soft); }
+[data-accent="lapis"]   { --page: var(--lapis);   --page-ink: var(--lapis-ink);   --page-soft: var(--lapis-soft); }
+[data-accent="saffron"] { --page: var(--saffron); --page-ink: var(--saffron-ink); --page-soft: var(--saffron-soft); }
+[data-accent="rose"]    { --page: var(--rose);    --page-ink: var(--rose-ink);    --page-soft: var(--rose-soft); }
+
+/* Night theme: deep navy, gold stars, emerald accents. Follows the system unless the visitor picks one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0b1530; --surface: #111d3d; --raised: #1a2850;
+    --ink: #f5f1e6; --ink-2: #cfcabd; --muted: #a3a8bd;
+    --line: rgb(245 241 230 / .1); --line-strong: rgb(245 241 230 / .18);
+    --emerald: #34b8a6; --emerald-ink: #5fd3c3; --emerald-soft: rgb(52 184 166 / .14);
+    --lapis: #8ea6f0;   --lapis-ink: #a9bcf5;   --lapis-soft: rgb(142 166 240 / .14);
+    --saffron: #e7b93e; --saffron-ink: #ecc55e; --saffron-soft: rgb(231 185 62 / .14);
+    --rose: #f07a96;    --rose-ink: #f497ad;    --rose-soft: rgb(240 122 150 / .14);
+    --on-accent: #0b1530; --brass: #e7b93e;
+    --night: #070e22;
+    --shadow-sm: none; --shadow-md: 0 16px 32px -16px rgb(0 0 0 / .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0b1530; --surface: #111d3d; --raised: #1a2850;
+  --ink: #f5f1e6; --ink-2: #cfcabd; --muted: #a3a8bd;
+  --line: rgb(245 241 230 / .1); --line-strong: rgb(245 241 230 / .18);
+  --emerald: #34b8a6; --emerald-ink: #5fd3c3; --emerald-soft: rgb(52 184 166 / .14);
+  --lapis: #8ea6f0;   --lapis-ink: #a9bcf5;   --lapis-soft: rgb(142 166 240 / .14);
+  --saffron: #e7b93e; --saffron-ink: #ecc55e; --saffron-soft: rgb(231 185 62 / .14);
+  --rose: #f07a96;    --rose-ink: #f497ad;    --rose-soft: rgb(240 122 150 / .14);
+  --on-accent: #0b1530; --brass: #e7b93e;
+  --night: #070e22;
+  --shadow-sm: none; --shadow-md: 0 16px 32px -16px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}

@@ -1,0 +1,26 @@
+/* ---------- Sections ---------- */
+.section { padding-block: 112px; }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 24px 64px; align-items: end; margin-bottom: 56px; }
+.section-head h2 { font-size: clamp(38px, 5vw, 60px); margin-top: 12px; }
+.section-aside p { color: var(--ink-2); font-size: 17px; }
+@media (max-width: 760px) { .section-head { grid-template-columns: 1fr; margin-bottom: 32px; } }
+
+/* Three pillars: one jewel tone each, icon in a small arch */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.pillar { position: relative; padding: 32px 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: grid; align-content: start; transition: border-color .2s var(--ease); }
+.pillar:hover { border-color: var(--page); }
+.pillar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pillar-icon { width: 64px; height: 76px; display: grid; place-items: center; padding-top: 10px; border-radius: 999px 999px 10px 10px; background: var(--page-soft); color: var(--page); }
+.pillar-icon svg { width: 34px; height: 34px; }
+.pillar .arabic { font-size: 34px; color: var(--page-ink); opacity: .85; line-height: 1.2; }
+.pillar h3 { font-size: 30px; margin-top: 28px; }
+.pillar p { color: var(--ink-2); margin-top: 8px; }
+@media (max-width: 860px) { .pillars { grid-template-columns: 1fr; gap: 12px; } .pillar { padding: 24px 20px; } .pillar h3 { margin-top: 16px; font-size: 26px; } }
+
+/* The closing card stands on its own: no rule above it */
+.section:has(.join) { border-top: 0; padding-top: 32px; }
+
+/* The last section on a page sits closer to the footer */
+main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 80px; }
+@media (max-width: 760px) { main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 56px; } }

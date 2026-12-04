@@ -1,0 +1,56 @@
+/*
+  Geometric patterns from Islamic tile work, drawn as one inline SVG tile:
+  an eight-point star (two squares) joined to its neighbours in a girih-style lattice.
+  The tile is a mask, so the colour follows the page accent and the theme.
+*/
+:root { --girih: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M32 0v12.2M32 51.8V64M0 32h12.2M51.8 32H64M0 0l18 18M64 0L46 18M0 64l18-18M64 64L46 46'/%3E%3C/g%3E%3C/svg%3E"); }
+
+.pattern {
+  background-color: var(--page);
+  -webkit-mask-image: var(--girih); mask-image: var(--girih);
+  -webkit-mask-size: var(--tile, 64px); mask-size: var(--tile, 64px);
+}
+
+/* Thin decorative band under inner page headers */
+.pattern-band { height: 40px; opacity: .22; --tile: 40px; }
+
+/* Lantern glass glows warmer at night */
+:root { --lantern-glass: #fbf1d6; }
+:root[data-theme="dark"] { --lantern-glass: #f3c96a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lantern-glass: #f3c96a; } }
+
+.lantern { display: block; transform-origin: 50% 0; animation: sway 7s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@media (prefers-reduced-motion: reduce) { .lantern { animation: none; } }
+
+/* ---------- Night theme: gold stars over the hero and page headers ---------- */
+.hero::after, .page-head::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(2.3px 2.3px at 8% 14%, var(--gold-soft) 98%, transparent),
+    radial-gradient(1.9px 1.9px at 18% 62%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.7px 2.7px at 27% 30%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.0px 2.0px at 35% 82%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.1px 2.1px at 44% 12%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.5px 2.5px at 52% 48%, var(--gold-soft) 98%, transparent),
+    radial-gradient(1.9px 1.9px at 61% 24%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.2px 2.2px at 68% 70%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.9px 2.9px at 76% 38%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.0px 2.0px at 84% 10%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.4px 2.4px at 90% 56%, var(--gold-soft) 98%, transparent),
+    radial-gradient(1.9px 1.9px at 95% 28%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.1px 2.1px at 13% 88%, var(--gold-soft) 98%, transparent),
+    radial-gradient(1.9px 1.9px at 57% 90%, var(--gold-soft) 98%, transparent),
+    radial-gradient(2.3px 2.3px at 72% 8%, var(--gold-soft) 98%, transparent),
+    radial-gradient(1.9px 1.9px at 40% 58%, var(--gold-soft) 98%, transparent);
+  transition: opacity .4s var(--ease);
+}
+.page-head { position: relative; isolation: isolate; }
+:root[data-theme="dark"] .hero::after, :root[data-theme="dark"] .page-head::after { opacity: .9; animation: twinkle 6s ease-in-out infinite alternate; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero::after, :root:not([data-theme="light"]) .page-head::after { opacity: .9; animation: twinkle 6s ease-in-out infinite alternate; }
+}
+@keyframes twinkle { from { opacity: .55; } to { opacity: .95; } }
+
+/* Film grain: a tiny inline noise tile for photo overlays */
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }

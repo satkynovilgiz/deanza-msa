@@ -1,0 +1,112 @@
+/* ---------- Events board ---------- */
+.board { display: grid; gap: 32px; }
+
+/* Spotlight: the next featured event, in deep pomegranate with a gold rosette */
+.spotlight {
+  --spot-ink: #fbf3ec; --spot-gold: #f2c46b;
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 28px;
+  background: #6e1a30; color: var(--spot-ink);
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 56px; align-items: end;
+  padding: clamp(28px, 5vw, 56px);
+}
+.spotlight::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .07; pointer-events: none; background-color: var(--spot-gold);
+  -webkit-mask-image: var(--girih); mask-image: var(--girih); -webkit-mask-size: 56px; mask-size: 56px; }
+.spot-rosette { position: absolute; right: -60px; top: -60px; width: 360px; height: 360px; z-index: -1; color: var(--spot-gold); opacity: .35; }
+.spot-kicker { font-size: 14px; font-weight: 500; color: var(--spot-gold); display: flex; align-items: center; gap: 8px; }
+.spot-title { margin-top: 12px; font-size: clamp(44px, 6vw, 76px); line-height: 1; }
+.collab { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 16px; font-size: 15px; color: rgb(251 243 236 / .85); }
+.collab li + li::before { content: "·"; margin-inline: 8px; color: rgb(251 243 236 / .45); }
+.spot-blurb { margin-top: 16px; color: rgb(251 243 236 / .82); max-width: 34rem; }
+.spot-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 15px; }
+.spot-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.spot-meta svg { width: 18px; height: 18px; fill: none; stroke: var(--spot-gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.spot-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn-cream { background: var(--spot-gold); color: #3d0e1b; }
+.btn-cream:hover { background: #f6d28a; }
+.btn-line { color: var(--spot-ink); border: 1px solid rgb(251 243 236 / .3); }
+.btn-line:hover { background: rgb(251 243 236 / .08); }
+.spot-count > p { font-size: 14px; color: rgb(251 243 236 / .7); margin-bottom: 12px; }
+.cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgb(251 243 236 / .2); }
+.cd-tile { display: grid; gap: 4px; padding: 16px 12px 0 0; }
+.cd-tile + .cd-tile { padding-left: 12px; border-left: 1px solid rgb(251 243 236 / .2); }
+.cd-tile b { font-family: var(--font-display); font-size: clamp(32px, 3.6vw, 48px); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-tile span { font-size: 13px; color: rgb(251 243 236 / .7); }
+.cd-live { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 32px; }
+.cd-live .status-dot { background: var(--spot-gold); }
+
+/* Filter tabs */
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--raised); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background-color .15s var(--ease), color .15s var(--ease); }
+.tabs button:hover { color: var(--ink); }
+.tabs button.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
+.tabs .count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Event cards: a coloured top border per category, a date badge and the place */
+.event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.event-grid.is-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.event-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px 24px 24px;
+  border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden;
+  animation: fadeUp .4s var(--ease) both; animation-delay: calc(var(--i) * 50ms); transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+.event-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--page); }
+.event-card:hover { border-color: var(--page); transform: translateY(-2px); }
+.event-card.tone-Past { background: transparent; box-shadow: none; }
+.event-card.tone-Past::before { opacity: .4; }
+.ec-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.ec-date { display: grid; place-content: center; text-align: center; min-width: 64px; height: 64px; padding-inline: 8px; border-radius: 14px; background: var(--page-soft); color: var(--page-ink); }
+.ec-date span { font-size: 11px; font-weight: 600; letter-spacing: .04em; line-height: 1.2; }
+.ec-date b { font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.05; }
+.ec-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 13px; }
+.ec-cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--page-ink); }
+.ec-cat svg { width: 16px; height: 16px; }
+.event-card h3 { font-size: 28px; }
+.ec-blurb { color: var(--ink-2); font-size: 15px; }
+.ec-meta { display: grid; gap: 6px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ec-meta div:first-child dd { color: var(--ink); font-weight: 500; }
+.ec-meta dd { display: flex; align-items: flex-start; gap: 6px; }
+.ec-meta svg { width: 16px; height: 16px; flex: none; margin-top: 2px; fill: none; stroke: var(--page); stroke-width: 1.6; }
+.tag { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tag-Upcoming { color: var(--emerald-ink); font-weight: 500; }
+.ec-empty { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 20px; }
+
+@media (max-width: 900px) {
+  .spotlight { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .spot-rosette { width: 260px; height: 260px; opacity: .25; }
+  .event-grid.is-preview { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .spotlight { border-radius: 16px; padding: 24px 20px; }
+  .spotlight { border-radius: 20px; }
+  .spot-title { font-size: clamp(40px, 11vw, 52px); }
+  .spot-actions .btn { flex: 1 1 auto; }
+  .cd-tile b { font-size: 28px; }
+  .tabs { display: flex; width: 100%; }
+  .tabs button { flex: 1 1 auto; justify-content: center; padding: 0 8px; font-size: 13px; gap: 4px; }
+  .event-grid { grid-template-columns: 1fr; gap: 12px; }
+  .event-card { padding: 24px 20px 20px; border-radius: 16px; }
+  .event-card h3 { font-size: 24px; }
+}
+
+/* Prayer room */
+.prayer-room {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: 32px;
+  padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.prayer-art { width: 88px; height: 104px; background: var(--emerald); }
+.prayer-art svg { width: 100%; height: 100%; display: block; }
+.prayer-info h3 { font-size: 28px; margin-top: 4px; }
+.prayer-info h3 span { color: var(--muted); }
+.prayer-info > p:last-child { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+.prayer-jumuah { display: grid; gap: 2px; padding: 16px 20px; border-radius: 14px; background: var(--emerald-soft); font-variant-numeric: tabular-nums; }
+.prayer-jumuah span { font-size: 13px; color: var(--emerald-ink); font-weight: 500; }
+.prayer-jumuah strong { font-size: 16px; font-weight: 600; }
+.prayer-jumuah em { font-style: normal; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .prayer-room { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .prayer-art { width: 56px; height: 66px; }
+  .prayer-info h3 { font-size: 22px; }
+  .prayer-jumuah { grid-column: 1 / -1; }
+}
