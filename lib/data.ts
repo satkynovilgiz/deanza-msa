@@ -23,9 +23,10 @@ export type Officer = {
   blurb: string;
   major?: string;
   surah?: { en: string; ar: string }; // favorite surah
-  photo?: string; // e.g. "/officers/web/nabiha.jpg"
+  photo?: string | null; // e.g. "/officers/web/nabiha.jpg"; null = no photo, show the pattern artwork
   photoPos?: string; // CSS object-position to keep the face in frame
-  defaultPhoto?: boolean; // no photo yet: the site shows the officer's initials
+  /** Set to false to hide a photo by choice; the card then shows the sage-and-gold pattern artwork. */
+  showPhoto?: boolean;
   placeholder?: boolean; // true = still needs a real name/photo
   /** Optional one-liner shown on hover on the Team page, e.g. "the best chai spots near campus". Empty = hidden. */
   askMe?: string;
@@ -87,7 +88,7 @@ export const officers: Officer[] = [
     role: "ICC Rep",
     major: "Business",
     surah: { en: "Al-Fatihah", ar: "الفاتحة" },
-    defaultPhoto: true,
+    photo: null, // prefers not to share a photo
     blurb: "Represents MSA at De Anza's Inter-Club Council and keeps us connected with other clubs on campus.",
     askMe: "",
   },

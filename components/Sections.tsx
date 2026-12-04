@@ -109,29 +109,35 @@ export function Gallery() {
   );
 }
 
+type Officer = (typeof officers)[number];
+
+/** The photo to show, or null when the officer has none or has chosen not to show one. */
+export const photoOf = (o: Officer) => (o.showPhoto === false ? null : o.photo ?? null);
+
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
 /** Round portrait, or the officer's initials when there is no photo yet. */
-function Avatar({ o, sizes }: { o: (typeof officers)[number]; sizes: string }) {
-  if (!o.photo) {
+function Avatar({ o, sizes }: { o: Officer; sizes: string }) {
+  const photo = photoOf(o);
+  if (!photo) {
     return <div className="avatar initials" role="img" aria-label={`${o.name}, ${o.role}`}><span aria-hidden="true">{initials(o.name)}</span></div>;
   }
   return (
     <div className="avatar">
-      <Image src={o.photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
+      <Image src={photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
     </div>
   );
 }
 
-type Officer = (typeof officers)[number];
 
 /** Tall mihrab-arch portrait with a double champagne frame and a soft film treatment. */
 function ArchPortrait({ o, sizes }: { o: Officer; sizes: string }) {
+  const photo = photoOf(o);
   return (
     <div className="arch-frame">
-      <div className={`arch-photo ${o.photo ? "" : "is-empty"}`} tabIndex={o.askMe ? 0 : undefined}>
-        {o.photo
-          ? <Image src={o.photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
+      <div className={`arch-photo ${photo ? "" : "is-empty"}`} tabIndex={o.askMe ? 0 : undefined}>
+        {photo
+          ? <Image src={photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
           : (
             <div className="arch-placeholder" role="img" aria-label={`${o.name}, ${o.role}`}>
               <span className="arch-star pattern" aria-hidden="true" />
