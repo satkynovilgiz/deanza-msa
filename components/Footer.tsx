@@ -12,7 +12,7 @@ export default function Footer() {
             <Image src="/logo.png" alt="" width={36} height={36} className="brand-logo" />
             De Anza MSA
           </Link>
-          <p>The Muslim Student Association at De Anza College. Faith, community and service, open to every student.</p>
+          <p>The Muslim Student Association at De Anza College. Run by students, open to everyone.</p>
         </div>
         <nav className="footer-col" aria-label="Pages">
           <h2>Pages</h2>

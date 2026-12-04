@@ -190,19 +190,19 @@ export const pillars: { title: string; arabic: string; art: "faith" | "community
     title: "Faith",
     art: "faith",
     arabic: "إيمان",
-    text: "Space to pray, learn and grow, with Jumu'ah, halaqas and reminders through the quarter.",
+    text: "A place to pray and keep learning, with Jumu'ah, halaqas and short reminders all quarter.",
   },
   {
     title: "Community",
     art: "community",
     arabic: "أخوة",
-    text: "Find your people between classes. Socials, study sessions and iftars that feel like home.",
+    text: "Find your people between classes, at socials, study nights and iftars.",
   },
   {
     title: "Service",
     art: "service",
     arabic: "خدمة",
-    text: "Give back to the Cupertino and South Bay community through drives and volunteering.",
+    text: "Give back to Cupertino and the South Bay through donation drives and volunteering.",
   },
 ];
 
@@ -216,10 +216,10 @@ export type Moment = {
 };
 
 export const moments: Moment[] = [
-  { scene: "night", title: "Nights on campus", caption: "Late conversations, lanterns and good company." },
-  { scene: "iftar", title: "Ramadan iftars", caption: "Breaking the fast together at sunset." },
-  { scene: "halaqa", title: "Halaqa circles", caption: "Tea, reflection and honest questions." },
-  { scene: "jumuah", title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder." },
-  { scene: "study", title: "Study nights", caption: "Finals season is better with friends." },
-  { scene: "service", title: "Service drives", caption: "Packing boxes for the South Bay community." },
+  { scene: "night", title: "Nights on campus", caption: "Staying late and talking about everything" },
+  { scene: "iftar", title: "Ramadan iftars", caption: "Breaking our fast together at Maghrib" },
+  { scene: "halaqa", title: "Halaqa circles", caption: "Chai and honest questions" },
+  { scene: "jumuah", title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder" },
+  { scene: "study", title: "Study nights", caption: "Finals season is better with friends" },
+  { scene: "service", title: "Service drives", caption: "Packing boxes for families in the South Bay" },
 ];

@@ -47,7 +47,7 @@ export default function Home() {
           <SectionHead
             kicker="What we're about"
             title="Faith, friends and showing up for each other"
-            text="MSA is a student-run club at De Anza. We plan prayer, study circles, socials and service, and we welcome students of every background."
+            text="We're a student-run club. We set up Jumu'ah, halaqas, socials and volunteering, and anyone can come."
             link={{ href: "/about", label: "More about MSA" }}
           />
           <Pillars />
@@ -59,7 +59,7 @@ export default function Home() {
           <SectionHead
             kicker="Coming up"
             title="What's happening"
-            text="Exact times and rooms go up on Instagram first."
+            text="Times and rooms get posted on Instagram first."
             link={{ href: "/events", label: "All events" }}
           />
           <EventsBoard preview />
@@ -71,7 +71,7 @@ export default function Home() {
           <SectionHead
             kicker="2026–27 board"
             title="The people behind MSA"
-            text="Have an idea for an event? Any of us would love to hear it."
+            text="Got an idea for an event? Come find any of us."
             link={{ href: "/team", label: "Meet the team" }}
           />
           <OfficerStrip />

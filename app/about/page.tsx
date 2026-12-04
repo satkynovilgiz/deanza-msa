@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 // Every answer here repeats something already stated elsewhere on the site.
 const faq: { q: string; a: React.ReactNode }[] = [
-  { q: "Do I have to be Muslim to join?", a: "No. MSA is open to students of every background. You don't have to be Muslim to belong here, and everyone is welcome to come and observe Jumu'ah." },
+  { q: "Do I have to be Muslim to join?", a: "No. MSA is open to everyone, and you're welcome to come and watch Jumu'ah too." },
   { q: "Does it cost anything?", a: "No. There's no sign-up fee and no commitment. Come to one event and see how it feels." },
   { q: "Where can I pray on campus?", a: `In the ${PRAYER_ROOM.name}, ${PRAYER_ROOM.room} inside the ${PRAYER_ROOM.building}, ${PRAYER_ROOM.landmark}.` },
   { q: "When is Jumu'ah?", a: `${PRAYER_ROOM.jumuah}, in ${PRAYER_ROOM.building} ${PRAYER_ROOM.room}.` },
-  { q: "How do I hear about events?", a: <>Exact times and rooms go up on Instagram first. Follow <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="text-link">@deanzamsa</a> and join the WhatsApp community from the <Link href="/join" className="text-link">Join page</Link>.</> },
+  { q: "How do I hear about events?", a: <>We post times and rooms on Instagram first. Follow <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="text-link">@deanzamsa</a> and join the WhatsApp community from the <Link href="/join" className="text-link">Join page</Link>.</> },
 ];
 
 export default function About() {
@@ -23,8 +23,8 @@ export default function About() {
     <div data-accent="lapis">
       <PageHeader
         kicker="About MSA"
-        title="A student-run club for faith, friends and service"
-        lede="MSA is De Anza's Muslim Student Association. We plan prayer, study circles, socials and service, and we welcome students of every background."
+        title="Muslim students at De Anza, and anyone who wants to join us"
+        lede="We're De Anza's Muslim Student Association. We set up Friday prayer, halaqas, socials and volunteering, and you're welcome whatever your background."
       />
 
       <section className="section">
@@ -47,7 +47,7 @@ export default function About() {
           <SectionHead
             kicker="Moments"
             title="What MSA feels like"
-            text="Iftars, study nights, Friday prayer and everything in between. Tag @deanzamsa in your photos and we may feature them here."
+            text="Iftars, study nights, Friday prayer and everything in between. Tag @deanzamsa in your photos and we might put them up here."
           />
           <Gallery />
         </div>
