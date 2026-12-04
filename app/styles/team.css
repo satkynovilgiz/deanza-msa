@@ -9,8 +9,8 @@
 .arch-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; isolation: isolate; border-radius: 999px 999px 11px 11px; background: var(--cream); }
 .arch-photo img { object-fit: cover; filter: saturate(.8) sepia(.12) contrast(.97) brightness(1.02); transition: filter .6s var(--ease), transform .6s var(--ease); }
 .arch-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--grain); background-size: 160px; opacity: .16; mix-blend-mode: overlay; transition: opacity .6s var(--ease); }
-:is(.officer, .officer-feature):hover .arch-photo img { filter: none; transform: scale(1.03); }
-:is(.officer, .officer-feature):hover .arch-photo::after { opacity: .06; }
+.officer:hover .arch-photo img { filter: none; transform: scale(1.03); }
+.officer:hover .arch-photo::after { opacity: .06; }
 
 /* No photo yet: sage arch, faint gold star lattice, serif initial */
 .arch-photo.is-empty { background: var(--sage); }
@@ -22,45 +22,26 @@
 .ask-me { position: absolute; inset: auto 0 0; z-index: 2; margin: 0; padding: 16px 18px 18px; font-size: 14px; line-height: 1.4; color: #2b2925;
   background: rgb(244 235 221 / .94); transform: translateY(101%); transition: transform .45s var(--ease); }
 .ask-me span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7f6334; margin-bottom: 2px; }
-:is(.officer, .officer-feature):is(:hover, :focus-within) .ask-me { transform: none; }
+.officer:is(:hover, :focus-within) .ask-me { transform: none; }
 
 /* Card text, left-aligned under each arch */
 .team-page .role { margin-top: 24px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--champ-ink); }
-.officer-feature .role { margin-top: 0; }
-.officer h3 { font-size: 30px; margin-top: 6px; }
+.officer h3 { font-size: 26px; margin-top: 6px; }
 .team-page .major { color: var(--muted); font-size: 14px; margin-top: 4px; }
 .team-page .blurb { color: var(--ink-2); font-size: 15px; line-height: 1.55; margin-top: 12px; max-width: 34ch;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.officer-feature .blurb { font-size: 17px; max-width: 40ch; margin-top: 24px; }
 .surah-pill { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 16px; padding: 4px 12px; border: 1px solid var(--champagne); border-radius: 999px; font-size: 12.5px; color: var(--muted); }
 .surah-pill .arabic { font-size: 16px; line-height: 1; color: var(--champ-ink); }
 
-/* Featured president: portrait left, welcome on the right */
-.officer-feature { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
-.of-body h2 { font-size: clamp(40px, 5vw, 60px); margin-top: 8px; }
-.of-quote { margin: 32px 0 0; padding-left: 20px; border-left: 1px solid var(--champagne); font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); line-height: 1.2; color: var(--sage-deep); }
-:root[data-theme="dark"] .of-quote { color: var(--ink); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .of-quote { color: var(--ink); } }
-
-/* Everyone else: three columns, the middle one dropped for a magazine rhythm */
-.officers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 40px; align-items: start; margin-top: 120px; }
-.officers > .officer:nth-child(3n + 2) { margin-top: 40px; }
+/* One even grid: identical cards, equal heights, pills aligned along the bottom */
+.officers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 64px 32px; align-items: stretch; }
 .officer { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; }
 .officer .arch-frame { width: 100%; }
-
-@media (max-width: 1000px) {
-  .officers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; margin-top: 88px; }
-  .officers > .officer:nth-child(3n + 2) { margin-top: 0; }
-  .officers > .officer:nth-child(2n) { margin-top: 40px; }
-}
-@media (max-width: 760px) {
-  .officer-feature { grid-template-columns: 1fr; gap: 32px; }
-  .officer-feature .arch-frame { width: min(320px, 100%); }
-}
+.officer .surah-pill { margin-top: auto; }
+.officer .blurb { margin-bottom: 16px; min-height: calc(2 * 1.55em); }
+@media (max-width: 1000px) { .officers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; } }
 @media (max-width: 640px) {
-  .officers { grid-template-columns: 1fr; gap: 56px; margin-top: 72px; }
-  .officers > .officer:nth-child(n) { margin-top: 0; }
-  .officer .arch-frame { width: min(320px, 100%); }
+  .officers { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 56px; }
 }
 
 /* Intern call-out: cream card, thin champagne arch in the corner, sage button */

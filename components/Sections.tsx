@@ -160,35 +160,21 @@ function SurahPill({ o }: { o: Officer }) {
   );
 }
 
-/** Team page: the president featured with a welcome line, then everyone else in a staggered grid. */
+/** Team page: every officer gets the same card in one even grid. */
 export function Officers() {
-  const [lead, ...rest] = officers;
   return (
-    <>
-      <article className="officer-feature reveal">
-        <ArchPortrait o={lead} sizes="(max-width: 760px) 80vw, 420px" />
-        <div className="of-body">
-          <p className="role">{lead.role}</p>
-          <h2>{lead.name}</h2>
-          {lead.major && <p className="major">{lead.major}</p>}
-          <blockquote className="of-quote">Have an idea? Come talk to us.</blockquote>
-          <p className="blurb">{lead.blurb}</p>
-          <SurahPill o={lead} />
-        </div>
-      </article>
-      <div className="officers">
-        {rest.map((o) => (
-          <article key={o.role} className="officer reveal">
-            <ArchPortrait o={o} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 340px" />
-            <p className="role">{o.role}</p>
-            <h3>{o.name}</h3>
-            {o.major && <p className="major">{o.major}</p>}
-            <p className="blurb">{o.blurb}</p>
-            <SurahPill o={o} />
-          </article>
-        ))}
-      </div>
-    </>
+    <div className="officers">
+      {officers.map((o) => (
+        <article key={o.role} className="officer reveal">
+          <ArchPortrait o={o} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 260px" />
+          <p className="role">{o.role}</p>
+          <h3>{o.name}</h3>
+          {o.major && <p className="major">{o.major}</p>}
+          <p className="blurb">{o.blurb}</p>
+          <SurahPill o={o} />
+        </article>
+      ))}
+    </div>
   );
 }
 
