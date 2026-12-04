@@ -17,7 +17,7 @@ export default function Team() {
         lede="The students who keep MSA running. Have an idea for an event? Any of us would love to hear it."
       />
 
-      <section className="section band-dark">
+      <section className="section">
         <div className="wrap">
           <Officers />
           {INTERN_OPEN && (
