@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PrayerTimes, { NextPrayerBadge } from "@/components/PrayerTimes";
-import { Lantern, Rosette } from "@/components/Ornaments";
+import { Lantern } from "@/components/Ornaments";
+import MosqueArch from "@/components/MosqueArch";
 import EventsBoard from "@/components/EventsBoard";
 import { JoinCard, OfficerStrip, Pillars, SectionHead } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
@@ -27,12 +28,11 @@ export default function Home() {
             </div>
             <div className="rise d5"><NextPrayerBadge /></div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <Rosette className="hero-star" />
-            <div className="hero-lanterns">
+          <div className="hero-art">
+            <MosqueArch />
+            <div className="hero-lanterns" aria-hidden="true">
               <Lantern len={56} />
               <Lantern len={120} delay={-2.3} />
-              <Lantern len={30} delay={-4.1} />
             </div>
           </div>
         </div>

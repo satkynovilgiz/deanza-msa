@@ -1,5 +1,5 @@
 /* ---------- Home hero: Bismillah, headline, next prayer, lanterns over a drifting girih pattern ---------- */
-.hero { position: relative; overflow: hidden; isolation: isolate; padding-block: 72px 96px; }
+.hero { position: relative; overflow: hidden; isolation: isolate; padding-block: 56px 96px; }
 
 /* Pattern: masked to fade out behind the text, drifts one tile per minute */
 .hero-bg {
@@ -7,10 +7,10 @@
   -webkit-mask-image: radial-gradient(120% 90% at 85% 30%, #000 10%, transparent 70%);
   mask-image: radial-gradient(120% 90% at 85% 30%, #000 10%, transparent 70%);
 }
-.hero-pattern { position: absolute; inset: -64px; opacity: .2; animation: drift 60s linear infinite; will-change: transform; }
+.hero-pattern { position: absolute; inset: -64px; opacity: .04; animation: drift 60s linear infinite; will-change: transform; }
 @keyframes drift { to { transform: translate(64px, 64px); } }
 
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: center; min-height: 520px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .bismillah { font-size: 28px; color: var(--brass); line-height: 1.4; text-align: left; }
 .hero .kicker { margin-top: 24px; color: var(--emerald-ink); }
 .hero h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; margin-top: 12px; max-width: 11ch; }
@@ -29,23 +29,30 @@
 .next-prayer strong { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
 .np-until { font-size: 15px; font-weight: 500; color: var(--emerald-ink); }
 
-/* Lanterns and a large star, right side */
-.hero-art { position: relative; align-self: stretch; min-height: 420px; }
-.hero-star { position: absolute; right: 0; top: 58%; width: min(100%, 400px); translate: 0 -50%; color: var(--saffron); opacity: .7; }
-.hero-lanterns { position: absolute; inset: -72px 0 auto 0; display: flex; justify-content: space-evenly; align-items: flex-start; }
-.hero-lanterns .lantern { width: 64px; height: auto; }
-.hero-lanterns .lantern:nth-child(2) { width: 84px; }
-.hero-lanterns .lantern:nth-child(3) { width: 56px; }
+/* Illustration: a mosque at Maghrib inside a mihrab arch, lanterns hanging either side of it */
+.hero-art { position: relative; display: grid; justify-items: center; }
+.mosque-arch { width: min(420px, calc(100% - 96px)); height: auto; display: block; overflow: visible; filter: drop-shadow(0 24px 40px rgb(30 58 138 / .18)); }
+.hero-lanterns { position: absolute; inset: -56px 0 auto; display: flex; justify-content: space-between; pointer-events: none; }
+.hero-lanterns .lantern { width: 40px; height: auto; }
+
+/* Motion: the arch fades up, the mosque rises into place, then stars, windows and sky breathe slowly */
+.hm-arch { animation: fadeUp .6s ease-out both; }
+.hm-mosque { transform-box: view-box; animation: mosqueRise .6s ease-out .15s both; }
+.hm-star { animation: twinkleStar 4s ease-in-out infinite alternate; }
+.hm-windows { animation: windowGlow 5s ease-in-out infinite alternate; }
+.hm-sky-shift { opacity: 0; animation: skyShift 24s ease-in-out infinite alternate; }
+@keyframes mosqueRise { from { transform: translateY(14px); } }
+@keyframes twinkleStar { from { opacity: .35; } to { opacity: 1; } }
+@keyframes windowGlow { from { opacity: .78; } to { opacity: 1; } }
+@keyframes skyShift { to { opacity: .55; } }
 
 @media (max-width: 860px) {
-  .hero { padding-block: 32px 64px; }
-  .hero-grid { grid-template-columns: 1fr; min-height: 0; }
-  .hero-art { position: absolute; top: 0; right: 0; width: 50%; min-height: 0; height: 140px; z-index: -1; }
-  .hero-star { display: none; }
-  .hero-lanterns { inset: -40px 0 auto 0; }
-  .hero-lanterns .lantern { width: 32px; }
-  .hero-lanterns .lantern:nth-child(2) { width: 40px; }
-  .hero-lanterns .lantern:nth-child(3) { width: 30px; }
+  .hero { padding-block: 24px 64px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-art { order: -1; }
+  .mosque-arch { width: min(280px, calc(100% - 64px)); }
+  .hero-lanterns { inset: -24px 0 auto; }
+  .hero-lanterns .lantern { width: 26px; }
 }
 @media (max-width: 760px) {
   .hero h1 { font-size: clamp(40px, 11vw, 48px); max-width: none; }
