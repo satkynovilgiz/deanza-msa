@@ -1,32 +1,41 @@
 import Link from "next/link";
-import HeroScene from "@/components/HeroScene";
 import ThisWeek from "@/components/ThisWeek";
-import PrayerTimes from "@/components/PrayerTimes";
+import PrayerTimes, { NextPrayerBadge } from "@/components/PrayerTimes";
+import { Lantern, Rosette } from "@/components/Ornaments";
 import EventsBoard from "@/components/EventsBoard";
-import { HijriDate } from "@/components/Effects";
 import { JoinCard, OfficerStrip, Pillars, SectionHead } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="hero-scene"><HeroScene /></div>
-        <div className="wrap hero-copy">
-          <p className="arabic bismillah rise d1" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-          <p className="kicker rise d2">Muslim Student Association at De Anza College</p>
-          <h1 className="rise d3">A home on campus, for everyone</h1>
-          <p className="hero-lede rise d4">
-            We&apos;re De Anza&apos;s Muslim students and friends. Come pray, learn, eat and serve together.
-            You don&apos;t have to be Muslim to belong here.
-          </p>
-          <div className="hero-cta rise d5">
-            <Link href="/events" className="btn btn-primary">See what&apos;s on</Link>
-            {INTERN_OPEN
-              ? <Link href="/join#apply" className="btn btn-ghost">Become an intern</Link>
-              : <Link href="/about" className="btn btn-ghost">About MSA</Link>}
+      <section className="hero" data-accent="emerald">
+        <div className="hero-bg" aria-hidden="true"><div className="hero-pattern pattern" /></div>
+        <div className="wrap hero-grid">
+          <div>
+            <p className="arabic bismillah rise d1" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+            <p className="kicker rise d2">Muslim Student Association at De Anza College</p>
+            <h1 className="rise d3">A home on campus, for everyone</h1>
+            <p className="hero-lede rise d4">
+              Come pray, learn, eat and serve with De Anza&apos;s Muslim students and friends.
+              You don&apos;t have to be Muslim to belong here.
+            </p>
+            <div className="hero-cta rise d5">
+              <Link href="/events" className="btn btn-primary">See what&apos;s on</Link>
+              {INTERN_OPEN
+                ? <Link href="/join#apply" className="btn btn-ghost">Become an intern</Link>
+                : <Link href="/about" className="btn btn-ghost">About MSA</Link>}
+            </div>
+            <div className="rise d5"><NextPrayerBadge /></div>
           </div>
-          <p className="hero-date rise d5"><HijriDate /></p>
+          <div className="hero-art" aria-hidden="true">
+            <Rosette className="hero-star" />
+            <div className="hero-lanterns">
+              <Lantern len={56} />
+              <Lantern len={120} delay={-2.3} />
+              <Lantern len={30} delay={-4.1} />
+            </div>
+          </div>
         </div>
       </section>
 

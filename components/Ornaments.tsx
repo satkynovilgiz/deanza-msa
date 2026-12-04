@@ -1,14 +1,14 @@
 // Small ornaments drawn from Islamic geometry. No figures, only shapes.
 
 /** Eight-point star (Rub el Hizb): two squares, one turned 45°. */
-export function Star8({ className, filled = false }: { className?: string; filled?: boolean }) {
+export function Star8({ className, filled = false, stroke = 5 }: { className?: string; filled?: boolean; stroke?: number }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      <g fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="5" strokeLinejoin="round">
+      <g fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={stroke} strokeLinejoin="round">
         <rect x="21" y="21" width="58" height="58" />
         <rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)" />
       </g>
-      {!filled && <circle cx="50" cy="50" r="8" fill="currentColor" />}
+      {!filled && <circle cx="50" cy="50" r={stroke * 1.6} fill="currentColor" />}
     </svg>
   );
 }
@@ -42,6 +42,28 @@ export function Crescent({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <path d="M62 10 A42 42 0 1 0 62 90 A34 34 0 0 1 62 10Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Layered rosette: three eight-point stars in fine line, for large decorative use. */
+export function Rosette({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 200" className={className} aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1" strokeLinejoin="round">
+        {[86, 62, 38].map((r) => {
+          const a = r / Math.SQRT2;
+          return (
+            <g key={r}>
+              <rect x={100 - a} y={100 - a} width={a * 2} height={a * 2} />
+              <rect x={100 - a} y={100 - a} width={a * 2} height={a * 2} transform="rotate(45 100 100)" />
+            </g>
+          );
+        })}
+        <circle cx="100" cy="100" r="94" />
+        <circle cx="100" cy="100" r="14" />
+      </g>
+      <circle cx="100" cy="100" r="4" fill="currentColor" />
     </svg>
   );
 }

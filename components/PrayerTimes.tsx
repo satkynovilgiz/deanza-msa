@@ -100,3 +100,16 @@ export function useNextPrayer() {
   const p = nextPrayer(now, asr);
   return { name: p.label, time: formatTime(p.time), until: formatUntil(p.time.getTime() - now.getTime()) };
 }
+
+/** Compact "next prayer" line for the home hero, linking to the full times. */
+export function NextPrayerBadge() {
+  const next = useNextPrayer();
+  return (
+    <a href="#prayer-times" className="next-prayer" aria-live="polite">
+      <span className="np-dot" aria-hidden="true" />
+      <span className="np-label">Next prayer</span>
+      <strong>{next ? `${next.name} · ${next.time}` : "Today's prayer times"}</strong>
+      {next && <span className="np-until">in {next.until}</span>}
+    </a>
+  );
+}
