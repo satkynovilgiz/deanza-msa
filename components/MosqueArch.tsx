@@ -147,9 +147,8 @@ export default function MosqueArch() {
           <rect width="420" height="560" fill="url(#hm-sky)" />
           <rect width="420" height="560" fill="url(#hm-sun)" />
 
-          <g fill="#FFF4D6">
-            {star(96, 96, 4, 0)}{star(318, 168, 3, 1.4)}{star(150, 150, 2.6, 2.6)}
-            {star(258, 74, 3.2, .8)}{star(70, 196, 2.4, 3.2)}{star(352, 236, 2.2, 2)}{star(200, 112, 2, 4)}
+          <g fill="#FBF6EC">
+            {star(112, 92, 3, 0)}{star(262, 70, 2.4, 1.6)}{star(170, 132, 2, 3.1)}{star(84, 168, 2.2, 2.2)}{star(352, 150, 2, 4)}
           </g>
           <path d="M318 84 A26 26 0 1 0 336 132 A21 21 0 1 1 318 84Z" fill={CHAMPAGNE} opacity=".9" />
 
