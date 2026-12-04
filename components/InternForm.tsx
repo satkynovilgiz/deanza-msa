@@ -151,7 +151,7 @@ export default function InternForm() {
       {/* Step 2 */}
       <fieldset ref={(el) => { stepRefs.current[1] = el; }} hidden={step !== 1} className="apply-step">
         <legend className="sr-only">Your answers</legend>
-        <p className="apply-hint">Keep it meaningful but short. Don&apos;t worry about perfect answers.</p>
+        <p className="apply-hint">Short answers are fine. Just be honest.</p>
         <label className="field">
           <span>Why do you want to be an MSA intern? <b aria-hidden="true">*</b></span>
           <textarea name={E.why} required rows={3} />
@@ -190,7 +190,7 @@ export default function InternForm() {
         <div className="field">
           <span>Have you been added to the WhatsApp group chat? <b aria-hidden="true">*</b></span>
           <div className="chips" role="radiogroup">
-            {[["Yes!", "Yes!"], ["No :(", "Not yet"]].map(([v, l]) => (
+            {[["Yes!", "Yes"], ["No :(", "Not yet"]].map(([v, l]) => (
               <label key={v} className="chip">
                 <input type="radio" name={E.whatsapp} value={v} required checked={whatsapp === v} onChange={() => setWhatsapp(v)} />
                 <span>{l}</span>

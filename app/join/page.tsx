@@ -54,7 +54,7 @@ export default function Join() {
             <div className="apply-intro reveal">
               <p className="kicker">Intern application</p>
               <h2>Help build MSA this year</h2>
-              <p>We&apos;re looking for interns to help with Muslim Heritage Month and our other events. You&apos;ll work alongside the board, learn how events come together and see if an officer role is right for you.</p>
+              <p>We need interns to help with Muslim Heritage Month and our other events. You&apos;ll work with the board, see how events actually come together and figure out if you&apos;d want to be an officer.</p>
               <ul className="apply-perks">
                 <li><b>01</b>Takes about 5 minutes</li>
                 <li><b>02</b>A quick 15-minute chat with an officer after you apply</li>
