@@ -73,13 +73,13 @@ function Mosque() {
       <g color={CHAMPAGNE}>{finial(210, 186, 1.15)}</g>
       {/* windows, drawn twice: a soft glow behind, crisp panes on top */}
       <g className="hm-windows">
-        <g filter="url(#hm-glow)" opacity=".9" fill="#F6C66B">
+        <g filter="url(#hm-glow)" opacity=".7" fill="#EAD5A8">
           <path d={win(210, HORIZON, 30, 52)} />
           {[176, 244].map((x) => <path key={x} d={win(x, 412, 16, 34)} />)}
           {[178, 194, 210, 226, 242].map((x) => <path key={x} d={win(x, 330, 9, 20)} />)}
           {lower.map((x) => <path key={x} d={win(x, 414, 12, 28)} />)}
         </g>
-        <g fill="#FBE3A6">
+        <g fill="#F3E4C4">
           <path d={win(210, HORIZON, 26, 48)} />
           {[176, 244].map((x) => <path key={x} d={win(x, 410, 12, 30)} />)}
           {[178, 194, 210, 226, 242].map((x) => <path key={x} d={win(x, 328, 6, 16)} />)}
@@ -135,7 +135,7 @@ export default function MosqueArch() {
         </linearGradient>
         <mask id="hm-reflect-mask"><rect x="0" y={HORIZON} width="420" height="140" fill="url(#hm-fade)" /></mask>
         <clipPath id="hm-clip"><path d={arch(7)} /></clipPath>
-        <filter id="hm-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" /></filter>
+        <filter id="hm-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" /></filter>
       </defs>
 
       <g className="hm-arch">

@@ -39,10 +39,10 @@
 .hm-arch { animation: fadeUp .6s ease-out both; }
 .hm-mosque { transform-box: view-box; animation: mosqueRise .6s ease-out .15s both; }
 .hm-star { animation: twinkleStar 4s ease-in-out infinite alternate; }
-.hm-windows { animation: windowGlow 5s ease-in-out infinite alternate; }
+.hm-windows { animation: windowGlow 7s ease-in-out infinite alternate; }
 @keyframes mosqueRise { from { transform: translateY(14px); } }
 @keyframes twinkleStar { from { opacity: .35; } to { opacity: 1; } }
-@keyframes windowGlow { from { opacity: .78; } to { opacity: 1; } }
+@keyframes windowGlow { from { opacity: .85; } to { opacity: 1; } }
 
 @media (max-width: 860px) {
   .hero { padding-block: 24px 64px; }
