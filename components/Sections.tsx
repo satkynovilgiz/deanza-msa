@@ -1,9 +1,8 @@
 // Sections shared across pages. Content comes from lib/data.ts.
 import Image from "next/image";
 import Link from "next/link";
-import { JoinSkyline } from "./Illustrations";
 import { momentArt } from "./Moments";
-import { PillarIcon } from "./Ornaments";
+import { Lantern, PillarIcon } from "./Ornaments";
 import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
 /** Compact title block for inner pages: eyebrow, title, one-line intro, then a thin girih band in the page accent. */
@@ -163,7 +162,11 @@ export function OfficerStrip() {
 export function JoinCard() {
   return (
     <div className="join reveal">
-      <div className="join-art" aria-hidden="true"><JoinSkyline /></div>
+      <div className="join-art pattern" aria-hidden="true" />
+      <div className="join-lanterns" aria-hidden="true">
+        <Lantern len={24} delay={-1.2} />
+        <Lantern len={40} delay={-3.4} />
+      </div>
       <div>
         <h2>Come to one event. <span>That&apos;s all it takes.</span></h2>
         <p>No sign-up fee, no commitment. Hop in the group chat, follow along on Instagram, or just walk in. Bring a friend.</p>
