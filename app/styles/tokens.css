@@ -21,7 +21,6 @@
   --rose: #be3455;     --rose-ink: #a32a47;     --rose-soft: #f8e5ea;
 
   --accent: var(--emerald);
-  --accent-ink: var(--emerald-ink);
   --on-accent: #ffffff;
   --brass: #7d5c06;      /* Arabic script and small gold marks (AA on ivory) */
 
@@ -30,7 +29,6 @@
 
   /* Night band (navy) used on light pages */
   --night: #0b1530;
-  --night-2: #13204a;
   --night-ink: #f5f1e6;
   --night-ink-2: #b9bfd3;
   --night-line: rgb(245 241 230 / .12);
@@ -61,7 +59,7 @@
     --saffron: #e7b93e; --saffron-ink: #ecc55e; --saffron-soft: rgb(231 185 62 / .14);
     --rose: #f07a96;    --rose-ink: #f497ad;    --rose-soft: rgb(240 122 150 / .14);
     --on-accent: #0b1530; --brass: #e7b93e;
-    --night: #070e22; --night-2: #101b3a;
+    --night: #070e22;
     --shadow-sm: none; --shadow-md: 0 16px 32px -16px rgb(0 0 0 / .5);
     color-scheme: dark;
   }
@@ -75,7 +73,7 @@
   --saffron: #e7b93e; --saffron-ink: #ecc55e; --saffron-soft: rgb(231 185 62 / .14);
   --rose: #f07a96;    --rose-ink: #f497ad;    --rose-soft: rgb(240 122 150 / .14);
   --on-accent: #0b1530; --brass: #e7b93e;
-  --night: #070e22; --night-2: #101b3a;
+  --night: #070e22;
   --shadow-sm: none; --shadow-md: 0 16px 32px -16px rgb(0 0 0 / .5);
   color-scheme: dark;
 }

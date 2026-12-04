@@ -37,15 +37,6 @@ export function Lantern({ len = 40, delay = 0, className = "" }: { len?: number;
   );
 }
 
-/** Crescent moon. */
-export function Crescent({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      <path d="M62 10 A42 42 0 1 0 62 90 A34 34 0 0 1 62 10Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 /** Layered rosette: three eight-point stars in fine line, for large decorative use. */
 export function Rosette({ className }: { className?: string }) {
   return (
