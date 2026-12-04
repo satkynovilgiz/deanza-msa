@@ -1,0 +1,7 @@
+/* ---------- Bits used on several pages ---------- */
+.section-aside { display: grid; gap: 12px; justify-items: start; }
+.arrow-link { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--accent-ink); }
+.arrow-link span { transition: transform .15s var(--ease); }
+a:hover > .arrow-link span, .arrow-link:hover span { transform: translateX(3px); }
+.band-dark .arrow-link { color: var(--gold-soft); }
+.nav-links a[aria-current="page"]:not(.btn) { color: var(--ink); background: var(--raised); }

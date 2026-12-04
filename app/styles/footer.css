@@ -1,0 +1,11 @@
+/* ---------- Footer ---------- */
+.footer { margin-top: 32px; border-top: 1px solid var(--line); background: var(--surface); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding-block: 56px 40px; }
+.footer-about p { margin-top: 16px; color: var(--ink-2); font-size: 15px; max-width: 26rem; }
+.footer-col { display: grid; align-content: start; gap: 8px; font-size: 15px; }
+.footer-col h2 { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-bottom: 4px; }
+.footer-col a { color: var(--ink-2); justify-self: start; }
+.footer-col a:hover { color: var(--ink); }
+.footer-col p { color: var(--ink-2); }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 20px 28px; background: linear-gradient(var(--line), var(--line)) no-repeat top center / calc(100% - 48px) 1px; font-size: 13px; color: var(--muted); }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; } }

@@ -1,0 +1,57 @@
+/*
+  De Anza MSA
+  Direction: warm paper, the maroon crescent and brass mosque from the club logo,
+  and one signature shape, the prayer-room arch, used on the hero window, officer photos
+  and the prayer room card.
+*/
+:root {
+  --paper: #f6f1e7;      /* page */
+  --surface: #fcf9f3;    /* cards */
+  --raised: #efe7d9;     /* inputs, active rows, soft fills */
+  --ink: #221a14;        /* primary text */
+  --ink-2: #5a4f44;      /* secondary text */
+  --muted: #776b5f;      /* meta, captions */
+  --line: rgb(34 26 20 / .1);
+  --line-strong: rgb(34 26 20 / .18);
+
+  --accent: #8f2b2f;     /* logo maroon */
+  --accent-ink: #7a2327; /* maroon as text on paper */
+  --on-accent: #fbf3ea;
+  --brass: #a8792b;      /* logo gold, Arabic and small marks only */
+
+  --night: #1c1713;      /* officers band */
+  --night-2: #241e19;
+  --night-ink: #efe9de;
+  --night-ink-2: #b2a99b;
+  --night-line: rgb(239 233 222 / .1);
+  --gold-soft: #d9b77a;
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --shadow-sm: 0 1px 2px rgb(34 26 20 / .05);
+  --shadow-md: 0 1px 2px rgb(34 26 20 / .04), 0 12px 28px -12px rgb(34 26 20 / .14);
+
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161513; --surface: #1c1a18; --raised: #262421;
+    --ink: #efe9de; --ink-2: #b4ac9f; --muted: #8f887d;
+    --line: rgb(239 233 222 / .09); --line-strong: rgb(239 233 222 / .16);
+    --accent: #b8474b; --accent-ink: #e49a90; --on-accent: #fff7f0; --brass: #d3a85c;
+    --night: #100f0d; --night-2: #1a1816;
+    --shadow-sm: none; --shadow-md: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161513; --surface: #1c1a18; --raised: #262421;
+  --ink: #efe9de; --ink-2: #b4ac9f; --muted: #8f887d;
+  --line: rgb(239 233 222 / .09); --line-strong: rgb(239 233 222 / .16);
+  --accent: #b8474b; --accent-ink: #e49a90; --on-accent: #fff7f0; --brass: #d3a85c;
+  --night: #100f0d; --night-2: #1a1816;
+  --shadow-sm: none; --shadow-md: none;
+  color-scheme: dark;
+}

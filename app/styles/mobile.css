@@ -1,0 +1,20 @@
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .section { padding-block: 64px; }
+  .hero h1 { font-size: clamp(38px, 10.5vw, 44px); }
+  .bismillah { font-size: 20px; }
+  .hero-lede { font-size: 17px; margin-top: 16px; }
+  .hero-cta { margin-top: 24px; }
+  .section-head h2, .apply-intro h2 { font-size: clamp(30px, 8vw, 36px); }
+  .pillars { grid-template-columns: 1fr; gap: 12px; }
+  .pillar { padding: 20px; }
+  .pillar-art { width: 56px; height: 56px; }
+  .pillar h3 { font-size: 22px; margin-top: 12px; }
+  .page-head h1 { font-size: clamp(36px, 10vw, 44px); }
+  .page-lede { font-size: 17px; }
+  .officer-strip { margin-inline: -20px; padding-inline: 20px; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer-grid { padding-block: 40px 24px; gap: 24px; }
+}

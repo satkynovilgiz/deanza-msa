@@ -1,0 +1,46 @@
+/* ---------- Home hero: one illustrated scene, edge to edge ---------- */
+:root {
+  --hs-sky-0: var(--paper); --hs-sky-1: #f3d9bd; --hs-sky-2: #e8a587;
+  --hs-sun: #f8dcaa; --hs-halo: #fbe7c6; --hs-moon: #b98443;
+  --hs-far: #d39385; --hs-city: #5e2f3d; --hs-mid: #9a5560; --hs-ground: #3b1f2c; --hs-light: #f6c47c;
+}
+.hs-stars { opacity: 0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hs-sky-1: #241b24; --hs-sky-2: #45283a; --hs-moon: #ead3a2;
+    --hs-far: #33242f; --hs-city: #1e141b; --hs-mid: #281b24; --hs-ground: #120c11; --hs-light: #e7b062;
+  }
+  :root:not([data-theme="light"]) .hs-sun { opacity: 0; }
+  :root:not([data-theme="light"]) .hs-stars { opacity: 1; }
+}
+:root[data-theme="dark"] {
+  --hs-sky-1: #241b24; --hs-sky-2: #45283a; --hs-moon: #ead3a2;
+  --hs-far: #33242f; --hs-city: #1e141b; --hs-mid: #281b24; --hs-ground: #120c11; --hs-light: #e7b062;
+}
+:root[data-theme="dark"] .hs-sun { opacity: 0; }
+:root[data-theme="dark"] .hs-stars { opacity: 1; }
+
+.hero { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(680px, calc(100svh - 64px), 880px); margin-top: -64px; padding-top: 64px; }
+.hero-scene { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 2 / 1; min-width: 100%; z-index: -1; }
+.hero-scene svg { display: block; width: 100%; height: 100%; }
+.hero-copy { padding-top: clamp(48px, 9vh, 96px); padding-bottom: 160px; }
+.hero-copy > * { max-width: 36rem; }
+.bismillah { font-size: 24px; color: var(--brass); line-height: 1.4; text-align: left; }
+.hero .kicker { margin-top: 20px; }
+.hero h1 { font-size: clamp(44px, 6.2vw, 76px); line-height: 1.02; margin-top: 12px; max-width: 12ch; }
+.hero-lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-top: 24px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-date { margin-top: 20px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); flex: none; }
+.is-live .status-dot { background: var(--accent); }
+
+/* This week: the card that rises from the bottom of the hero */
+.this-week-wrap { position: relative; z-index: 2; margin-top: -72px; }
+.this-week { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-md); overflow: hidden; }
+.tw-cell { display: grid; gap: 4px; padding: 20px 24px; transition: background-color .15s var(--ease); }
+.tw-cell + .tw-cell { border-left: 1px solid var(--line); }
+.tw-cell:hover { background: var(--raised); }
+.tw-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.tw-cell strong { font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.2; }
+.tw-sub { font-size: 14px; color: var(--ink-2); }
+.is-live strong { color: var(--accent-ink); }

@@ -1,0 +1,40 @@
+/* Prayer times */
+.section-tight { padding-block: 64px 0; border-top: 0 !important; }
+.section-tight + .section { border-top: 0; }
+.prayer-times { padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+.pt-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.pt-head h3 { font-size: 28px; }
+.pt-head p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.pt-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px; background: var(--raised); font-size: 13px; }
+.pt-toggle > span { padding: 0 8px 0 6px; color: var(--muted); }
+.pt-toggle button { height: 28px; padding: 0 12px; border-radius: 7px; color: var(--ink-2); cursor: pointer; transition: background-color .15s var(--ease), color .15s var(--ease); }
+.pt-toggle button:hover { color: var(--ink); }
+.pt-toggle button.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
+.pt-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.pt-cell { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); min-height: 112px; transition: background-color .2s var(--ease); }
+.pt-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; }
+.pt-name .arabic { font-size: 16px; font-weight: 400; color: var(--brass); line-height: 1; }
+.pt-cell strong { font-family: var(--font-display); font-size: 28px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pt-note { font-size: 13px; color: var(--muted); min-height: 20px; }
+.pt-cell.is-past strong, .pt-cell.is-past .pt-name { color: var(--muted); }
+.pt-cell.is-sunrise { background: transparent; border-style: dashed; }
+.pt-cell.is-sunrise strong { color: var(--ink-2); }
+.pt-cell.is-next { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+.pt-cell.is-next .arabic { color: #f0cf96; }
+.pt-cell.is-next .pt-note { color: rgb(251 241 230 / .85); font-weight: 500; }
+.pt-tomorrow { margin-top: 16px; font-size: 15px; font-weight: 500; color: var(--accent-ink); }
+.pt-foot { margin-top: 16px; font-size: 13px; color: var(--muted); max-width: 52rem; }
+@media (max-width: 1000px) { .pt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .section-tight { padding-top: 48px; }
+  .prayer-times { padding: 16px; }
+  .pt-head h3 { font-size: 22px; }
+  .pt-grid { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+  .pt-cell { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; min-height: 0; padding: 12px 8px; border-radius: 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+  .pt-cell strong { font-size: 20px; grid-column: 2; grid-row: 1; }
+  .pt-note:empty { display: none; }
+  .pt-note { grid-column: 1 / -1; }
+  .pt-name { justify-content: flex-start; }
+  .pt-cell.is-next { border-radius: 10px; padding-inline: 12px; }
+  .pt-cell.is-sunrise { border-style: solid; }
+}

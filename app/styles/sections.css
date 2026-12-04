@@ -1,0 +1,17 @@
+/* ---------- Sections ---------- */
+.section { padding-block: 96px; }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 24px 48px; align-items: end; margin-bottom: 48px; }
+.section-head h2 { font-size: clamp(34px, 4.4vw, 48px); margin-top: 8px; }
+.section-head > p { color: var(--ink-2); }
+@media (max-width: 760px) { .section-head { grid-template-columns: 1fr; margin-bottom: 32px; } }
+
+/* About: three pillars */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pillar { padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: grid; align-content: start; }
+.pillar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pillar-art { width: 72px; height: 72px; }
+.pillar .arabic { font-size: 30px; color: var(--brass); line-height: 1.2; }
+.pillar h3 { font-size: 26px; margin-top: 20px; }
+.pillar p { color: var(--ink-2); margin-top: 8px; }
+.beam { opacity: .18; }
