@@ -135,6 +135,7 @@ export default function MosqueArch() {
         </linearGradient>
         <mask id="hm-reflect-mask"><rect x="0" y={HORIZON} width="420" height="140" fill="url(#hm-fade)" /></mask>
         <clipPath id="hm-clip"><path d={arch(7)} /></clipPath>
+        <filter id="hm-haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28" /></filter>
         <filter id="hm-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" /></filter>
       </defs>
 
@@ -148,6 +149,10 @@ export default function MosqueArch() {
             {star(258, 74, 3.2, .8)}{star(70, 196, 2.4, 3.2)}{star(352, 236, 2.2, 2)}{star(200, 112, 2, 4)}
           </g>
           <path d="M318 84 A26 26 0 1 0 336 132 A21 21 0 1 1 318 84Z" fill={CHAMPAGNE} opacity=".9" />
+
+          {/* hazy sunset glow behind the great dome */}
+          <ellipse cx="210" cy="300" rx="120" ry="96" fill="#F8E2CC" opacity=".85" filter="url(#hm-haze)" />
+          <ellipse cx="210" cy="320" rx="70" ry="54" fill="#FBEBD8" opacity=".7" filter="url(#hm-haze)" />
 
           <DistantSkyline />
 
