@@ -206,20 +206,21 @@ export const pillars: { title: string; arabic: string; art: "faith" | "community
   },
 ];
 
-// "Moments" gallery. Each tile shows an illustration until you add a real photo:
-// put the image in public/photos/ and set e.g. photo: "/photos/iftar.jpg".
+// "Moments" gallery on the home page. Photos live in public/moments/ (see the README there).
+// To swap one, drop a new image in that folder, point `photo` at it and set its real width and height.
 export type Moment = {
-  scene: "night" | "iftar" | "halaqa" | "jumuah" | "study" | "service";
   title: string;
   caption: string;
-  photo?: string;
+  photo: string;
+  width: number;
+  height: number;
 };
 
 export const moments: Moment[] = [
-  { scene: "night", title: "Nights on campus", caption: "Staying late and talking about everything" },
-  { scene: "iftar", title: "Ramadan iftars", caption: "Breaking our fast together at Maghrib" },
-  { scene: "halaqa", title: "Halaqa circles", caption: "Chai and honest questions" },
-  { scene: "jumuah", title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder" },
-  { scene: "study", title: "Study nights", caption: "Finals season is better with friends" },
-  { scene: "service", title: "Service drives", caption: "Packing boxes for families in the South Bay" },
+  { title: "Nights on campus", caption: "Staying late and talking about everything", photo: "/moments/nights.webp", width: 1200, height: 1500 },
+  { title: "Ramadan iftars", caption: "Breaking our fast together at Maghrib", photo: "/moments/iftar.webp", width: 1200, height: 1200 },
+  { title: "Halaqa circles", caption: "Chai and honest questions", photo: "/moments/halaqa.webp", width: 1200, height: 1600 },
+  { title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder", photo: "/moments/jumuah.webp", width: 1200, height: 900 },
+  { title: "Study nights", caption: "Finals season is better with friends", photo: "/moments/study-nights.webp", width: 1200, height: 1500 },
+  { title: "Service drives", caption: "Packing boxes for families in the South Bay", photo: "/moments/service-drive.webp", width: 1200, height: 800 },
 ];

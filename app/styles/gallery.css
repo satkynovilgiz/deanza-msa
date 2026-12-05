@@ -1,16 +1,16 @@
-/* ---------- Gallery ---------- */
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 16px; }
-.shot { display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0; }
-.shot:first-child { grid-column: span 2; grid-row: span 2; }
-.shot-media { position: relative; overflow: hidden; border-radius: 18px; background: var(--night); }
-.shot-media > svg, .shot-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shot figcaption { display: flex; align-items: baseline; gap: 8px; padding-top: 12px; font-size: 14px; min-width: 0; }
-.shot figcaption strong { flex: none; }
-.shot figcaption strong { font-weight: 600; }
-.shot figcaption span { color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 760px) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 168px; gap: 12px; }
-  .shot-media { border-radius: 12px; }
-  .shot figcaption { font-size: 13px; padding-top: 8px; }
-  .shot:not(:first-child) figcaption span { display: none; }
-}
+/* ---------- Moments: masonry of event photos, one film look, full colour and caption on hover ---------- */
+.gallery { columns: 3 300px; column-gap: 20px; }
+.shot { position: relative; break-inside: avoid; margin: 0 0 20px; border-radius: 16px; overflow: hidden; background: var(--raised); isolation: isolate; }
+.shot img { display: block; width: 100%; height: auto; filter: saturate(.8) sepia(.12) contrast(.97) brightness(1.02); transition: filter .5s var(--ease), transform .5s var(--ease); }
+.shot::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--grain); background-size: 160px; opacity: .14; mix-blend-mode: overlay; transition: opacity .5s var(--ease); }
+.shot figcaption { position: absolute; inset: auto 0 0; z-index: 2; display: grid; gap: 2px; padding: 40px 18px 16px; color: #fbf8f1;
+  background: linear-gradient(transparent, rgb(20 22 30 / .72)); opacity: 0; transform: translateY(8px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.shot figcaption strong { font-family: var(--font-display); font-size: 20px; font-weight: 500; line-height: 1.2; }
+.shot figcaption span { font-size: 14px; opacity: .92; }
+.shot:is(:hover, :focus-visible) img { filter: none; transform: scale(1.02); }
+.shot:is(:hover, :focus-visible)::after { opacity: .05; }
+.shot:is(:hover, :focus-visible) figcaption { opacity: 1; transform: none; }
+.shot:focus-visible { outline: 2px solid var(--page); outline-offset: 3px; }
+/* Touch screens have no hover: show captions all the time */
+@media (hover: none) { .shot figcaption { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .gallery { columns: 1; } .shot { margin-bottom: 16px; } }

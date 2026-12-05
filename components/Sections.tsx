@@ -1,7 +1,6 @@
 // Sections shared across pages. Content comes from lib/data.ts.
 import Image from "next/image";
 import Link from "next/link";
-import { momentArt } from "./Moments";
 import { officers, pillars, moments, PRAYER_ROOM } from "@/lib/data";
 
 /** Compact title block for inner pages: eyebrow, title, one-line intro, then a thin girih band in the page accent. */
@@ -76,25 +75,20 @@ export function PrayerRoom() {
   );
 }
 
+/** Moments: a masonry of event photos with one soft film look; hover or focus brings back full colour and the caption. */
 export function Gallery() {
   return (
     <div className="gallery">
-      {moments.map((m) => {
-        const Scene = momentArt[m.scene];
-        return (
-          <figure key={m.title} className="shot reveal">
-            <div className="shot-media">
-              {m.photo
-                ? <Image src={m.photo} alt={m.caption} fill sizes="(max-width: 760px) 50vw, 66vw" />
-                : <Scene />}
-            </div>
-            <figcaption>
-              <strong>{m.title}</strong>
-              <span>{m.caption}</span>
-            </figcaption>
-          </figure>
-        );
-      })}
+      {moments.map((m) => (
+        <figure key={m.title} className="shot reveal" tabIndex={0}>
+          <Image src={m.photo} alt={`${m.title}: ${m.caption}`} width={m.width} height={m.height}
+            sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 360px" />
+          <figcaption>
+            <strong>{m.title}</strong>
+            <span>{m.caption}</span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }

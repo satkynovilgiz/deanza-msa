@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PrayerTimes from "@/components/PrayerTimes";
-import { Gallery, PageHeader, Pillars, PrayerRoom, SectionHead } from "@/components/Sections";
+import { PageHeader, Pillars, PrayerRoom, SectionHead } from "@/components/Sections";
 import { INSTAGRAM, PRAYER_ROOM } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -44,15 +44,6 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <SectionHead
-            title="What MSA feels like"
-            text="Iftars, study nights, Friday prayer and everything in between. Tag @deanzamsa in your photos and we might put them up here."
-          />
-          <Gallery />
-        </div>
-      </section>
 
       <section className="section">
         <div className="wrap faq-grid">

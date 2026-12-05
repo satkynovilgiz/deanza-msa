@@ -5,7 +5,7 @@ import MosqueArch from "@/components/MosqueArch";
 import HeroSky from "@/components/HeroSky";
 import RamadanCard from "@/components/RamadanCard";
 import EventsBoard from "@/components/EventsBoard";
-import { OfficerStrip, SectionHead } from "@/components/Sections";
+import { Gallery, OfficerStrip, SectionHead } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
 
 export default function Home() {
@@ -56,6 +56,16 @@ export default function Home() {
             link={{ href: "/events", label: "All events" }}
           />
           <EventsBoard preview />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <SectionHead
+            title="What MSA feels like"
+            text="Iftars, study nights, Friday prayer and everything in between. Tag @deanzamsa in your photos and we might put them up here."
+          />
+          <Gallery />
         </div>
       </section>
 
