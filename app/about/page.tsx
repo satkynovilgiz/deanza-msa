@@ -28,10 +28,10 @@ export default function About() {
 
       <section className="section about-intro">
         <div className="wrap">
-          <p className="statement reveal">
+          <h2 className="statement reveal">
             Between classes, finals and long commutes, MSA is where we pray, eat and learn together.
             Muslim or not, you&apos;ll find a <span className="gold-word arabic" lang="ar">بيت</span> here, a home.
-          </p>
+          </h2>
           <Pillars />
         </div>
       </section>

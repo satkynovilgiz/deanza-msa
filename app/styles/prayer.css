@@ -12,7 +12,7 @@
   -webkit-mask-size: 48px, 100% 100%; mask-size: 48px, 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
 
 .pt-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
-.pt-head h3 { font-size: clamp(32px, 4vw, 44px); margin-top: 4px; letter-spacing: -0.02em; }
+.pt-head h2 { font-size: clamp(32px, 4vw, 44px); margin-top: 4px; letter-spacing: -0.02em; }
 .pt-head p { font-size: 15px; color: var(--muted); margin-top: 4px; }
 
 .pt-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px; background: var(--raised); font-size: 13px; }
@@ -47,7 +47,7 @@
   .prayer-times { padding: 24px 16px 16px; border-radius: 20px; }
   .pt-band { width: 70%; }
   .pt-head { margin-bottom: 20px; }
-  .pt-head h3 { font-size: 30px; }
+  .pt-head h2 { font-size: 30px; }
   .pt-grid { grid-template-columns: 1fr; gap: 0; }
   .pt-cell { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; min-height: 0; padding: 14px 12px; border-radius: 0; background: transparent; border: 0; }
   .pt-cell strong { font-size: 22px; grid-column: 2; grid-row: 1; margin-top: 0; }

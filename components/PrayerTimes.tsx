@@ -46,7 +46,7 @@ export default function PrayerTimes() {
       <div className="pt-band" aria-hidden="true" />
       <div className="pt-head">
         <div>
-          <h3>Prayer times</h3>
+          <h2>Prayer times</h2>
           <p>{dateLabel} · {LOCATION.name}</p>
         </div>
         <div className="pt-toggle" role="group" aria-label="Asr calculation">
