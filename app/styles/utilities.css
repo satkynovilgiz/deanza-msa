@@ -1,5 +1,5 @@
 /* ---------- Bits used on several pages ---------- */
-.section-aside { display: grid; gap: 12px; justify-items: start; }
-.arrow-link { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--page-ink); }
+.arrow-link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); font-weight: 500; color: var(--emerald-ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .15s var(--ease); }
+.arrow-link:hover { text-decoration-color: currentColor; }
 .arrow-link span { transition: transform .15s var(--ease); }
 a:hover > .arrow-link span, .arrow-link:hover span { transform: translateX(3px); }

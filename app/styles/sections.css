@@ -1,26 +1,39 @@
 /* ---------- Sections ---------- */
-.section { padding-block: 112px; }
-.section + .section { border-top: 1px solid var(--line); }
-.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 24px 64px; align-items: end; margin-bottom: 56px; }
-.section-head h2 { font-size: clamp(38px, 5vw, 60px); margin-top: 12px; }
-.section-aside p { color: var(--ink-2); font-size: 17px; }
-@media (max-width: 760px) { .section-head { grid-template-columns: 1fr; margin-bottom: 32px; } }
+/* One rhythm: --gap (96px, 64px on phones) between every section and before the footer */
+:root { --gap: 96px; }
+@media (max-width: 760px) { :root { --gap: 64px; } }
+.section { padding-top: var(--gap); }
+main > .section:last-child, main > :last-child > .section:last-child { padding-bottom: var(--gap); }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 48px; }
+.section-head h2 { font-size: var(--h-lg); max-width: 20ch; }
+.section-text { color: var(--ink-2); font-size: var(--text-lg); margin-top: 12px; max-width: 52ch; }
+.section-head.is-center { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.section-head.is-center h2, .section-head.is-center .section-text { margin-inline: auto; }
+@media (max-width: 760px) { .section-head { margin-bottom: 32px; } }
 
 /* Three pillars: one jewel tone each, icon in a small arch */
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.pillar { position: relative; padding: 32px 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: grid; align-content: start; transition: border-color .2s var(--ease); }
-.pillar:hover { border-color: var(--page); }
-.pillar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.pillar-icon { width: 64px; height: 76px; display: grid; place-items: center; padding-top: 10px; border-radius: 999px 999px 10px 10px; background: var(--page-soft); color: var(--page); }
-.pillar-icon svg { width: 34px; height: 34px; }
-.pillar .arabic { font-size: 34px; color: var(--page-ink); opacity: .85; line-height: 1.2; }
-.pillar h3 { font-size: 30px; margin-top: 28px; }
-.pillar p { color: var(--ink-2); margin-top: 8px; }
-@media (max-width: 860px) { .pillars { grid-template-columns: 1fr; gap: 12px; } .pillar { padding: 24px 20px; } .pillar h3 { margin-top: 16px; font-size: 26px; } }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pillar { padding: 8px 40px; text-align: center; }
+.pillar + .pillar { border-left: 1px solid var(--champagne-line); }
+.pillar .arabic { font-size: clamp(48px, 5vw, 64px); line-height: 1.4; color: var(--brass); direction: rtl; }
+.pillar h3 { font-size: 26px; margin-top: 12px; }
+.pillar-text { color: var(--ink-2); margin: 8px auto 0; max-width: 28ch; }
+@media (max-width: 860px) {
+  .pillars { grid-template-columns: 1fr; }
+  .pillar { padding: 32px 0; }
+  .pillar + .pillar { border-left: 0; border-top: 1px solid var(--champagne-line); }
+  .pillar:first-child { padding-top: 0; }
+}
 
 /* The closing card stands on its own: no rule above it */
-.section:has(.join) { border-top: 0; padding-top: 32px; }
 
 /* The last section on a page sits closer to the footer */
-main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 80px; }
-@media (max-width: 760px) { main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 56px; } }
+
+/* Home: one-line invitation in place of the big join card */
+.cta-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.cta-line p { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.2; letter-spacing: -0.02em; max-width: 26ch; }
+@media (max-width: 760px) { .cta-line .btn { width: 100%; } }
+
+/* About: one editorial statement, centred, with a single Arabic word in gold */
+.statement { font-weight: 400; font-family: var(--font-display); font-size: clamp(30px, 4.2vw, 52px); line-height: 1.18; letter-spacing: -0.02em; text-align: center; max-width: 24ch; margin: 0 auto var(--gap); text-wrap: balance; }
+.gold-word { display: inline-block; font-size: 1.15em; line-height: 1; color: var(--brass); padding-inline: .08em; }

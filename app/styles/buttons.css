@@ -6,8 +6,9 @@
   transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .12s var(--ease);
 }
 .btn:active { transform: scale(.98); }
-.btn-primary { background: var(--emerald); color: var(--on-accent); }
-.btn-primary:hover { background: var(--emerald-ink); }
+/* Solid emerald with white text in both themes (5.5:1) */
+.btn-primary { background: #0f766e; color: #fff; }
+.btn-primary:hover { background: #0b5d57; }
 .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
 .btn-ghost:hover { background: var(--raised); border-color: var(--page); }
 @media (max-width: 760px) { .btn { height: 46px; } }

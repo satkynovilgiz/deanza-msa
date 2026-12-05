@@ -1,19 +1,41 @@
 /* ---------- Inner page header: compact, no illustration ---------- */
 .page-head { padding-top: 80px; }
-.page-head h1 { font-size: clamp(44px, 6vw, 76px); margin-top: 16px; max-width: 18ch; }
-.page-lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-top: 20px; max-width: 36rem; }
+.page-head h1 { font-size: var(--h-xl); margin-top: 16px; max-width: 18ch; }
+.page-lede { font-size: var(--text-lede); line-height: 1.55; color: var(--ink-2); margin-top: 20px; max-width: 36rem; }
 .page-head .hero-cta { margin-top: 28px; }
 .page-head .pattern-band { margin-top: 64px; }
-.page-head + .section { border-top: 0; padding-top: 64px; }
+
+/* A small mihrab arch fills the right side: double champagne line, soft gold girih on cream */
+.page-head-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; }
+.ph-arch { width: 220px; aspect-ratio: 3 / 4; padding: 6px; border: 1px solid var(--champagne-line); border-radius: 999px 999px 16px 16px; }
+.ph-arch-in { position: relative; height: 100%; overflow: hidden; border-radius: 999px 999px 11px 11px;
+  background: linear-gradient(180deg, var(--paper), var(--cream-card)); }
+.ph-arch-in .pattern { position: absolute; inset: 0; --page: var(--brass); --tile: 36px; opacity: .2; }
 
 /* Mihrab arch: the recurring frame, used sparingly */
 .arch { border-radius: 999px 999px 16px 16px; overflow: hidden; }
 
 @media (max-width: 760px) {
   .page-head { padding-top: 40px; }
+  .page-head-grid { grid-template-columns: 1fr; }
+  .ph-arch { display: none; }
   .page-head h1 { font-size: 40px; }
   .page-lede { font-size: 17px; margin-top: 16px; }
   .page-head .hero-cta .btn { flex: 1 1 auto; }
   .page-head .pattern-band { margin-top: 40px; height: 28px; --tile: 28px; }
-  .page-head + .section { padding-top: 40px; }
+}
+
+/* ---------- 404: the arch at night beside a short note ---------- */
+.lost { padding-block: 72px var(--gap); }
+.lost-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 72px; align-items: center; }
+.lost-art .mosque-arch { width: 100%; height: auto; display: block; }
+.lost-code { font-family: var(--font-display); font-size: 20px; color: var(--brass); letter-spacing: .02em; }
+.lost h1 { margin-top: 8px; font-size: var(--h-xl); line-height: 1.02; }
+.lost-lede { margin-top: 20px; font-size: 18px; color: var(--ink-2); max-width: 46ch; }
+.lost-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+@media (max-width: 760px) {
+  .lost { padding-top: 32px; }
+  .lost-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .lost-art { width: min(240px, 70%); margin-inline: auto; }
+  .lost-cta .btn { flex: 1 1 auto; }
 }

@@ -2,8 +2,10 @@ import Link from "next/link";
 import PrayerTimes, { NextPrayerBadge } from "@/components/PrayerTimes";
 import { Lantern } from "@/components/Ornaments";
 import MosqueArch from "@/components/MosqueArch";
+import HeroSky from "@/components/HeroSky";
+import RamadanCard from "@/components/RamadanCard";
 import EventsBoard from "@/components/EventsBoard";
-import { JoinCard, OfficerStrip, Pillars, SectionHead } from "@/components/Sections";
+import { Gallery, OfficerStrip, SectionHead } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
 
 export default function Home() {
@@ -13,8 +15,7 @@ export default function Home() {
         <div className="hero-bg" aria-hidden="true"><div className="hero-pattern pattern" /></div>
         <div className="wrap hero-grid">
           <div>
-            <p className="arabic bismillah rise d1" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-            <p className="kicker rise d2">Muslim Student Association at De Anza College</p>
+            <p className="eyebrow rise d1"><span className="arabic bismillah" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span>Muslim Student Association · De Anza College</span></p>
             <h1 className="rise d3">A home on campus, for everyone</h1>
             <p className="hero-lede rise d4">
               Come pray, learn, eat and serve with De Anza&apos;s Muslim students and friends.
@@ -29,35 +30,27 @@ export default function Home() {
             <div className="rise d5"><NextPrayerBadge /></div>
           </div>
           <div className="hero-art">
-            <MosqueArch />
-            <div className="hero-lanterns" aria-hidden="true">
-              <Lantern len={56} />
-              <Lantern len={120} delay={-2.3} />
+            <HeroSky><MosqueArch /></HeroSky>
+          </div>
+        </div>
+        {/* Lanterns hang on long cords from the very top of the window, either side of the arch */}
+        <div className="hero-lanterns" aria-hidden="true">
+          <div className="wrap hero-grid">
+            <div className="hl-pair">
+              <Lantern len={150} />
+              <Lantern len={250} delay={-2.3} />
             </div>
           </div>
         </div>
       </section>
 
       <section className="section section-tight">
-        <div className="wrap"><PrayerTimes /></div>
+        <div className="wrap"><PrayerTimes /><RamadanCard /></div>
       </section>
 
-      <section className="section" data-accent="lapis">
+      <section className="section">
         <div className="wrap">
           <SectionHead
-            kicker="What we're about"
-            title="Faith, friends and showing up for each other"
-            text="We're a student-run club. We set up Jumu'ah, halaqas, socials and volunteering, and anyone can come."
-            link={{ href: "/about", label: "More about MSA" }}
-          />
-          <Pillars />
-        </div>
-      </section>
-
-      <section className="section" data-accent="rose">
-        <div className="wrap">
-          <SectionHead
-            kicker="Coming up"
             title="What's happening"
             text="Times and rooms get posted on Instagram first."
             link={{ href: "/events", label: "All events" }}
@@ -66,10 +59,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="wrap">
+          <SectionHead
+            title="What MSA feels like"
+            text="Iftars, study nights, Friday prayer and everything in between. Tag @deanzamsa in your photos and we might put them up here."
+          />
+          <Gallery />
+        </div>
+      </section>
+
       <section className="section" data-accent="saffron">
         <div className="wrap">
           <SectionHead
-            kicker="2026–27 board"
+            center
             title="The people behind MSA"
             text="Got an idea for an event? Come find any of us."
             link={{ href: "/team", label: "Meet the team" }}
@@ -78,8 +81,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap"><JoinCard /></div>
+      <section className="section home-cta">
+        <div className="wrap cta-line reveal">
+          <p>New here? Come to one event. That&apos;s honestly all it takes.</p>
+          <Link href="/join" className="btn btn-primary">How to join</Link>
+        </div>
       </section>
     </>
   );

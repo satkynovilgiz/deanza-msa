@@ -2,11 +2,8 @@
 @media (max-width: 760px) {
   body { font-size: 15px; }
   .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-  .section { padding-block: 72px; }
-  .section-head { margin-bottom: 32px; gap: 16px; }
   .section-head h2, .apply-intro h2 { font-size: clamp(32px, 9vw, 40px); }
-  .section-aside p { font-size: 16px; }
-  .officer-strip { margin-inline: -20px; padding-inline: 20px; }
+  .section-text { font-size: 16px; }
   .footer-col a { display: inline-flex; align-items: center; min-height: 40px; }
   .footer-grid { padding-block: 40px 24px; gap: 24px; }
 }

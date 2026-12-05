@@ -1,5 +1,6 @@
-// Home hero illustration: a mosque at Maghrib, seen through a pointed mihrab arch.
-// Pure inline SVG: no images, no people. Motion lives in app/styles/hero.css and stops for reduced motion.
+// Home hero illustration: a mosque seen through a pointed mihrab arch, under one of four skies.
+// Pure inline SVG: no images, no people. A wrapper's data-sky (night, dawn, day, sunset) picks the sky in
+// app/styles/hero.css, which cross-fades between them and stops all motion for reduced motion.
 
 // Pointed arch with rounded bottom corners. `i` insets it evenly for the inner border and the clip.
 const arch = (i: number) => {
@@ -12,9 +13,23 @@ const HORIZON = 432;
 const OLIVE = "#7E8B76";
 const CHAMPAGNE = "#D8BE8A";
 
+// Muted skies, top to horizon, and the pool under each. Never saturated.
+const SKY = {
+  night: ["#273150", "#3A4462", "#5E5A70"],
+  dawn: ["#C7D3DC", "#E6DEE0", "#F0CFC3"],
+  day: ["#D7E0D2", "#F2ECDF", "#F6EEDF"],
+  sunset: ["#D6C6BF", "#F0D8C1", "#E9C49C"],
+};
+const POOL = {
+  night: ["#4A4E66", "#2E3550"],
+  dawn: ["#EED3C8", "#EDE4E2"],
+  day: ["#EFE8DA", "#F4EEE2"],
+  sunset: ["#E9C9A6", "#F2DCC4"],
+};
+
 // Four-point twinkling star
-const star = (x: number, y: number, s: number, delay: number) => (
-  <path key={`${x}-${y}`} className="hm-star" style={{ animationDelay: `${delay}s` }}
+const star = (x: number, y: number, s: number) => (
+  <path key={`${x}-${y}`} className="hm-star"
     d={`M${x} ${y - s} Q${x + s * .18} ${y - s * .18} ${x + s} ${y} Q${x + s * .18} ${y + s * .18} ${x} ${y + s} Q${x - s * .18} ${y + s * .18} ${x - s} ${y} Q${x - s * .18} ${y - s * .18} ${x} ${y - s}Z`} />
 );
 
@@ -112,22 +127,23 @@ function DistantSkyline() {
 
 export default function MosqueArch() {
   return (
-    <svg className="mosque-arch" viewBox="0 0 420 560" role="img" aria-label="A mosque at sunset, seen through an arch">
+    <svg className="mosque-arch" viewBox="0 0 420 560" role="img" aria-label="A mosque seen through an arch, under the sky over Cupertino right now">
       <defs>
-        {/* Muted palette: dusty sage, warm cream, pale peach, olive, champagne */}
-        <linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#C9D3C4" />
-          <stop offset=".45" stopColor="#F4EBDD" />
-          <stop offset=".77" stopColor="#EFD3BE" />
-        </linearGradient>
+        {/* Four muted skies and their pools, top to horizon */}
+        {Object.entries(SKY).map(([k, [a, b, c]]) => (
+          <linearGradient key={k} id={`hm-sky-${k}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={a} /><stop offset=".48" stopColor={b} /><stop offset=".78" stopColor={c} />
+          </linearGradient>
+        ))}
+        {Object.entries(POOL).map(([k, [a, b]]) => (
+          <linearGradient key={k} id={`hm-pool-${k}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} />
+          </linearGradient>
+        ))}
         <radialGradient id="hm-sun" cx=".5" cy=".78" r=".42">
           <stop offset="0" stopColor="#F8E6D4" stopOpacity=".7" />
           <stop offset="1" stopColor="#F8E6D4" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="hm-pool" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#EFD3BE" />
-          <stop offset="1" stopColor="#F4EBDD" />
-        </linearGradient>
         <linearGradient id="hm-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity=".55" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
@@ -144,17 +160,20 @@ export default function MosqueArch() {
 
       <g className="hm-arch">
         <g clipPath="url(#hm-clip)">
-          <rect width="420" height="560" fill="url(#hm-sky)" />
-          <rect width="420" height="560" fill="url(#hm-sun)" />
+          {Object.keys(SKY).map((k) => <rect key={k} className={`hm-sky hm-sky-${k}`} width="420" height="560" fill={`url(#hm-sky-${k})`} />)}
+          <rect className="hm-sun" width="420" height="560" fill="url(#hm-sun)" />
 
-          <g fill="#FBF6EC">
-            {star(112, 92, 3, 0)}{star(262, 70, 2.4, 1.6)}{star(170, 132, 2, 3.1)}{star(84, 168, 2.2, 2.2)}{star(352, 150, 2, 4)}
+          <g className="hm-stars" fill="#FBF6EC">
+            {star(112, 92, 3)}{star(262, 70, 2.4)}{star(170, 132, 2)}{star(84, 168, 2.2)}{star(352, 150, 2)}
           </g>
-          <path d="M318 84 A26 26 0 1 0 336 132 A21 21 0 1 1 318 84Z" fill={CHAMPAGNE} opacity=".9" />
+          <path className="hm-moon" d="M318 84 A26 26 0 1 0 336 132 A21 21 0 1 1 318 84Z" fill={CHAMPAGNE} />
 
-          {/* hazy sunset glow behind the great dome */}
-          <ellipse cx="210" cy="300" rx="120" ry="96" fill="#F8E2CC" opacity=".85" filter="url(#hm-haze)" />
-          <ellipse cx="210" cy="320" rx="70" ry="54" fill="#FBEBD8" opacity=".7" filter="url(#hm-haze)" />
+          {/* hazy glow behind the great dome: the low sun by day, warm haze at dusk */}
+          <g className="hm-glow">
+            <ellipse cx="210" cy="300" rx="120" ry="96" opacity=".85" filter="url(#hm-haze)" />
+            <ellipse cx="210" cy="320" rx="70" ry="54" opacity=".7" filter="url(#hm-haze)" />
+          </g>
+          <circle className="hm-daysun" cx="210" cy="250" r="64" fill="#FFF8EA" filter="url(#hm-haze)" />
 
           <DistantSkyline />
 
@@ -163,10 +182,10 @@ export default function MosqueArch() {
           </g>
 
           {/* reflection pool */}
-          <rect y={HORIZON} width="420" height={560 - HORIZON} fill="url(#hm-pool)" />
+          {Object.keys(POOL).map((k) => <rect key={k} className={`hm-sky hm-sky-${k}`} y={HORIZON} width="420" height={560 - HORIZON} fill={`url(#hm-pool-${k})`} />)}
           <g mask="url(#hm-reflect-mask)" opacity=".35"><g transform={`translate(0 ${HORIZON * 2}) scale(1 -1)`}><Mosque /></g></g>
           <rect x="0" y={HORIZON - 1} width="420" height="3" fill={OLIVE} />
-          <g stroke="#FBF6EC" strokeLinecap="round" strokeWidth="1" opacity=".55">
+          <g className="hm-ripples" stroke="#FBF6EC" strokeLinecap="round" strokeWidth="1">
             <path d="M156 462 H264" />
             <path d="M128 484 H292" />
             <path d="M178 506 H242" />

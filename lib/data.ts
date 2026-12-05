@@ -23,7 +23,7 @@ export type Officer = {
   blurb: string;
   major?: string;
   surah?: { en: string; ar: string }; // favorite surah
-  photo?: string | null; // e.g. "/officers/web/nabiha.jpg"; null = no photo, show the pattern artwork
+  photo?: string | null; // e.g. "/officers/web/nabiha.webp"; null = no photo, show the pattern artwork
   photoPos?: string; // CSS object-position to keep the face in frame
   /** Set to false to hide a photo by choice; the card then shows the sage-and-gold pattern artwork. */
   showPhoto?: boolean;
@@ -38,7 +38,7 @@ export const officers: Officer[] = [
     role: "President",
     major: "Computer Science",
     surah: { en: "Al-Baqarah", ar: "البقرة" },
-    photo: "/officers/web/nabiha.jpg",
+    photo: "/officers/web/nabiha.webp",
     photoPos: "50% 30%",
     blurb: "Leads the board, sets the plan for the year and works with our partners on campus.",
     askMe: "",
@@ -48,7 +48,7 @@ export const officers: Officer[] = [
     role: "Internal VP",
     major: "Electrical Engineering",
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
-    photo: "/officers/web/azlan.jpg",
+    photo: "/officers/web/azlan.webp",
     photoPos: "85% 75%",
     blurb: "Backs up the president and runs our board meetings and planning.",
     askMe: "",
@@ -58,7 +58,7 @@ export const officers: Officer[] = [
     role: "External VP",
     major: "Mechanical Engineering",
     surah: { en: "Alam Nashrah", ar: "الشرح" },
-    photo: "/officers/web/manahil.jpg",
+    photo: "/officers/web/manahil.webp",
     photoPos: "50% 30%",
     blurb: "Our link off campus, from other MSAs to community partners. Sets up our joint events.",
     askMe: "",
@@ -68,7 +68,7 @@ export const officers: Officer[] = [
     role: "Secretary",
     major: "Math / Computer Science",
     surah: { en: "Al-Kahf", ar: "الكهف" },
-    photo: "/officers/web/ilgiz.jpg",
+    photo: "/officers/web/ilgiz.webp",
     photoPos: "50% 40%",
     blurb: "Keeps minutes, manages the member list and sends out weekly updates.",
     askMe: "",
@@ -78,7 +78,7 @@ export const officers: Officer[] = [
     role: "Events Coordinator",
     major: "Cognitive Science",
     surah: { en: "Ad-Duha", ar: "الضحى" },
-    photo: "/officers/web/maryam.jpg",
+    photo: "/officers/web/maryam.webp",
     photoPos: "50% 25%",
     blurb: "Plans halaqas, socials, iftars and joint events with other MSAs.",
     askMe: "",
@@ -97,7 +97,7 @@ export const officers: Officer[] = [
     role: "Historian",
     major: "Biology",
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
-    photo: "/officers/web/salehah.jpg",
+    photo: "/officers/web/salehah.webp",
     photoPos: "50% 30%",
     blurb: "Takes photos at our events and keeps a record of MSA's year.",
     askMe: "",
@@ -111,8 +111,10 @@ export type Event = {
   /** Weekly events stay "Weekly". Dated events become "Past" automatically once `end` has passed. */
   tag: "Weekly" | "Upcoming" | "Past";
   icon: "jumuah" | "halaqa" | "iftar" | "heritage" | "bingo" | "games";
-  /** Date tile shown on the left of the card, e.g. ["NOV", "19"] or ["EVERY", "FRI"]. */
-  tile: [string, string];
+  /** Date badge, e.g. ["Nov", "19"] or ["Every", "Fri"]. Leave it out when the date isn't known yet. */
+  tile?: [string, string];
+  /** Repeats every week from `start` (used for the calendar file). */
+  weekly?: boolean;
   /** Exact times (ISO with Pacific offset) power the countdown, "Add to calendar" and auto-Past. */
   start?: string;
   end?: string;
@@ -127,7 +129,7 @@ export const events: Event[] = [
   {
     title: "Game Night",
     icon: "games",
-    tile: ["NOV", "19"],
+    tile: ["Nov", "19"],
     when: "Thursday, Nov 19 · 4:00–6:00 PM",
     where: "Location TBA · check Instagram",
     start: "2026-11-19T16:00:00-08:00",
@@ -140,16 +142,18 @@ export const events: Event[] = [
   {
     title: "Jumu'ah Prayer",
     icon: "jumuah",
-    tile: ["EVERY", "FRI"],
+    tile: ["Every", "Fri"],
     when: "Fridays · 1:00–2:30 PM",
     where: "Campus Center, Room 223",
+    start: "2026-12-04T13:00:00-08:00",
+    end: "2026-12-04T14:30:00-08:00",
+    weekly: true,
     tag: "Weekly",
     blurb: "Friday prayer and khutbah on campus. Anyone can come and watch.",
   },
   {
     title: "Weekly Halaqa",
     icon: "halaqa",
-    tile: ["WEEKLY", "TBA"],
     when: "Day & time TBA",
     where: "Location TBA",
     tag: "Weekly",
@@ -158,7 +162,7 @@ export const events: Event[] = [
   {
     title: "Ramadan Iftars",
     icon: "iftar",
-    tile: ["FEB–MAR", "1448"],
+    tile: ["Feb–Mar", "2027"],
     when: "Ramadan 1448 · Feb–Mar 2027",
     where: "De Anza campus",
     tag: "Upcoming",
@@ -167,7 +171,6 @@ export const events: Event[] = [
   {
     title: "Muslim Heritage Month",
     icon: "heritage",
-    tile: ["SPRING", "QTR"],
     when: "Spring quarter",
     where: "De Anza campus",
     tag: "Past",
@@ -176,7 +179,7 @@ export const events: Event[] = [
   {
     title: "Islamic Bingo Night",
     icon: "bingo",
-    tile: ["APR", "26"],
+    tile: ["Apr", "26"],
     when: "April 26, 2024",
     where: "West Valley Muslim Association, Saratoga",
     tag: "Past",
@@ -206,20 +209,21 @@ export const pillars: { title: string; arabic: string; art: "faith" | "community
   },
 ];
 
-// "Moments" gallery. Each tile shows an illustration until you add a real photo:
-// put the image in public/photos/ and set e.g. photo: "/photos/iftar.jpg".
+// "Moments" gallery on the home page. Photos live in public/moments/ (see the README there).
+// To swap one, drop a new image in that folder, point `photo` at it and set its real width and height.
 export type Moment = {
-  scene: "night" | "iftar" | "halaqa" | "jumuah" | "study" | "service";
   title: string;
   caption: string;
-  photo?: string;
+  photo: string;
+  width: number;
+  height: number;
 };
 
 export const moments: Moment[] = [
-  { scene: "night", title: "Nights on campus", caption: "Staying late and talking about everything" },
-  { scene: "iftar", title: "Ramadan iftars", caption: "Breaking our fast together at Maghrib" },
-  { scene: "halaqa", title: "Halaqa circles", caption: "Chai and honest questions" },
-  { scene: "jumuah", title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder" },
-  { scene: "study", title: "Study nights", caption: "Finals season is better with friends" },
-  { scene: "service", title: "Service drives", caption: "Packing boxes for families in the South Bay" },
+  { title: "Nights on campus", caption: "Staying late and talking about everything", photo: "/moments/nights.webp", width: 1200, height: 1500 },
+  { title: "Ramadan iftars", caption: "Breaking our fast together at Maghrib", photo: "/moments/iftar.webp", width: 1200, height: 1200 },
+  { title: "Halaqa circles", caption: "Chai and honest questions", photo: "/moments/halaqa.webp", width: 1200, height: 1600 },
+  { title: "Jumu'ah", caption: "Friday prayer, shoulder to shoulder", photo: "/moments/jumuah.webp", width: 1200, height: 900 },
+  { title: "Study nights", caption: "Finals season is better with friends", photo: "/moments/study-nights.webp", width: 1200, height: 1500 },
+  { title: "Service drives", caption: "Packing boxes for families in the South Bay", photo: "/moments/service-drive.webp", width: 1200, height: 800 },
 ];
