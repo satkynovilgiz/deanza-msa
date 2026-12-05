@@ -9,13 +9,11 @@ export const metadata: Metadata = {
   description: "What the De Anza College MSA does, where to pray on campus, and what to expect at your first event.",
 };
 
-// Every answer here repeats something already stated elsewhere on the site.
 const faq: { q: string; a: React.ReactNode }[] = [
-  { q: "Do I have to be Muslim to join?", a: "No. MSA is open to everyone, and you're welcome to come and watch Jumu'ah too." },
-  { q: "Does it cost anything?", a: "No. There's no sign-up fee and no commitment. Come to one event and see how it feels." },
-  { q: "Where can I pray on campus?", a: `In the ${PRAYER_ROOM.name}, ${PRAYER_ROOM.room} inside the ${PRAYER_ROOM.building}, ${PRAYER_ROOM.landmark}.` },
-  { q: "When is Jumu'ah?", a: `${PRAYER_ROOM.jumuah}, in ${PRAYER_ROOM.building} ${PRAYER_ROOM.room}.` },
-  { q: "How do I hear about events?", a: <>We post times and rooms on Instagram first. Follow <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="text-link">@deanzamsa</a> and join the WhatsApp community from the <Link href="/join" className="text-link">Join page</Link>.</> },
+  { q: "Do I have to be Muslim?", a: "No. MSA is open to everyone, and you're welcome to come and watch Jumu'ah too." },
+  { q: "Where's the prayer room?", a: `${PRAYER_ROOM.room}, the ${PRAYER_ROOM.name}, inside the ${PRAYER_ROOM.building}, ${PRAYER_ROOM.landmark}. It's a quiet space to pray between classes, and Jumu'ah is there ${PRAYER_ROOM.jumuah.replace("Every ", "every ")}.` },
+  { q: "How do I join?", a: <>Just come to something. There&apos;s no sign-up fee and no commitment. The <Link href="/join" className="text-link">Join page</Link> has the WhatsApp community, our Instagram <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="text-link">@deanzamsa</a> and Discord.</> },
+  { q: "Is there wudu space?", a: `Ask any officer at Jumu'ah or in the WhatsApp group and they'll show you where to make wudu near ${PRAYER_ROOM.room}.` },
 ];
 
 export default function About() {
