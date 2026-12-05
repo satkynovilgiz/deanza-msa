@@ -24,3 +24,18 @@
   .page-head .hero-cta .btn { flex: 1 1 auto; }
   .page-head .pattern-band { margin-top: 40px; height: 28px; --tile: 28px; }
 }
+
+/* ---------- 404: the arch at night beside a short note ---------- */
+.lost { padding-block: 72px var(--gap); }
+.lost-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 72px; align-items: center; }
+.lost-art .mosque-arch { width: 100%; height: auto; display: block; }
+.lost-code { font-family: var(--font-display); font-size: 20px; color: var(--brass); letter-spacing: .02em; }
+.lost h1 { margin-top: 8px; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; }
+.lost-lede { margin-top: 20px; font-size: 18px; color: var(--ink-2); max-width: 46ch; }
+.lost-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+@media (max-width: 760px) {
+  .lost { padding-top: 32px; }
+  .lost-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .lost-art { width: min(240px, 70%); margin-inline: auto; }
+  .lost-cta .btn { flex: 1 1 auto; }
+}
