@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { momentArt } from "./Moments";
-import { Lantern, PillarIcon } from "./Ornaments";
+import { Lantern } from "./Ornaments";
 import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
 /** Compact title block for inner pages: eyebrow, title, one-line intro, then a thin girih band in the page accent. */
@@ -38,20 +38,16 @@ export function SectionHead({ title, text, link }: {
   );
 }
 
-const PILLAR_ACCENT = { faith: "emerald", community: "lapis", service: "rose" } as const;
-
+/** Faith, community, service: one quiet row, three columns split by fine gold rules. */
 export function Pillars() {
   return (
-    <div className="pillars">
+    <div className="pillars reveal">
       {pillars.map((p) => (
-        <article key={p.title} className="pillar reveal" data-accent={PILLAR_ACCENT[p.art]}>
-          <div className="pillar-top">
-            <div className="pillar-icon"><PillarIcon kind={p.art} /></div>
-            <p className="arabic" lang="ar">{p.arabic}</p>
-          </div>
+        <div key={p.title} className="pillar">
+          <p className="arabic" lang="ar">{p.arabic}</p>
           <h3>{p.title}</h3>
-          <p>{p.text}</p>
-        </article>
+          <p className="pillar-text">{p.text}</p>
+        </div>
       ))}
     </div>
   );

@@ -5,6 +5,7 @@
   "-ink" variants are the text-safe shades (WCAG AA on the page background).
 */
 :root {
+  --champagne-line: rgb(216 190 138 / .7);
   --paper: #fbf8f1;      /* page */
   --surface: #fffdf8;    /* cards */
   --raised: #f3eee2;     /* inputs, active rows, soft fills */
