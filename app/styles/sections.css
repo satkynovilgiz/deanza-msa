@@ -21,8 +21,12 @@
 }
 
 /* The closing card stands on its own: no rule above it */
-.section:has(.join) { border-top: 0; padding-top: 32px; }
 
 /* The last section on a page sits closer to the footer */
 main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 80px; }
 @media (max-width: 760px) { main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 56px; } }
+
+/* Home: one-line invitation in place of the big join card */
+.cta-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.cta-line p { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.2; letter-spacing: -0.02em; max-width: 26ch; }
+@media (max-width: 760px) { .cta-line .btn { width: 100%; } }

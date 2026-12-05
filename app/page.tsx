@@ -3,7 +3,7 @@ import PrayerTimes, { NextPrayerBadge } from "@/components/PrayerTimes";
 import { Lantern } from "@/components/Ornaments";
 import MosqueArch from "@/components/MosqueArch";
 import EventsBoard from "@/components/EventsBoard";
-import { JoinCard, OfficerStrip, Pillars, SectionHead } from "@/components/Sections";
+import { OfficerStrip, SectionHead } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
 
 export default function Home() {
@@ -41,17 +41,6 @@ export default function Home() {
         <div className="wrap"><PrayerTimes /></div>
       </section>
 
-      <section className="section" data-accent="lapis">
-        <div className="wrap">
-          <SectionHead
-            title="Faith, friends and showing up for each other"
-            text="We're a student-run club. We set up Jumu'ah, halaqas, socials and volunteering, and anyone can come."
-            link={{ href: "/about", label: "More about MSA" }}
-          />
-          <Pillars />
-        </div>
-      </section>
-
       <section className="section" data-accent="rose">
         <div className="wrap">
           <SectionHead
@@ -74,8 +63,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap"><JoinCard /></div>
+      <section className="section home-cta">
+        <div className="wrap cta-line reveal">
+          <p>New here? Come to one event. That&apos;s honestly all it takes.</p>
+          <Link href="/join" className="btn btn-primary">How to join</Link>
+        </div>
       </section>
     </>
   );
