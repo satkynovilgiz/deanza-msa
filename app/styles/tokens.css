@@ -7,6 +7,7 @@
 :root {
   --nav-h: 64px;
   --champagne-line: rgb(216 190 138 / .7);
+  --cream-card: #f4ebdd;
   --paper: #fbf8f1;      /* page */
   --surface: #fffdf8;    /* cards */
   --raised: #f3eee2;     /* inputs, active rows, soft fills */
@@ -81,3 +82,5 @@
 }
 
 @media (max-width: 760px) { :root { --nav-h: 60px; } }
+:root[data-theme="dark"] { --cream-card: #15224a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cream-card: #15224a; } }

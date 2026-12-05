@@ -3,6 +3,7 @@ import PrayerTimes, { NextPrayerBadge } from "@/components/PrayerTimes";
 import { Lantern } from "@/components/Ornaments";
 import MosqueArch from "@/components/MosqueArch";
 import HeroSky from "@/components/HeroSky";
+import RamadanCard from "@/components/RamadanCard";
 import EventsBoard from "@/components/EventsBoard";
 import { OfficerStrip, SectionHead } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
@@ -44,7 +45,7 @@ export default function Home() {
       </section>
 
       <section className="section section-tight">
-        <div className="wrap"><PrayerTimes /></div>
+        <div className="wrap"><PrayerTimes /><RamadanCard /></div>
       </section>
 
       <section className="section" data-accent="rose">
