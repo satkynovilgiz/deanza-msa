@@ -35,3 +35,12 @@ test("Hijri date, rolling over at Maghrib", () => {
 test("first of Ramadan 1448 falls on 8 February 2027", () => {
   assert.equal(hijriDate(at("2027-02-08T12:00:00-08:00")), "1 Ramadan 1448");
 });
+
+test("Ramadan countdown and Ramadan days", async () => {
+  const { ramadan } = await import("../lib/sky.ts");
+  const before = ramadan(at("2026-12-05T12:00:00-08:00"));
+  assert.equal(before.during, false);
+  if (!before.during) { assert.equal(before.daysUntil, 65); assert.equal(before.year, "1448"); }
+  assert.deepEqual(ramadan(at("2027-02-07T12:00:00-08:00")), { during: false, daysUntil: 1, start: at("2027-02-08T12:00:00-08:00"), year: "1448" });
+  assert.deepEqual(ramadan(at("2027-02-19T09:00:00-08:00")), { during: true, day: 12, year: "1448" });
+});

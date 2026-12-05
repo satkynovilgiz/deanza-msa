@@ -28,3 +28,22 @@ export function hijriDate(now: Date): string {
   const p = Object.fromEntries(hijri.formatToParts(day).map((x) => [x.type, x.value]));
   return `${p.day} ${p.month} ${p.year}`;
 }
+
+const DAY = 24 * 60 * MIN;
+const hijriParts = (d: Date) => Object.fromEntries(hijri.formatToParts(d).map((x) => [x.type, x.value]));
+
+/**
+ * Ramadan by the Umm al-Qura calendar, counted in Cupertino calendar days.
+ * During Ramadan: which day it is. Otherwise: how many days until 1 Ramadan and the date it falls on.
+ * Local moon sighting can move the real start by a day.
+ */
+export function ramadan(now: Date): { during: true; day: number; year: string } | { during: false; daysUntil: number; start: Date; year: string } {
+  const p = hijriParts(now);
+  if (p.month === "Ramadan") return { during: true, day: Number(p.day), year: p.year };
+  for (let i = 1; i <= 400; i++) {
+    const d = new Date(now.getTime() + i * DAY);
+    const q = hijriParts(d);
+    if (q.month === "Ramadan" && q.day === "1") return { during: false, daysUntil: i, start: d, year: q.year };
+  }
+  throw new Error("No Ramadan found within 400 days");
+}
