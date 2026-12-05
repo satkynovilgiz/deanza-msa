@@ -39,6 +39,18 @@
 
   --ease: cubic-bezier(.22, 1, .36, 1); /* ease-out */
   /* One entrance for the whole site: fade and rise 12px over 500ms, 70ms apart */
+  /* Type scale: body 16, then 15/17/19 for small/lede text; headings step up on a 1.25 ratio */
+  --text-sm: 15px;
+  --text-lg: 17px;
+  --text-lede: 19px;
+  --h-xs: clamp(22px, 2.2vw, 26px);   /* card titles */
+  --h-sm: clamp(26px, 2.8vw, 32px);   /* sub-sections, past events */
+  --h-md: clamp(30px, 3.6vw, 44px);   /* in-section titles */
+  --h-lg: clamp(36px, 4.6vw, 56px);   /* section titles */
+  --h-xl: clamp(44px, 6vw, 76px);     /* page titles */
+  --h-hero: clamp(48px, 7vw, 88px);   /* home hero */
+  --measure: 65ch;
+  --focus: var(--emerald-ink);
   --dur: 500ms;
   --rise: 12px;
   --stagger: 70ms;

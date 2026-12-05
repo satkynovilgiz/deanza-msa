@@ -5,8 +5,8 @@
 .section { padding-top: var(--gap); }
 main > .section:last-child, main > :last-child > .section:last-child { padding-bottom: var(--gap); }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 48px; }
-.section-head h2 { font-size: clamp(36px, 4.6vw, 56px); max-width: 20ch; }
-.section-text { color: var(--ink-2); font-size: 17px; margin-top: 12px; max-width: 52ch; }
+.section-head h2 { font-size: var(--h-lg); max-width: 20ch; }
+.section-text { color: var(--ink-2); font-size: var(--text-lg); margin-top: 12px; max-width: 52ch; }
 .section-head.is-center { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 .section-head.is-center h2, .section-head.is-center .section-text { margin-inline: auto; }
 @media (max-width: 760px) { .section-head { margin-bottom: 32px; } }

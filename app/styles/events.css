@@ -1,6 +1,6 @@
 /* ---------- Events board: coming up (large), every week (medium), past (collapsed, small) ---------- */
 .board { display: grid; gap: var(--gap); }
-.board-h { font-size: clamp(30px, 3.6vw, 44px); margin-bottom: 24px; }
+.board-h { font-size: var(--h-md); margin-bottom: 24px; }
 
 /* Three related tones for categories: emerald, sage, gold */
 [data-tone="emerald"] { --tone: var(--emerald); --tone-ink: var(--emerald-ink); --tone-soft: var(--emerald-soft); }
@@ -56,8 +56,8 @@
 }
 .event-card:hover { box-shadow: var(--shadow-md); }
 .event-card.is-large { padding: 36px; gap: 36px; }
-.event-card.is-large h3 { font-size: clamp(32px, 3.6vw, 44px); }
-.event-card.is-large .ec-blurb { font-size: 17px; max-width: 58ch; }
+.event-card.is-large h3 { font-size: var(--h-md); }
+.event-card.is-large .ec-blurb { font-size: var(--text-lg); }
 .ec-date { display: grid; place-content: center; text-align: center; min-width: 76px; height: 76px; padding-inline: 10px; border-radius: 16px; background: var(--tone-soft); color: var(--tone-ink); }
 .is-large .ec-date { min-width: 96px; height: 96px; }
 .ec-date span { font-size: 13px; font-weight: 600; line-height: 1.2; }
@@ -82,7 +82,7 @@
 .past { border-top: 1px solid var(--line); padding-top: 32px; }
 .past summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; }
 .past summary::-webkit-details-marker { display: none; }
-.past summary .board-h { margin: 0; font-size: clamp(24px, 2.6vw, 32px); color: var(--ink-2); }
+.past summary .board-h { margin: 0; font-size: var(--h-sm); color: var(--ink-2); }
 .past summary::after { content: "Show"; margin-left: auto; font-size: 14px; font-weight: 500; color: var(--emerald-ink); }
 .past[open] summary::after { content: "Hide"; }
 .past-count { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -150,3 +150,10 @@
   .prayer-room { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
   .prayer-info h3 { font-size: 24px; }
 }
+
+/* Hover: quiet lift on rows and the past toggle */
+.el-row { transition: background-color .2s var(--ease); }
+.el-row:hover { background: color-mix(in srgb, var(--tone-soft) 45%, transparent); }
+.past summary:hover::after { text-decoration: underline; text-underline-offset: 4px; }
+.past summary:hover .board-h { color: var(--ink); }
+.el-row .ec-soon { justify-self: stretch; }

@@ -1,6 +1,6 @@
 /* About: questions */
 .faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
-.faq-title { font-size: clamp(36px, 4.6vw, 56px); margin-top: 12px; }
+.faq-title { font-size: var(--h-lg); margin-top: 12px; }
 .faq { border-top: 1px solid var(--line-strong); }
 .faq details { border-bottom: 1px solid var(--line-strong); }
 .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; cursor: pointer; list-style: none; font-family: var(--font-display); font-size: 21px; font-weight: 500; }
@@ -9,3 +9,6 @@
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding-bottom: 20px; color: var(--ink-2); max-width: 40rem; }
 @media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; gap: 24px; } .faq summary { font-size: 18px; } }
+
+.faq summary:hover::after { color: var(--ink); }
+.faq summary:hover { color: var(--emerald-ink); }
