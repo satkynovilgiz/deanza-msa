@@ -21,41 +21,46 @@
 .pt-toggle button:hover { color: var(--ink); }
 .pt-toggle button.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--line); }
 
-.pt-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.pt-cell {
-  display: grid; gap: 6px; align-content: start; padding: 20px 18px; min-height: 136px;
-  border-radius: 16px; background: var(--paper); border: 1px solid var(--line);
-  transition: background-color .3s var(--ease), color .3s var(--ease);
-}
-.pt-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; }
-.pt-name .arabic { font-size: 18px; font-weight: 400; color: var(--brass); line-height: 1; }
-.pt-cell strong { font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 8px; }
+/* Timeline: a fine gold line through six evenly spaced stops; "now" rides along it */
+.pt-line-wrap { position: relative; }
+.pt-line { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pt-line::before { content: ""; position: absolute; top: 9px; left: calc(100% / 12); right: calc(100% / 12); height: 1px; background: var(--champagne-line); }
+.pt-stop { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding-inline: 4px; text-align: center; }
+.pt-dot { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px; background: var(--surface); }
+.pt-dot::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--brass); transition: background-color .3s var(--ease), transform .3s var(--ease); }
+.pt-name { display: grid; justify-items: center; gap: 2px; font-size: 14px; font-weight: 500; }
+.pt-name .arabic { font-size: 19px; font-weight: 400; color: var(--brass); line-height: 1.2; }
+.pt-stop strong { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 4px; }
 .pt-note { font-size: 13px; color: var(--muted); min-height: 20px; }
-.pt-cell.is-past strong, .pt-cell.is-past .pt-name { color: var(--muted); }
-.pt-cell.is-past .pt-name .arabic { color: var(--muted); }
-.pt-cell.is-sunrise { background: transparent; border-style: dashed; }
-.pt-cell.is-sunrise strong { color: var(--ink-2); }
-.pt-cell.is-next { background: var(--emerald); border-color: transparent; color: var(--on-accent); box-shadow: 0 16px 32px -18px var(--emerald); }
-.pt-cell.is-next .pt-name .arabic { color: currentColor; }
-.pt-cell.is-next .pt-note { color: var(--on-accent); opacity: .9; font-weight: 600; }
+.pt-stop.is-past :is(.pt-name, strong, .pt-name .arabic) { color: var(--muted); }
+.pt-stop.is-past .pt-dot::after { background: var(--line-strong); }
+.pt-stop.is-sunrise .pt-dot::after { background: transparent; box-shadow: inset 0 0 0 1.5px var(--brass); }
+.pt-stop.is-sunrise strong { color: var(--ink-2); }
+.pt-stop.is-next :is(.pt-name, strong, .pt-name .arabic) { color: var(--emerald-ink); }
+.pt-stop.is-next .pt-dot::after { background: var(--emerald); transform: scale(1.35); box-shadow: 0 0 0 5px color-mix(in srgb, var(--emerald) 18%, transparent); }
+.pt-stop.is-next .pt-note { color: var(--emerald-ink); font-weight: 600; }
+
+.pt-now { position: absolute; top: 0; left: calc(var(--pos) * 100%); width: 20px; height: 20px; margin-left: -10px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--brass); pointer-events: none; z-index: 1; transition: left 1s var(--ease); }
+.pt-now svg { width: 18px; height: 18px; fill: currentColor; }
+.pt-now.is-sun svg circle { fill: currentColor; }
 
 .pt-tomorrow { margin-top: 20px; font-size: 15px; font-weight: 500; color: var(--emerald-ink); }
 .pt-foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
-@media (max-width: 1000px) { .pt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
-  .prayer-times { padding: 24px 16px 16px; border-radius: 20px; }
+  .prayer-times { padding: 24px 20px 20px; border-radius: 20px; }
   .pt-band { width: 70%; }
-  .pt-head { margin-bottom: 20px; }
+  .pt-head { margin-bottom: 24px; }
   .pt-head h2 { font-size: 30px; }
-  .pt-grid { grid-template-columns: 1fr; gap: 0; }
-  .pt-cell { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; min-height: 0; padding: 14px 12px; border-radius: 0; background: transparent; border: 0; }
-  .pt-cell strong { font-size: 22px; grid-column: 2; grid-row: 1; margin-top: 0; }
+  /* Vertical timeline: the line runs down the left, one stop per row */
+  .pt-line { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+  .pt-line::before { top: calc(100% / 12); bottom: calc(100% / 12); left: 9px; right: auto; width: 1px; height: auto; }
+  .pt-stop { grid-template-columns: 19px minmax(0, 1fr) auto; justify-items: start; align-items: center; column-gap: 16px; row-gap: 0; padding: 10px 0; text-align: left; }
+  .pt-dot { margin: 0; grid-row: 1 / span 2; }
+  .pt-name { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 10px; }
+  .pt-stop strong { grid-column: 3; grid-row: 1; font-size: 22px; margin: 0; }
+  .pt-note { grid-column: 2 / -1; min-height: 0; }
   .pt-note:empty { display: none; }
-  .pt-note { grid-column: 1 / -1; }
-  .pt-name { justify-content: flex-start; }
-  .pt-cell + .pt-cell { border-top: 1px solid var(--line); }
-  .pt-cell.is-next { border-radius: 12px; border-top-color: transparent; box-shadow: 0 12px 24px -16px var(--emerald); }
-  .pt-cell.is-next + .pt-cell { border-top-color: transparent; }
-  .pt-cell.is-sunrise { border-style: solid; border-width: 1px 0 0; }
+  .pt-now { left: 0; top: calc(var(--pos) * 100%); margin: -10px 0 0 0; transition: top 1s var(--ease); }
 }
+@media (prefers-reduced-motion: reduce) { .pt-now { transition: none; } }
