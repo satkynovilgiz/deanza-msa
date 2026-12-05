@@ -26,9 +26,12 @@ export default function About() {
         lede="We're De Anza's Muslim Student Association. We set up Friday prayer, halaqas, socials and volunteering, and you're welcome whatever your background."
       />
 
-      <section className="section">
+      <section className="section about-intro">
         <div className="wrap">
-          <SectionHead title="Three things we care about" />
+          <p className="statement reveal">
+            Between classes, finals and long commutes, MSA is where we pray, eat and learn together.
+            Muslim or not, you&apos;ll find a <span className="gold-word arabic" lang="ar">بيت</span> here, a home.
+          </p>
           <Pillars />
         </div>
       </section>
