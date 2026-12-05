@@ -2,6 +2,7 @@ import Link from "next/link";
 import PrayerTimes, { NextPrayerBadge } from "@/components/PrayerTimes";
 import { Lantern } from "@/components/Ornaments";
 import MosqueArch from "@/components/MosqueArch";
+import HeroSky from "@/components/HeroSky";
 import EventsBoard from "@/components/EventsBoard";
 import { OfficerStrip, SectionHead } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
@@ -28,7 +29,7 @@ export default function Home() {
             <div className="rise d5"><NextPrayerBadge /></div>
           </div>
           <div className="hero-art">
-            <MosqueArch />
+            <HeroSky><MosqueArch /></HeroSky>
           </div>
         </div>
         {/* Lanterns hang on long cords from the very top of the window, either side of the arch */}

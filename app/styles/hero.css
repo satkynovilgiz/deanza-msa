@@ -66,3 +66,29 @@
 
 /* Hero lanterns share the illustration's champagne */
 .hero-lanterns { --saffron: #d8be8a; --lantern-glass: #f8efdf; }
+
+/* ---------- Live sky: the wrapper's data-sky (night, dawn, day, sunset) follows today's prayer times ---------- */
+.hero-sky { --hm-body: #77806a; --win: .8; --stars: .3; --moon: .7; --sun: .6; --daysun: 0; --glow: #f6dcc2; --ripples: .55; }
+.hero-sky[data-sky="night"] { --hm-body: #4c5a54; --win: 1; --stars: 1; --moon: 1; --sun: 0; --daysun: 0; --glow: #5d6280; --ripples: .22; }
+.hero-sky[data-sky="dawn"] { --hm-body: #7a8774; --win: .5; --stars: .35; --moon: .55; --sun: .5; --daysun: 0; --glow: #f3d9d0; --ripples: .55; }
+.hero-sky[data-sky="day"] { --hm-body: #7e8b76; --win: .2; --stars: 0; --moon: 0; --sun: .3; --daysun: .9; --glow: #fbf3e4; --ripples: .6; }
+
+.mosque-arch .hm-sky { opacity: 0; transition: opacity 2s ease; }
+.hero-sky:not([data-sky]) .hm-sky-sunset,
+.hero-sky[data-sky="night"] .hm-sky-night, .hero-sky[data-sky="dawn"] .hm-sky-dawn,
+.hero-sky[data-sky="day"] .hm-sky-day, .hero-sky[data-sky="sunset"] .hm-sky-sunset { opacity: 1; }
+.mosque-arch [fill="#7E8B76"] { fill: var(--hm-body); transition: fill 2s ease; }
+.mosque-arch .hm-stars { opacity: var(--stars); transition: opacity 2s ease; }
+.mosque-arch .hm-moon { opacity: var(--moon); transition: opacity 2s ease; }
+.mosque-arch .hm-sun { opacity: var(--sun); transition: opacity 2s ease; }
+.mosque-arch .hm-daysun { opacity: var(--daysun); transition: opacity 2s ease; }
+.mosque-arch .hm-glow { fill: var(--glow); transition: fill 2s ease; }
+.mosque-arch .hm-ripples { opacity: var(--ripples); transition: opacity 2s ease; }
+.mosque-arch .hm-windows > g { transition: opacity 2s ease; }
+.mosque-arch .hm-windows > g[filter] { opacity: calc(.7 * var(--win)); }
+.mosque-arch .hm-windows > g:not([filter]) { opacity: calc(.35 + .65 * var(--win)); }
+@media (prefers-reduced-motion: reduce) {
+  .mosque-arch :is(.hm-sky, [fill="#7E8B76"], .hm-stars, .hm-moon, .hm-sun, .hm-daysun, .hm-glow, .hm-ripples, .hm-windows > g) { transition: none; }
+}
+.hero-sky:not(.is-live) .mosque-arch * { transition: none !important; }
+
