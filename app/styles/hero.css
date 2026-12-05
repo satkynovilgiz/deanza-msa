@@ -29,7 +29,7 @@
 
 /* Illustration: a mosque at Maghrib inside a mihrab arch, lanterns hanging either side of it */
 .hero-art { position: relative; display: grid; justify-items: center; }
-.mosque-arch { width: min(420px, calc(100% - 96px)); height: auto; display: block; overflow: visible; filter: drop-shadow(0 18px 32px rgb(126 139 118 / .12)); }
+.mosque-arch { width: min(420px, calc(100% - 96px)); height: auto; display: block; overflow: visible; }
 .hero-lanterns { position: absolute; inset: 0 0 auto; pointer-events: none; }
 .hero-lanterns .hero-grid { align-items: start; }
 .hl-pair { grid-column: 2; display: flex; align-items: flex-start; justify-content: space-between; width: min(540px, 100%); margin-inline: auto; }
@@ -38,10 +38,6 @@
 /* Motion: the arch fades up, the mosque rises into place, then stars, windows and sky breathe slowly */
 .hm-arch { animation: fadeUp var(--dur) var(--ease) both; }
 .hm-mosque { transform-box: view-box; animation: fadeUp var(--dur) var(--ease) calc(var(--stagger) * 2) both; }
-.hm-star { animation: twinkleStar 6s ease-in-out infinite alternate; }
-.hm-windows { animation: windowGlow 7s ease-in-out infinite alternate; }
-@keyframes twinkleStar { from { opacity: .45; } to { opacity: 1; } }
-@keyframes windowGlow { from { opacity: .85; } to { opacity: 1; } }
 
 @media (max-width: 860px) {
   .hero { padding-top: calc(24px + var(--nav-h)); }

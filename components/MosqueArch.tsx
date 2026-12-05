@@ -28,8 +28,8 @@ const POOL = {
 };
 
 // Four-point twinkling star
-const star = (x: number, y: number, s: number, delay: number) => (
-  <path key={`${x}-${y}`} className="hm-star" style={{ animationDelay: `${delay}s` }}
+const star = (x: number, y: number, s: number) => (
+  <path key={`${x}-${y}`} className="hm-star"
     d={`M${x} ${y - s} Q${x + s * .18} ${y - s * .18} ${x + s} ${y} Q${x + s * .18} ${y + s * .18} ${x} ${y + s} Q${x - s * .18} ${y + s * .18} ${x - s} ${y} Q${x - s * .18} ${y - s * .18} ${x} ${y - s}Z`} />
 );
 
@@ -164,7 +164,7 @@ export default function MosqueArch() {
           <rect className="hm-sun" width="420" height="560" fill="url(#hm-sun)" />
 
           <g className="hm-stars" fill="#FBF6EC">
-            {star(112, 92, 3, 0)}{star(262, 70, 2.4, 1.6)}{star(170, 132, 2, 3.1)}{star(84, 168, 2.2, 2.2)}{star(352, 150, 2, 4)}
+            {star(112, 92, 3)}{star(262, 70, 2.4)}{star(170, 132, 2)}{star(84, 168, 2.2)}{star(352, 150, 2)}
           </g>
           <path className="hm-moon" d="M318 84 A26 26 0 1 0 336 132 A21 21 0 1 1 318 84Z" fill={CHAMPAGNE} />
 

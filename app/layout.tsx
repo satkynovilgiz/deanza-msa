@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { OG_IMAGE, SITE_URL } from "@/lib/site";
-import { Amiri, Instrument_Sans, Newsreader } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Motion } from "@/components/Effects";
@@ -29,7 +30,16 @@ export const viewport: Viewport = {
 // Self-hosted at build time: no render-blocking request to Google on page load.
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal"], variable: "--font-newsreader", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
-const amiri = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-amiri", display: "swap", preload: false });
+// Amiri, trimmed to the Arabic alphabet, marks and every Arabic character on the site (45 KB instead of 127 KB).
+// To add a letter outside that set, re-run the subset; until then the browser shows it in a system Arabic font.
+const amiri = localFont({
+  src: "./fonts/amiri-arabic-400.woff2",
+  weight: "400",
+  variable: "--font-amiri",
+  display: "swap",
+  preload: false,
+  declarations: [{ prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC" }],
+});
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

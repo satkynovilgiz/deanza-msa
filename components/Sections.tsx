@@ -146,13 +146,13 @@ function Avatar({ o, sizes }: { o: Officer; sizes: string }) {
 
 
 /** Tall mihrab-arch portrait with a double champagne frame and a soft film treatment. */
-function ArchPortrait({ o, sizes }: { o: Officer; sizes: string }) {
+function ArchPortrait({ o, sizes, first = false }: { o: Officer; sizes: string; first?: boolean }) {
   const photo = photoOf(o);
   return (
     <div className="arch-frame">
       <div className={`arch-photo ${photo ? "" : "is-empty"}`} tabIndex={o.askMe ? 0 : undefined}>
         {photo
-          ? <Image src={photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
+          ? <Image src={photo} alt={`${o.name}, ${o.role}`} fill sizes={sizes} priority={first} style={{ objectPosition: o.photoPos ?? "50% 30%" }} />
           : <PatternArt o={o} />}
         {o.askMe && <p className="ask-me"><span>Ask me about</span> {o.askMe}</p>}
       </div>
@@ -176,9 +176,10 @@ export function Officers() {
     <>
     <h2 className="sr-only">Officers</h2>
     <div className="officers">
-      {officers.map((o) => (
+      {officers.map((o, i) => (
         <article key={o.role} className="officer reveal">
-          <ArchPortrait o={o} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 260px" />
+          {/* The first portrait is the largest thing on screen, so it loads right away */}
+          <ArchPortrait o={o} first={i === 0} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 260px" />
           <p className="role">{o.role}</p>
           <h3>{o.name}</h3>
           {o.major && <p className="major">{o.major}</p>}

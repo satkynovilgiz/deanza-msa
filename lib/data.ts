@@ -23,7 +23,7 @@ export type Officer = {
   blurb: string;
   major?: string;
   surah?: { en: string; ar: string }; // favorite surah
-  photo?: string | null; // e.g. "/officers/web/nabiha.jpg"; null = no photo, show the pattern artwork
+  photo?: string | null; // e.g. "/officers/web/nabiha.webp"; null = no photo, show the pattern artwork
   photoPos?: string; // CSS object-position to keep the face in frame
   /** Set to false to hide a photo by choice; the card then shows the sage-and-gold pattern artwork. */
   showPhoto?: boolean;
@@ -38,7 +38,7 @@ export const officers: Officer[] = [
     role: "President",
     major: "Computer Science",
     surah: { en: "Al-Baqarah", ar: "البقرة" },
-    photo: "/officers/web/nabiha.jpg",
+    photo: "/officers/web/nabiha.webp",
     photoPos: "50% 30%",
     blurb: "Leads the board, sets the plan for the year and works with our partners on campus.",
     askMe: "",
@@ -48,7 +48,7 @@ export const officers: Officer[] = [
     role: "Internal VP",
     major: "Electrical Engineering",
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
-    photo: "/officers/web/azlan.jpg",
+    photo: "/officers/web/azlan.webp",
     photoPos: "85% 75%",
     blurb: "Backs up the president and runs our board meetings and planning.",
     askMe: "",
@@ -58,7 +58,7 @@ export const officers: Officer[] = [
     role: "External VP",
     major: "Mechanical Engineering",
     surah: { en: "Alam Nashrah", ar: "الشرح" },
-    photo: "/officers/web/manahil.jpg",
+    photo: "/officers/web/manahil.webp",
     photoPos: "50% 30%",
     blurb: "Our link off campus, from other MSAs to community partners. Sets up our joint events.",
     askMe: "",
@@ -68,7 +68,7 @@ export const officers: Officer[] = [
     role: "Secretary",
     major: "Math / Computer Science",
     surah: { en: "Al-Kahf", ar: "الكهف" },
-    photo: "/officers/web/ilgiz.jpg",
+    photo: "/officers/web/ilgiz.webp",
     photoPos: "50% 40%",
     blurb: "Keeps minutes, manages the member list and sends out weekly updates.",
     askMe: "",
@@ -78,7 +78,7 @@ export const officers: Officer[] = [
     role: "Events Coordinator",
     major: "Cognitive Science",
     surah: { en: "Ad-Duha", ar: "الضحى" },
-    photo: "/officers/web/maryam.jpg",
+    photo: "/officers/web/maryam.webp",
     photoPos: "50% 25%",
     blurb: "Plans halaqas, socials, iftars and joint events with other MSAs.",
     askMe: "",
@@ -97,7 +97,7 @@ export const officers: Officer[] = [
     role: "Historian",
     major: "Biology",
     surah: { en: "Ar-Rahman", ar: "الرحمن" },
-    photo: "/officers/web/salehah.jpg",
+    photo: "/officers/web/salehah.webp",
     photoPos: "50% 30%",
     blurb: "Takes photos at our events and keeps a record of MSA's year.",
     askMe: "",
