@@ -91,22 +91,30 @@
 }
 
 /* Prayer room */
-.prayer-room {
-  display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: 32px;
-  padding: 24px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-}
-.prayer-art { width: 88px; height: 104px; background: var(--emerald); }
-.prayer-art svg { width: 100%; height: 100%; display: block; }
-.prayer-info h3 { font-size: 28px; margin-top: 4px; }
+.prayer-room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; align-items: start; margin-top: 16px; padding: 32px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.prayer-info h3 { font-size: 30px; }
 .prayer-info h3 span { color: var(--muted); }
-.prayer-info > p:last-child { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
-.prayer-jumuah { display: grid; gap: 2px; padding: 16px 20px; border-radius: 14px; background: var(--emerald-soft); font-variant-numeric: tabular-nums; }
-.prayer-jumuah span { font-size: 13px; color: var(--emerald-ink); font-weight: 500; }
-.prayer-jumuah strong { font-size: 16px; font-weight: 600; }
-.prayer-jumuah em { font-style: normal; font-size: 14px; color: var(--ink-2); }
-@media (max-width: 760px) {
-  .prayer-room { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 16px; }
-  .prayer-art { width: 56px; height: 66px; }
-  .prayer-info h3 { font-size: 22px; }
-  .prayer-jumuah { grid-column: 1 / -1; }
+.prayer-info > p { color: var(--ink-2); margin-top: 8px; max-width: 46ch; }
+.prayer-facts { display: grid; gap: 12px; margin-top: 24px; }
+.prayer-facts div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.prayer-facts dt { font-size: 14px; color: var(--muted); }
+.prayer-facts dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Directions: a small sketch map, three steps, a Maps link */
+.directions { display: grid; gap: 16px; padding: 20px; border-radius: 16px; background: var(--cream-card); border: 1px solid var(--champagne-line); }
+.dir-map { width: 100%; height: auto; display: block; }
+.dm-building { fill: var(--paper); stroke: var(--champagne-line); }
+.dm-hall { stroke: var(--line-strong); stroke-dasharray: 4 5; }
+.dm-room { fill: var(--raised); stroke: var(--line); }
+.dm-target { fill: color-mix(in srgb, var(--emerald) 14%, var(--paper)); stroke: var(--emerald); }
+.dm-label { font: 500 11px var(--font-body); fill: var(--ink-2); text-anchor: middle; }
+.dm-strong { font-size: 13px; fill: var(--emerald-ink); }
+.dm-small { font-size: 10px; font-weight: 400; fill: var(--muted); }
+.dm-pin { fill: var(--brass); }
+.dm-pin-dot { fill: var(--paper); }
+.dir-steps { display: grid; gap: 6px; padding-left: 20px; list-style: decimal; font-size: 15px; color: var(--ink-2); }
+.dir-steps li::marker { color: var(--brass); font-weight: 600; }
+@media (max-width: 860px) {
+  .prayer-room { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .prayer-info h3 { font-size: 24px; }
 }

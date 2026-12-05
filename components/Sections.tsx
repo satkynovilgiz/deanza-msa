@@ -54,27 +54,40 @@ export function Pillars() {
   );
 }
 
+const MAPS = "https://www.google.com/maps/search/?api=1&query=De%20Anza%20College%20Campus%20Center";
+
+/** The prayer room: where it is and when Jumu'ah is, next to a small directions card with a sketch map. */
 export function PrayerRoom() {
   return (
     <div className="prayer-room reveal">
-      <div className="prayer-art arch" aria-hidden="true">
-        <svg viewBox="0 0 88 104">
-          <path d="M14 104 V48 a30 30 0 0 1 60 0 V104" fill="none" stroke="var(--saffron)" strokeWidth="1.5" />
-          <g transform="translate(44 54)" fill="none" stroke="var(--saffron)" strokeWidth="1.6">
-            <rect x="-11" y="-11" width="22" height="22" /><rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" />
-          </g>
-          <circle cx="44" cy="54" r="3" fill="var(--saffron)" />
-          <path d="M26 104 V92 h36 V104" fill="var(--rose)" opacity=".85" />
-        </svg>
-      </div>
       <div className="prayer-info">
         <h3>{PRAYER_ROOM.room} <span>· {PRAYER_ROOM.name}</span></h3>
         <p>Inside the {PRAYER_ROOM.building}, {PRAYER_ROOM.landmark}. A quiet space on campus to pray between classes.</p>
+        <dl className="prayer-facts">
+          <div><dt>Jumu&apos;ah</dt><dd>{PRAYER_ROOM.jumuah}</dd></div>
+          <div><dt>Where</dt><dd>{PRAYER_ROOM.building}, {PRAYER_ROOM.room}</dd></div>
+        </dl>
       </div>
-      <div className="prayer-jumuah">
-        <span>Jumu&apos;ah</span>
-        <strong>{PRAYER_ROOM.jumuah}</strong>
-        <em>{PRAYER_ROOM.building}, {PRAYER_ROOM.room}</em>
+      <div className="directions">
+        <svg className="dir-map" viewBox="0 0 280 150" role="img" aria-label={`Sketch: ${PRAYER_ROOM.room} inside the ${PRAYER_ROOM.building}, next to Conference Rooms A and B. Not to scale.`}>
+          <rect x="10" y="8" width="260" height="132" rx="14" className="dm-building" />
+          <path d="M10 102 H270" className="dm-hall" />
+          <rect x="34" y="48" width="62" height="40" rx="6" className="dm-room" />
+          <rect x="106" y="48" width="62" height="40" rx="6" className="dm-room" />
+          <rect x="182" y="48" width="70" height="40" rx="6" className="dm-target" />
+          <text x="65" y="73" className="dm-label">Conf. A</text>
+          <text x="137" y="73" className="dm-label">Conf. B</text>
+          <text x="217" y="73" className="dm-label dm-strong">{PRAYER_ROOM.room.replace("Room ", "")}</text>
+          <path d="M217 46 C211 38 205 32 205 26 a12 12 0 0 1 24 0 C229 32 223 38 217 46Z" className="dm-pin" />
+          <circle cx="217" cy="26" r="4" className="dm-pin-dot" />
+          <text x="140" y="126" className="dm-label dm-small">{PRAYER_ROOM.building} · not to scale</text>
+        </svg>
+        <ol className="dir-steps">
+          <li>Head to the {PRAYER_ROOM.building}.</li>
+          <li>Find Conference Rooms A &amp; B.</li>
+          <li>{PRAYER_ROOM.room}, the {PRAYER_ROOM.name}, is near them.</li>
+        </ol>
+        <a className="arrow-link" href={MAPS} target="_blank" rel="noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   );
