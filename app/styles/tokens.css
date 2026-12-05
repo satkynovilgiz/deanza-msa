@@ -37,7 +37,11 @@
   --night-line: rgb(245 241 230 / .12);
   --gold-soft: #e7b93e;
 
-  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease: cubic-bezier(.22, 1, .36, 1); /* ease-out */
+  /* One entrance for the whole site: fade and rise 12px over 500ms, 70ms apart */
+  --dur: 500ms;
+  --rise: 12px;
+  --stagger: 70ms;
   --shadow-sm: 0 1px 2px rgb(28 25 23 / .05);
   --shadow-md: 0 1px 2px rgb(28 25 23 / .04), 0 16px 32px -16px rgb(28 25 23 / .16);
 

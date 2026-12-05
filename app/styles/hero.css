@@ -1,14 +1,13 @@
-/* ---------- Home hero: Bismillah, headline, next prayer, lanterns over a drifting girih pattern ---------- */
+/* ---------- Home hero: Bismillah, headline, next prayer, lanterns over a still girih pattern ---------- */
 .hero { position: relative; overflow: hidden; isolation: isolate; margin-top: calc(-1 * var(--nav-h)); padding-block: calc(56px + var(--nav-h)) var(--gap); }
 
-/* Pattern: masked to fade out behind the text, drifts one tile per minute */
+/* Pattern: masked to fade out behind the text */
 .hero-bg {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   -webkit-mask-image: radial-gradient(120% 90% at 85% 30%, #000 10%, transparent 70%);
   mask-image: radial-gradient(120% 90% at 85% 30%, #000 10%, transparent 70%);
 }
-.hero-pattern { position: absolute; inset: -64px; opacity: .035; animation: drift 60s linear infinite; will-change: transform; }
-@keyframes drift { to { transform: translate(64px, 64px); } }
+.hero-pattern { position: absolute; inset: -64px; opacity: .035; }
 
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .eyebrow .bismillah { font-size: 26px; color: var(--brass); line-height: 1.5; text-align: left; }
@@ -37,11 +36,10 @@
 .hero-lanterns .lantern { width: 40px; height: auto; }
 
 /* Motion: the arch fades up, the mosque rises into place, then stars, windows and sky breathe slowly */
-.hm-arch { animation: fadeUp .6s ease-out both; }
-.hm-mosque { transform-box: view-box; animation: mosqueRise .6s ease-out .15s both; }
+.hm-arch { animation: fadeUp var(--dur) var(--ease) both; }
+.hm-mosque { transform-box: view-box; animation: fadeUp var(--dur) var(--ease) calc(var(--stagger) * 2) both; }
 .hm-star { animation: twinkleStar 6s ease-in-out infinite alternate; }
 .hm-windows { animation: windowGlow 7s ease-in-out infinite alternate; }
-@keyframes mosqueRise { from { transform: translateY(14px); } }
 @keyframes twinkleStar { from { opacity: .45; } to { opacity: 1; } }
 @keyframes windowGlow { from { opacity: .85; } to { opacity: 1; } }
 
