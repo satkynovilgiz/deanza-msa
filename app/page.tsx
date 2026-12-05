@@ -55,6 +55,7 @@ export default function Home() {
       <section className="section" data-accent="saffron">
         <div className="wrap">
           <SectionHead
+            center
             title="The people behind MSA"
             text="Got an idea for an event? Come find any of us."
             link={{ href: "/team", label: "Meet the team" }}

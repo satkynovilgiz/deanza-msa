@@ -20,19 +20,17 @@ export function PageHeader({ title, lede, children }: {
   );
 }
 
-/** Heading row used inside sections, with an optional link on the right. */
-export function SectionHead({ title, text, link }: {
-  title: string; text?: React.ReactNode; link?: { href: string; label: string };
+/** Section heading: title with an optional line under it and an optional link. `center` stacks it all in the middle. */
+export function SectionHead({ title, text, link, center = false }: {
+  title: string; text?: React.ReactNode; link?: { href: string; label: string }; center?: boolean;
 }) {
   return (
-    <div className="section-head reveal">
+    <div className={`section-head reveal ${center ? "is-center" : ""}`}>
       <div>
         <h2>{title}</h2>
+        {text && <p className="section-text">{text}</p>}
       </div>
-      <div className="section-aside">
-        {text && <p>{text}</p>}
-        {link && <Link href={link.href} className="arrow-link">{link.label} <span aria-hidden="true">→</span></Link>}
-      </div>
+      {link && <Link href={link.href} className="arrow-link">{link.label} <span aria-hidden="true">→</span></Link>}
     </div>
   );
 }

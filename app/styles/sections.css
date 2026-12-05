@@ -1,10 +1,12 @@
 /* ---------- Sections ---------- */
 .section { padding-block: 112px; }
 .section + .section { border-top: 1px solid var(--line); }
-.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 24px 64px; align-items: end; margin-bottom: 56px; }
-.section-head h2 { font-size: clamp(38px, 5vw, 60px); margin-top: 12px; }
-.section-aside p { color: var(--ink-2); font-size: 17px; }
-@media (max-width: 760px) { .section-head { grid-template-columns: 1fr; margin-bottom: 32px; } }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 48px; }
+.section-head h2 { font-size: clamp(36px, 4.6vw, 56px); max-width: 20ch; }
+.section-text { color: var(--ink-2); font-size: 17px; margin-top: 12px; max-width: 52ch; }
+.section-head.is-center { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.section-head.is-center h2, .section-head.is-center .section-text { margin-inline: auto; }
+@media (max-width: 760px) { .section-head { margin-bottom: 32px; } }
 
 /* Three pillars: one jewel tone each, icon in a small arch */
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
