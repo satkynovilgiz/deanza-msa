@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Wordmark } from "./Mark";
 import { DISCORD, INSTAGRAM, PRAYER_ROOM, WHATSAPP } from "@/lib/data";
 
 export default function Footer() {
@@ -9,8 +9,7 @@ export default function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-about">
           <Link href="/" className="brand">
-            <Image src="/logo.png" alt="" width={36} height={36} className="brand-logo" />
-            De Anza MSA
+            <Wordmark />
           </Link>
           <p>The Muslim Student Association at De Anza College. Run by students, open to everyone.</p>
         </div>
