@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import InternForm from "@/components/InternForm";
 import { JoinSteps, PageHeader, SectionHead } from "@/components/Sections";
 import { INTERN_FORM, INTERN_OPEN } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Join us",
-  description: "Join the De Anza College MSA: WhatsApp, Instagram, Discord and the intern application.",
-};
+export const metadata: Metadata = pageMeta("Join us", "Join the De Anza College MSA: WhatsApp, Instagram, Discord and the intern application.", "/join");
 
 export default function Join() {
   return (

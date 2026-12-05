@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import Link from "next/link";
 import PrayerTimes from "@/components/PrayerTimes";
 import { PageHeader, Pillars, PrayerRoom, SectionHead } from "@/components/Sections";
 import { INSTAGRAM, PRAYER_ROOM } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "What the De Anza College MSA does, where to pray on campus, and what to expect at your first event.",
-};
+export const metadata: Metadata = pageMeta("About", "What the De Anza College MSA does, where to pray on campus, and what to expect at your first event.", "/about");
 
 const faq: { q: string; a: React.ReactNode }[] = [
   { q: "Do I have to be Muslim?", a: "No. MSA is open to everyone, and you're welcome to come and watch Jumu'ah too." },

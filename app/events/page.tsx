@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import EventsBoard from "@/components/EventsBoard";
 import { PageHeader, PrayerRoom, SectionHead } from "@/components/Sections";
 import { INSTAGRAM, WHATSAPP } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Events",
-  description: "Jumu'ah, halaqas, iftars and socials from the De Anza College MSA.",
-};
+export const metadata: Metadata = pageMeta("Events", "Jumu'ah, halaqas, iftars and socials from the De Anza College MSA.", "/events");
 
 export default function Events() {
   return (

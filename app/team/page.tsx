@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import Link from "next/link";
 import { Officers, PageHeader } from "@/components/Sections";
 import { INTERN_OPEN } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Team",
-  description: "Meet the 2026–27 De Anza College MSA board.",
-};
+export const metadata: Metadata = pageMeta("Team", "Meet the 2026–27 De Anza College MSA board.", "/team");
 
 export default function Team() {
   return (
