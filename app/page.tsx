@@ -48,7 +48,7 @@ export default function Home() {
         <div className="wrap"><PrayerTimes /><RamadanCard /></div>
       </section>
 
-      <section className="section" data-accent="rose">
+      <section className="section">
         <div className="wrap">
           <SectionHead
             title="What's happening"

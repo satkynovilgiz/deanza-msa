@@ -111,8 +111,10 @@ export type Event = {
   /** Weekly events stay "Weekly". Dated events become "Past" automatically once `end` has passed. */
   tag: "Weekly" | "Upcoming" | "Past";
   icon: "jumuah" | "halaqa" | "iftar" | "heritage" | "bingo" | "games";
-  /** Date tile shown on the left of the card, e.g. ["NOV", "19"] or ["EVERY", "FRI"]. */
-  tile: [string, string];
+  /** Date badge, e.g. ["Nov", "19"] or ["Every", "Fri"]. Leave it out when the date isn't known yet. */
+  tile?: [string, string];
+  /** Repeats every week from `start` (used for the calendar file). */
+  weekly?: boolean;
   /** Exact times (ISO with Pacific offset) power the countdown, "Add to calendar" and auto-Past. */
   start?: string;
   end?: string;
@@ -127,7 +129,7 @@ export const events: Event[] = [
   {
     title: "Game Night",
     icon: "games",
-    tile: ["NOV", "19"],
+    tile: ["Nov", "19"],
     when: "Thursday, Nov 19 · 4:00–6:00 PM",
     where: "Location TBA · check Instagram",
     start: "2026-11-19T16:00:00-08:00",
@@ -140,16 +142,18 @@ export const events: Event[] = [
   {
     title: "Jumu'ah Prayer",
     icon: "jumuah",
-    tile: ["EVERY", "FRI"],
+    tile: ["Every", "Fri"],
     when: "Fridays · 1:00–2:30 PM",
     where: "Campus Center, Room 223",
+    start: "2026-12-04T13:00:00-08:00",
+    end: "2026-12-04T14:30:00-08:00",
+    weekly: true,
     tag: "Weekly",
     blurb: "Friday prayer and khutbah on campus. Anyone can come and watch.",
   },
   {
     title: "Weekly Halaqa",
     icon: "halaqa",
-    tile: ["WEEKLY", "TBA"],
     when: "Day & time TBA",
     where: "Location TBA",
     tag: "Weekly",
@@ -158,7 +162,7 @@ export const events: Event[] = [
   {
     title: "Ramadan Iftars",
     icon: "iftar",
-    tile: ["FEB–MAR", "1448"],
+    tile: ["Feb–Mar", "2027"],
     when: "Ramadan 1448 · Feb–Mar 2027",
     where: "De Anza campus",
     tag: "Upcoming",
@@ -167,7 +171,6 @@ export const events: Event[] = [
   {
     title: "Muslim Heritage Month",
     icon: "heritage",
-    tile: ["SPRING", "QTR"],
     when: "Spring quarter",
     where: "De Anza campus",
     tag: "Past",
@@ -176,7 +179,7 @@ export const events: Event[] = [
   {
     title: "Islamic Bingo Night",
     icon: "bingo",
-    tile: ["APR", "26"],
+    tile: ["Apr", "26"],
     when: "April 26, 2024",
     where: "West Valley Muslim Association, Saratoga",
     tag: "Past",

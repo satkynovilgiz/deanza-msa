@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Events() {
   return (
-    <div data-accent="rose">
+    <div data-accent="emerald">
       <PageHeader
         title="What's happening at MSA"
         lede="Jumu'ah and halaqas every week, iftars in Ramadan, and game nights with other MSAs. We post exact times and rooms on Instagram first."
