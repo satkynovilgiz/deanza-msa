@@ -1,5 +1,5 @@
 /* ---------- Home hero: Bismillah, headline, next prayer, lanterns over a drifting girih pattern ---------- */
-.hero { position: relative; overflow: hidden; isolation: isolate; padding-block: 56px var(--gap); }
+.hero { position: relative; overflow: hidden; isolation: isolate; margin-top: calc(-1 * var(--nav-h)); padding-block: calc(56px + var(--nav-h)) var(--gap); }
 
 /* Pattern: masked to fade out behind the text, drifts one tile per minute */
 .hero-bg {
@@ -31,7 +31,9 @@
 /* Illustration: a mosque at Maghrib inside a mihrab arch, lanterns hanging either side of it */
 .hero-art { position: relative; display: grid; justify-items: center; }
 .mosque-arch { width: min(420px, calc(100% - 96px)); height: auto; display: block; overflow: visible; filter: drop-shadow(0 18px 32px rgb(126 139 118 / .12)); }
-.hero-lanterns { position: absolute; inset: -56px 0 auto; display: flex; justify-content: space-between; pointer-events: none; }
+.hero-lanterns { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.hero-lanterns .hero-grid { align-items: start; }
+.hl-pair { grid-column: 2; display: flex; align-items: flex-start; justify-content: space-between; width: min(540px, 100%); margin-inline: auto; }
 .hero-lanterns .lantern { width: 40px; height: auto; }
 
 /* Motion: the arch fades up, the mosque rises into place, then stars, windows and sky breathe slowly */
@@ -44,11 +46,11 @@
 @keyframes windowGlow { from { opacity: .85; } to { opacity: 1; } }
 
 @media (max-width: 860px) {
-  .hero { padding-top: 24px; }
+  .hero { padding-top: calc(24px + var(--nav-h)); }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero-art { order: -1; }
   .mosque-arch { width: min(280px, calc(100% - 64px)); }
-  .hero-lanterns { inset: -24px 0 auto; }
+  .hl-pair { grid-column: 1; width: min(360px, 100%); }
   .hero-lanterns .lantern { width: 26px; }
 }
 @media (max-width: 760px) {

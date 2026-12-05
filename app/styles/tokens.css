@@ -5,6 +5,7 @@
   "-ink" variants are the text-safe shades (WCAG AA on the page background).
 */
 :root {
+  --nav-h: 64px;
   --champagne-line: rgb(216 190 138 / .7);
   --paper: #fbf8f1;      /* page */
   --surface: #fffdf8;    /* cards */
@@ -78,3 +79,5 @@
   --shadow-sm: none; --shadow-md: 0 16px 32px -16px rgb(0 0 0 / .5);
   color-scheme: dark;
 }
+
+@media (max-width: 760px) { :root { --nav-h: 60px; } }

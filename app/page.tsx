@@ -29,9 +29,14 @@ export default function Home() {
           </div>
           <div className="hero-art">
             <MosqueArch />
-            <div className="hero-lanterns" aria-hidden="true">
-              <Lantern len={56} />
-              <Lantern len={120} delay={-2.3} />
+          </div>
+        </div>
+        {/* Lanterns hang on long cords from the very top of the window, either side of the arch */}
+        <div className="hero-lanterns" aria-hidden="true">
+          <div className="wrap hero-grid">
+            <div className="hl-pair">
+              <Lantern len={150} />
+              <Lantern len={250} delay={-2.3} />
             </div>
           </div>
         </div>
