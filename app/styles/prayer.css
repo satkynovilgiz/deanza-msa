@@ -1,6 +1,5 @@
 /* ---------- Prayer times: the centerpiece ---------- */
-.section-tight { padding-block: 0 96px; border-top: 0 !important; }
-.section-tight + .section { border-top: 0; }
+.section-tight { padding-top: 0; }
 
 .prayer-times {
   position: relative; overflow: hidden; isolation: isolate;
@@ -45,7 +44,6 @@
 
 @media (max-width: 1000px) { .pt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
-  .section-tight { padding-bottom: 64px; }
   .prayer-times { padding: 24px 16px 16px; border-radius: 20px; }
   .pt-band { width: 70%; }
   .pt-head { margin-bottom: 20px; }

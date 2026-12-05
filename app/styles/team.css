@@ -50,7 +50,7 @@
 
 /* Intern call-out: cream card, thin champagne arch in the corner, sage button */
 .intern {
-  position: relative; overflow: hidden; isolation: isolate; margin-top: 120px;
+  position: relative; overflow: hidden; isolation: isolate; margin-top: var(--gap);
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px;
   padding: clamp(28px, 5vw, 56px); border-radius: 24px; background: var(--cream, #f4ebdd); border: 1px solid rgb(216 190 138 / .45);
 }
@@ -61,7 +61,7 @@
 .intern p { color: var(--ink-2); margin-top: 10px; max-width: 36rem; }
 .intern .btn { background: var(--sage-deep, #5c6a55); color: #fbf8f1; }
 .intern .btn:hover { background: #4d5947; }
-@media (max-width: 760px) { .intern { margin-top: 80px; grid-template-columns: 1fr; padding: 24px 20px; border-radius: 20px; } .intern .btn { width: 100%; } }
+@media (max-width: 760px) { .intern { grid-template-columns: 1fr; padding: 24px 20px; border-radius: 20px; } .intern .btn { width: 100%; } }
 
 /* Home strip: round portraits */
 .avatar { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--raised); }

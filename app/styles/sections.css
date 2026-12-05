@@ -1,6 +1,9 @@
 /* ---------- Sections ---------- */
-.section { padding-block: 112px; }
-.section + .section { border-top: 1px solid var(--line); }
+/* One rhythm: --gap (96px, 64px on phones) between every section and before the footer */
+:root { --gap: 96px; }
+@media (max-width: 760px) { :root { --gap: 64px; } }
+.section { padding-top: var(--gap); }
+main > .section:last-child, main > :last-child > .section:last-child { padding-bottom: var(--gap); }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 48px; }
 .section-head h2 { font-size: clamp(36px, 4.6vw, 56px); max-width: 20ch; }
 .section-text { color: var(--ink-2); font-size: 17px; margin-top: 12px; max-width: 52ch; }
@@ -25,8 +28,6 @@
 /* The closing card stands on its own: no rule above it */
 
 /* The last section on a page sits closer to the footer */
-main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 80px; }
-@media (max-width: 760px) { main > :last-child > .section:last-child, main > .section:last-child { padding-bottom: 56px; } }
 
 /* Home: one-line invitation in place of the big join card */
 .cta-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
@@ -34,6 +35,5 @@ main > :last-child > .section:last-child, main > .section:last-child { padding-b
 @media (max-width: 760px) { .cta-line .btn { width: 100%; } }
 
 /* About: one editorial statement, centred, with a single Arabic word in gold */
-.statement { font-family: var(--font-display); font-size: clamp(30px, 4.2vw, 52px); line-height: 1.18; letter-spacing: -0.02em; text-align: center; max-width: 24ch; margin: 0 auto 96px; text-wrap: balance; }
+.statement { font-family: var(--font-display); font-size: clamp(30px, 4.2vw, 52px); line-height: 1.18; letter-spacing: -0.02em; text-align: center; max-width: 24ch; margin: 0 auto var(--gap); text-wrap: balance; }
 .gold-word { display: inline-block; font-size: 1.15em; line-height: 1; color: var(--brass); padding-inline: .08em; }
-@media (max-width: 760px) { .statement { margin-bottom: 64px; } }

@@ -1,5 +1,5 @@
 /* ---------- Home hero: Bismillah, headline, next prayer, lanterns over a drifting girih pattern ---------- */
-.hero { position: relative; overflow: hidden; isolation: isolate; padding-block: 56px 96px; }
+.hero { position: relative; overflow: hidden; isolation: isolate; padding-block: 56px var(--gap); }
 
 /* Pattern: masked to fade out behind the text, drifts one tile per minute */
 .hero-bg {
@@ -44,7 +44,7 @@
 @keyframes windowGlow { from { opacity: .85; } to { opacity: 1; } }
 
 @media (max-width: 860px) {
-  .hero { padding-block: 24px 64px; }
+  .hero { padding-top: 24px; }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero-art { order: -1; }
   .mosque-arch { width: min(280px, calc(100% - 64px)); }
