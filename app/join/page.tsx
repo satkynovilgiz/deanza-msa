@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import InternForm from "@/components/InternForm";
 import { JoinSteps, PageHeader, SectionHead } from "@/components/Sections";
-import { DISCORD, INSTAGRAM, INTERN_OPEN, WHATSAPP } from "@/lib/data";
+import { INTERN_FORM, INTERN_OPEN } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Join us",
   description: "Join the De Anza College MSA: WhatsApp, Instagram, Discord and the intern application.",
 };
-
-const channels = [
-  { name: "WhatsApp community", text: "The group chat. Announcements, reminders and the easiest way to say salaam.", href: WHATSAPP, cta: "Join on WhatsApp", accent: "emerald" },
-  { name: "Instagram", text: "Exact times and rooms for every event go up here first.", href: INSTAGRAM, cta: "Follow @deanzamsa", accent: "rose" },
-  { name: "Discord", text: "The shared Foothill–De Anza MSA server.", href: DISCORD, cta: "Open Discord", accent: "lapis" },
-];
 
 export default function Join() {
   return (
@@ -23,26 +17,9 @@ export default function Join() {
       />
 
       <section className="section">
-        <div className="wrap join-grid">
-          <div className="reveal">
-            <h2 className="faq-title">How to get started</h2>
-          </div>
-          <div className="reveal"><JoinSteps /></div>
-        </div>
-      </section>
-
-      <section className="section">
         <div className="wrap">
-          <SectionHead title="Where MSA talks" />
-          <div className="channels">
-            {channels.map((c) => (
-              <a key={c.name} href={c.href} target="_blank" rel="noreferrer" className="channel reveal" data-accent={c.accent}>
-                <h3>{c.name}</h3>
-                <p>{c.text}</p>
-                <span className="arrow-link">{c.cta} <span aria-hidden="true">↗</span></span>
-              </a>
-            ))}
-          </div>
+          <SectionHead title="How to get started" />
+          <JoinSteps />
         </div>
       </section>
 
@@ -58,7 +35,10 @@ export default function Join() {
                 <li><b>03</b>Weekly MSA meetings are part of the role</li>
               </ul>
             </div>
-            <div className="reveal"><InternForm /></div>
+            <div className="reveal">
+              <InternForm />
+              <p className="apply-alt">Prefer Google Forms? <a href={INTERN_FORM} target="_blank" rel="noreferrer" className="text-link">Apply there instead ↗</a></p>
+            </div>
           </div>
         </section>
       )}

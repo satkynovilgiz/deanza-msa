@@ -1,24 +1,17 @@
-.join-list { display: grid; }
-.join-list li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding-block: 18px; border-top: 1px solid var(--line-strong); font-size: 16px; }
-.join-list li:last-child { border-bottom: 1px solid var(--line-strong); }
-.join-list b { font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.1; color: var(--page-ink); }
-
-/* Join: channels, each in its own jewel tone */
-.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.channel {
-  position: relative; overflow: hidden; display: grid; align-content: start; gap: 10px; padding: 32px 28px 28px;
-  border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: border-color .2s var(--ease), transform .2s var(--ease);
+/* ---------- Join: three large numbered steps ---------- */
+.steps { display: grid; border-top: 1px solid var(--line-strong); }
+.step { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px; padding-block: 40px; border-bottom: 1px solid var(--line-strong); }
+.step-n { font-family: var(--font-display); font-size: clamp(72px, 9vw, 112px); line-height: .85; letter-spacing: -0.04em; color: var(--brass); font-variant-numeric: lining-nums; }
+.step h3 { font-size: clamp(28px, 3.2vw, 40px); }
+.step p { color: var(--ink-2); font-size: 17px; margin-top: 10px; max-width: 58ch; }
+.step .arrow-link { margin-top: 16px; }
+.step-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.apply-alt { margin-top: 16px; font-size: 15px; color: var(--muted); text-align: center; }
+@media (max-width: 760px) {
+  .step { grid-template-columns: 1fr; gap: 8px; padding-block: 32px; }
+  .step-n { font-size: 64px; }
+  .step-links .btn { flex: 1 1 100%; }
 }
-.channel::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--page); }
-.channel:hover { border-color: var(--page); transform: translateY(-2px); }
-.channel h3 { font-size: 28px; }
-.channel p { color: var(--ink-2); margin-bottom: 12px; }
-@media (max-width: 860px) { .channels { grid-template-columns: 1fr; gap: 12px; } .channel { padding: 24px 20px 20px; } }
-
-/* Join page: steps beside their heading */
-.join-grid .join-list li { padding-block: 22px; font-size: 18px; align-items: baseline; }
-.join-grid .join-list b { font-size: 30px; }
 
 .to-top {
   position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 40;

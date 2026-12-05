@@ -1,7 +1,7 @@
 // Sections shared across pages. Content comes from lib/data.ts.
 import Image from "next/image";
 import Link from "next/link";
-import { officers, pillars, moments, PRAYER_ROOM } from "@/lib/data";
+import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
 /** Title block for inner pages: title and intro on the left, a small patterned arch on the right, then a thin girih band. */
 export function PageHeader({ title, lede, children }: {
@@ -208,12 +208,38 @@ export function OfficerStrip() {
   );
 }
 
+/** Join: three large numbered steps, with the group chat, Instagram and Discord right inside step one. */
 export function JoinSteps() {
   return (
-    <ol className="join-list">
-      <li><b>1</b>Join the WhatsApp community and follow @deanzamsa</li>
-      <li><b>2</b>Show up to Jumu&apos;ah, a halaqa or a social</li>
-      <li><b>3</b>Say salaam to an officer and get involved</li>
+    <ol className="steps">
+      <li className="step reveal">
+        <span className="step-n" aria-hidden="true">1</span>
+        <div>
+          <h3>Get in the group chat</h3>
+          <p>The WhatsApp community is where announcements and reminders go, and the easiest way to say salaam. Exact times and rooms go up on Instagram first, and Discord is the shared Foothill–De Anza MSA server.</p>
+          <div className="step-links">
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn btn-primary">Join on WhatsApp</a>
+            <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="btn btn-ghost">Follow @deanzamsa</a>
+            <a href={DISCORD} target="_blank" rel="noreferrer" className="btn btn-ghost">Open Discord</a>
+          </div>
+        </div>
+      </li>
+      <li className="step reveal">
+        <span className="step-n" aria-hidden="true">2</span>
+        <div>
+          <h3>Show up to something</h3>
+          <p>Jumu&apos;ah, a halaqa or a social. Come on your own or bring a friend; nobody checks a list.</p>
+          <Link href="/events" className="arrow-link">See what&apos;s coming up <span aria-hidden="true">→</span></Link>
+        </div>
+      </li>
+      <li className="step reveal">
+        <span className="step-n" aria-hidden="true">3</span>
+        <div>
+          <h3>Say salaam to an officer</h3>
+          <p>Tell us what you&apos;d like to see or help with, and get involved as much or as little as you want.</p>
+          <Link href="/team" className="arrow-link">Meet the board <span aria-hidden="true">→</span></Link>
+        </div>
+      </li>
     </ol>
   );
 }
