@@ -5,11 +5,20 @@
 .page-head .hero-cta { margin-top: 28px; }
 .page-head .pattern-band { margin-top: 64px; }
 
+/* A small mihrab arch fills the right side: double champagne line, soft gold girih on cream */
+.page-head-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; }
+.ph-arch { width: 220px; aspect-ratio: 3 / 4; padding: 6px; border: 1px solid var(--champagne-line); border-radius: 999px 999px 16px 16px; }
+.ph-arch-in { position: relative; height: 100%; overflow: hidden; border-radius: 999px 999px 11px 11px;
+  background: linear-gradient(180deg, var(--paper), var(--cream-card)); }
+.ph-arch-in .pattern { position: absolute; inset: 0; --page: var(--brass); --tile: 36px; opacity: .2; }
+
 /* Mihrab arch: the recurring frame, used sparingly */
 .arch { border-radius: 999px 999px 16px 16px; overflow: hidden; }
 
 @media (max-width: 760px) {
   .page-head { padding-top: 40px; }
+  .page-head-grid { grid-template-columns: 1fr; }
+  .ph-arch { display: none; }
   .page-head h1 { font-size: 40px; }
   .page-lede { font-size: 17px; margin-top: 16px; }
   .page-head .hero-cta .btn { flex: 1 1 auto; }

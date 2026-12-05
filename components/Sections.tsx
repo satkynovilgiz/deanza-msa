@@ -3,16 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { officers, pillars, moments, PRAYER_ROOM } from "@/lib/data";
 
-/** Compact title block for inner pages: eyebrow, title, one-line intro, then a thin girih band in the page accent. */
+/** Title block for inner pages: title and intro on the left, a small patterned arch on the right, then a thin girih band. */
 export function PageHeader({ title, lede, children }: {
   title: string; lede: string; children?: React.ReactNode;
 }) {
   return (
     <section className="page-head">
-      <div className="wrap">
-        <h1 className="rise d2">{title}</h1>
-        <p className="page-lede rise d3">{lede}</p>
-        {children && <div className="rise d4">{children}</div>}
+      <div className="wrap page-head-grid">
+        <div>
+          <h1 className="rise d2">{title}</h1>
+          <p className="page-lede rise d3">{lede}</p>
+          {children && <div className="rise d4">{children}</div>}
+        </div>
+        <div className="ph-arch rise d3" aria-hidden="true">
+          <div className="ph-arch-in"><span className="pattern" /></div>
+        </div>
       </div>
       <div className="pattern pattern-band" aria-hidden="true" />
     </section>
