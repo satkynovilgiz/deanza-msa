@@ -6,13 +6,12 @@ import { Lantern, PillarIcon } from "./Ornaments";
 import { officers, pillars, moments, PRAYER_ROOM, WHATSAPP, INSTAGRAM, DISCORD } from "@/lib/data";
 
 /** Compact title block for inner pages: eyebrow, title, one-line intro, then a thin girih band in the page accent. */
-export function PageHeader({ kicker, title, lede, children }: {
-  kicker: string; title: string; lede: string; children?: React.ReactNode;
+export function PageHeader({ title, lede, children }: {
+  title: string; lede: string; children?: React.ReactNode;
 }) {
   return (
     <section className="page-head">
       <div className="wrap">
-        <p className="kicker rise d1">{kicker}</p>
         <h1 className="rise d2">{title}</h1>
         <p className="page-lede rise d3">{lede}</p>
         {children && <div className="rise d4">{children}</div>}
@@ -23,13 +22,12 @@ export function PageHeader({ kicker, title, lede, children }: {
 }
 
 /** Heading row used inside sections, with an optional link on the right. */
-export function SectionHead({ kicker, title, text, link }: {
-  kicker: string; title: string; text?: React.ReactNode; link?: { href: string; label: string };
+export function SectionHead({ title, text, link }: {
+  title: string; text?: React.ReactNode; link?: { href: string; label: string };
 }) {
   return (
     <div className="section-head reveal">
       <div>
-        <p className="kicker">{kicker}</p>
         <h2>{title}</h2>
       </div>
       <div className="section-aside">
@@ -73,7 +71,6 @@ export function PrayerRoom() {
         </svg>
       </div>
       <div className="prayer-info">
-        <p className="kicker">Prayer room</p>
         <h3>{PRAYER_ROOM.room} <span>· {PRAYER_ROOM.name}</span></h3>
         <p>Inside the {PRAYER_ROOM.building}, {PRAYER_ROOM.landmark}. A quiet space on campus to pray between classes.</p>
       </div>

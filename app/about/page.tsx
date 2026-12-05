@@ -22,21 +22,20 @@ export default function About() {
   return (
     <div data-accent="lapis">
       <PageHeader
-        kicker="About MSA"
         title="Muslim students at De Anza, and anyone who wants to join us"
         lede="We're De Anza's Muslim Student Association. We set up Friday prayer, halaqas, socials and volunteering, and you're welcome whatever your background."
       />
 
       <section className="section">
         <div className="wrap">
-          <SectionHead kicker="What we do" title="Three things we care about" />
+          <SectionHead title="Three things we care about" />
           <Pillars />
         </div>
       </section>
 
       <section className="section" id="prayer-room">
         <div className="wrap">
-          <SectionHead kicker="On campus" title="A quiet place to pray" text="Between classes, before an exam or for Jumu'ah on Friday." />
+          <SectionHead title="A quiet place to pray" text="Between classes, before an exam or for Jumu'ah on Friday." />
           <PrayerTimes />
           <PrayerRoom />
         </div>
@@ -45,7 +44,6 @@ export default function About() {
       <section className="section">
         <div className="wrap">
           <SectionHead
-            kicker="Moments"
             title="What MSA feels like"
             text="Iftars, study nights, Friday prayer and everything in between. Tag @deanzamsa in your photos and we might put them up here."
           />
@@ -56,7 +54,6 @@ export default function About() {
       <section className="section">
         <div className="wrap faq-grid">
           <div className="reveal">
-            <p className="kicker">Questions</p>
             <h2 className="faq-title">Before your first event</h2>
           </div>
           <div className="faq reveal">

@@ -13,10 +13,8 @@
   -webkit-mask-size: 48px, 100% 100%; mask-size: 48px, 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
 
 .pt-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
-.pt-head .kicker { color: var(--emerald-ink); display: inline-flex; align-items: center; gap: 8px; }
-.pt-head .kicker svg { width: 16px; height: 16px; color: var(--saffron); }
 .pt-head h3 { font-size: clamp(32px, 4vw, 44px); margin-top: 4px; letter-spacing: -0.02em; }
-.pt-head p:not(.kicker) { font-size: 15px; color: var(--muted); margin-top: 4px; }
+.pt-head p { font-size: 15px; color: var(--muted); margin-top: 4px; }
 
 .pt-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px; background: var(--raised); font-size: 13px; }
 .pt-toggle > span { padding: 0 8px 0 6px; color: var(--muted); }

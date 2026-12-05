@@ -13,8 +13,7 @@ export default function Home() {
         <div className="hero-bg" aria-hidden="true"><div className="hero-pattern pattern" /></div>
         <div className="wrap hero-grid">
           <div>
-            <p className="arabic bismillah rise d1" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-            <p className="kicker rise d2">Muslim Student Association at De Anza College</p>
+            <p className="eyebrow rise d1"><span className="arabic bismillah" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span>Muslim Student Association · De Anza College</span></p>
             <h1 className="rise d3">A home on campus, for everyone</h1>
             <p className="hero-lede rise d4">
               Come pray, learn, eat and serve with De Anza&apos;s Muslim students and friends.
@@ -45,7 +44,6 @@ export default function Home() {
       <section className="section" data-accent="lapis">
         <div className="wrap">
           <SectionHead
-            kicker="What we're about"
             title="Faith, friends and showing up for each other"
             text="We're a student-run club. We set up Jumu'ah, halaqas, socials and volunteering, and anyone can come."
             link={{ href: "/about", label: "More about MSA" }}
@@ -57,7 +55,6 @@ export default function Home() {
       <section className="section" data-accent="rose">
         <div className="wrap">
           <SectionHead
-            kicker="Coming up"
             title="What's happening"
             text="Times and rooms get posted on Instagram first."
             link={{ href: "/events", label: "All events" }}
@@ -69,7 +66,6 @@ export default function Home() {
       <section className="section" data-accent="saffron">
         <div className="wrap">
           <SectionHead
-            kicker="2026–27 board"
             title="The people behind MSA"
             text="Got an idea for an event? Come find any of us."
             link={{ href: "/team", label: "Meet the team" }}

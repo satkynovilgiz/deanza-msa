@@ -11,9 +11,8 @@
 @keyframes drift { to { transform: translate(64px, 64px); } }
 
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-.bismillah { font-size: 28px; color: var(--brass); line-height: 1.4; text-align: left; }
-.hero .kicker { margin-top: 24px; color: var(--emerald-ink); }
-.hero h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; margin-top: 12px; max-width: 11ch; }
+.eyebrow .bismillah { font-size: 26px; color: var(--brass); line-height: 1.5; text-align: left; }
+.hero h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; margin-top: 20px; max-width: 11ch; }
 .hero-lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-top: 24px; max-width: 30rem; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
@@ -54,7 +53,7 @@
 }
 @media (max-width: 760px) {
   .hero h1 { font-size: clamp(40px, 11vw, 48px); max-width: none; }
-  .bismillah { font-size: 22px; }
+  .eyebrow .bismillah { font-size: 22px; }
   .hero-lede { font-size: 17px; margin-top: 16px; }
   .hero-cta { margin-top: 24px; }
   .hero-cta .btn { flex: 1 1 auto; }

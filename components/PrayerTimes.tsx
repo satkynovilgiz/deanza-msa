@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { PRAYER_ROOM } from "@/lib/data";
-import { Star8 } from "./Ornaments";
 import { formatTime, formatUntil, LOCATION, METHOD, nextPrayer, prayerTimes, type AsrMethod } from "@/lib/prayer";
 
 const ASR_KEY = "msa-asr";
@@ -47,9 +46,8 @@ export default function PrayerTimes() {
       <div className="pt-band" aria-hidden="true" />
       <div className="pt-head">
         <div>
-          <p className="kicker"><Star8 filled />Prayer times</p>
-          <h3>{dateLabel}</h3>
-          <p>{LOCATION.name}</p>
+          <h3>Prayer times</h3>
+          <p>{dateLabel} · {LOCATION.name}</p>
         </div>
         <div className="pt-toggle" role="group" aria-label="Asr calculation">
           <span>Asr</span>

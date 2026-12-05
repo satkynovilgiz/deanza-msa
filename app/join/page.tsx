@@ -18,7 +18,6 @@ export default function Join() {
   return (
     <div data-accent="emerald">
       <PageHeader
-        kicker="Join us"
         title="Come to one event. That's all it takes."
         lede="No sign-up fee, no commitment. Hop in the group chat, follow along on Instagram, or just walk in. Bring a friend."
       />
@@ -26,7 +25,6 @@ export default function Join() {
       <section className="section">
         <div className="wrap join-grid">
           <div className="reveal">
-            <p className="kicker">Three steps</p>
             <h2 className="faq-title">How to get started</h2>
           </div>
           <div className="reveal"><JoinSteps /></div>
@@ -35,7 +33,7 @@ export default function Join() {
 
       <section className="section">
         <div className="wrap">
-          <SectionHead kicker="Stay in touch" title="Where MSA talks" />
+          <SectionHead title="Where MSA talks" />
           <div className="channels">
             {channels.map((c) => (
               <a key={c.name} href={c.href} target="_blank" rel="noreferrer" className="channel reveal" data-accent={c.accent}>
@@ -52,7 +50,6 @@ export default function Join() {
         <section id="apply" className="section">
           <div className="wrap apply-grid">
             <div className="apply-intro reveal">
-              <p className="kicker">Intern application</p>
               <h2>Help build MSA this year</h2>
               <p>We need interns to help with Muslim Heritage Month and our other events. You&apos;ll work with the board, see how events actually come together and figure out if you&apos;d want to be an officer.</p>
               <ul className="apply-perks">

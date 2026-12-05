@@ -56,10 +56,9 @@
 }
 .intern::after { content: ""; position: absolute; right: -36px; bottom: -90px; width: 240px; height: 300px; z-index: -1;
   border: 1px solid var(--champagne, #d8be8a); border-radius: 999px 999px 0 0; box-shadow: inset 0 0 0 7px var(--cream, #f4ebdd), inset 0 0 0 8px rgb(216 190 138 / .6); }
-.intern .kicker { color: var(--champ-ink, #7f6334); }
-.intern .kicker::before { background: var(--champagne, #d8be8a); }
+.intern .intern-open { color: var(--champ-ink, #7f6334); font-weight: 500; font-size: 15px; margin-top: 6px; }
 .intern h3 { font-size: clamp(30px, 3.4vw, 42px); margin-top: 8px; }
-.intern p:not(.kicker) { color: var(--ink-2); margin-top: 10px; max-width: 36rem; }
+.intern p { color: var(--ink-2); margin-top: 10px; max-width: 36rem; }
 .intern .btn { background: var(--sage-deep, #5c6a55); color: #fbf8f1; }
 .intern .btn:hover { background: #4d5947; }
 @media (max-width: 760px) { .intern { margin-top: 80px; grid-template-columns: 1fr; padding: 24px 20px; border-radius: 20px; } .intern .btn { width: 100%; } }

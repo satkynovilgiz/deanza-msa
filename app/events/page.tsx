@@ -12,7 +12,6 @@ export default function Events() {
   return (
     <div data-accent="rose">
       <PageHeader
-        kicker="Events"
         title="What's happening at MSA"
         lede="Jumu'ah and halaqas every week, iftars in Ramadan, and game nights with other MSAs. We post exact times and rooms on Instagram first."
       >
@@ -30,7 +29,7 @@ export default function Events() {
 
       <section className="section">
         <div className="wrap">
-          <SectionHead kicker="Every Friday" title="Jumu'ah on campus" text="Friday prayer with a khutbah. Not Muslim? You're still welcome to come and watch." />
+          <SectionHead title="Jumu'ah on campus" text="Friday prayer with a khutbah. Not Muslim? You're still welcome to come and watch." />
           <PrayerRoom />
         </div>
       </section>
